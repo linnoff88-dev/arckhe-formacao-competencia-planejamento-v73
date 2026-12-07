@@ -22,3 +22,9 @@ que barra código antes do OK, arquivo de versões, war game, executor a frio, f
 10. ⚙️ Conferir as telas: `node ~/.claude/skills/formato-curso-v73/scripts/conferir-tela.cjs .` (1366 e 390 px, capturas em `.telas/`).
 11. 🤖 Revisor independente (Agent novo), nota em `~/projetos/wifi/scripts/revisor-nota.py`.
 12. 🧠 Publicar só depois da revisão do Nei: commit + push, Pages, portal.
+
+## Mais no INEMA.CLUB
+
+- [Ficha deste curso](https://www.inema.club/cursos/397-formacao-competencia-com-agentes-3-planejar-antes-de-construir-v7-3/)
+- [Guia: como aprender inteligência artificial](https://www.inema.club/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://www.inema.club/cursos/)
