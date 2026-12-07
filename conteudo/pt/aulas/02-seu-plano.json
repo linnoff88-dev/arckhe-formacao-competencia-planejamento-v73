@@ -221,12 +221,12 @@
     {
       "tipo": "codigo",
       "titulo": "Rode o /plano de verdade",
-      "sub": "Pelo terminal, sem conversa (claude -p): sem como perguntar, ele grava as perguntas em \"Perguntas em aberto\". Gasta a sua assinatura.",
+      "sub": "Pelo terminal, sem conversa (claude -p): sem como perguntar, ele grava as perguntas em \"Perguntas em aberto\". Gasta a sua assinatura. O <code>git clean -fdq</code> apaga sobras das aulas anteriores no kit.",
       "blocos": [
         {
           "rot": "Terminal · /plano com o Claude",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula2\nclaude -p \"/plano inscrições da oficina de sábado (projeto em exemplos/oficina)\" --model sonnet --permission-mode acceptEdits --allowedTools \"Bash(python3 ferramentas/checar_plano.py:*)\" > /dev/null\nls planos/\npython3 ferramentas/checar_plano.py planos/*.md"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula2 && git clean -fdq\nclaude -p \"/plano inscrições da oficina de sábado (projeto em exemplos/oficina)\" --model sonnet --permission-mode acceptEdits --allowedTools \"Bash(python3 ferramentas/checar_plano.py:*)\" < /dev/null > /dev/null\nls planos/\npython3 ferramentas/checar_plano.py planos/*.md"
         }
       ],
       "saida": {
@@ -234,7 +234,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>inscricoes-oficina.md\nOK: 6 suposições com evidência, 5 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O nome do arquivo e as contagens mudam a cada vez: é o modelo escrevendo. O que não muda é a linha começar por <code>OK:</code>. Abra o plano e leia as suposições.</p>"
+            "html": "<pre>oficina.md\nOK: 7 suposições com evidência, 4 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O nome do arquivo e as contagens mudam a cada vez: é o modelo escrevendo. O que não muda é a linha começar por <code>OK:</code>. Abra o plano e leia as suposições.</p>"
           }
         ]
       }
@@ -314,7 +314,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nplano: planos/oficina.md\nsha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90\nem: 2026-12-07 03:00</pre>"
+            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nplano: planos/oficina.md\nsha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90\nem: 2026-12-07 03:12</pre>"
           }
         ]
       }
@@ -327,7 +327,7 @@
           "id": "a2-plano",
           "titulo": "Um plano de uma tarefa sua",
           "min": 20,
-          "texto": "Copie para o seu projeto a pasta <code>.claude/skills/plano</code> e os arquivos <code>ferramentas/checar_plano.py</code> e <code>ferramentas/aprovar.py</code>. Abra o Claude Code nele e rode <code>/plano</code> com uma tarefa real. Responda às perguntas.",
+          "texto": "No seu projeto, copie a skill e as ferramentas (<code>.claude</code> é pasta oculta): <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/plano .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_plano,aprovar}.py ferramentas/</code>. Rode <code>/plano</code> com uma tarefa real e responda às perguntas.",
           "pronto": "python3 ferramentas/checar_plano.py planos/[seu plano].md imprime uma linha que começa com OK:."
         },
         {
@@ -358,10 +358,10 @@
         {
           "p": "Qual destas suposições está no formato certo?",
           "opcoes": [
-            "S1 · 12 vagas",
-            "S1 · São 12 vagas · confiança: alta",
-            "S1 · São 12 vagas · evidência: README.md, linha 3 · confiança: alta · se errada: muda o número padrão",
-            "S1 · Acho que são umas 12 vagas, confirmar depois"
+            "S1 · São 12 vagas por oficina, como a associação disse no grupo do bairro na semana passada",
+            "S1 · São 12 vagas · confiança: alta · conferir com a associação no sábado",
+            "S1 · 12 vagas · evidência: README.md:3 · confiança: alta · se errada: muda o padrão",
+            "S1 · Acho que são umas 12 vagas na oficina, confirmar com alguém depois"
           ],
           "certa": 2,
           "explica": "Suposição útil diz de onde veio, quanto confia e o que quebra se estiver errada. Sem evidência, você não tem como conferir.",

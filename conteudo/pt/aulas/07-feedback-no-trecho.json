@@ -199,7 +199,7 @@
         {
           "rot": "Terminal · comentar o plano",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula7 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nperl -pi -e 's/^(- S1 · São 12 vagas por oficina)/$1 <!-- \\@voce: são 10 vagas, não 12 -->/' planos/oficina.md\nperl -pi -e 's/^(- Resumo: imprimir confirmados e espera)/$1 <!-- \\@voce: a lista precisa do telefone? responda antes de mudar -->/' planos/oficina.md\npython3 ferramentas/comentarios.py; echo \"saída: $?\""
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula7 && git clean -fdq && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nperl -pi -e 's/^(- S1 · São 12 vagas por oficina)/$1 <!-- \\@voce: são 10 vagas, não 12 -->/' planos/oficina.md\nperl -pi -e 's/^(- Resumo: imprimir confirmados e espera)/$1 <!-- \\@voce: a lista precisa do telefone? responda antes de mudar -->/' planos/oficina.md\npython3 ferramentas/comentarios.py; echo \"saída: $?\""
         }
       ],
       "saida": {
@@ -220,7 +220,7 @@
         {
           "rot": "Terminal · resolver os comentários",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula7 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nperl -pi -e 's/^(- S1 · São 12 vagas por oficina)/$1 <!-- \\@voce: são 10 vagas, não 12 -->/' planos/oficina.md\nperl -pi -e 's/^(- Resumo: imprimir confirmados e espera)/$1 <!-- \\@voce: a lista precisa do telefone? responda antes de mudar -->/' planos/oficina.md\nclaude -p \"Resolva os comentários @voce de planos/oficina.md.\" --model haiku --permission-mode acceptEdits --allowedTools \"Bash(python3 ferramentas/comentarios.py:*)\" > /dev/null\npython3 ferramentas/comentarios.py; echo \"saída: $?\""
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula7 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nperl -pi -e 's/^(- S1 · São 12 vagas por oficina)/$1 <!-- \\@voce: são 10 vagas, não 12 -->/' planos/oficina.md\nperl -pi -e 's/^(- Resumo: imprimir confirmados e espera)/$1 <!-- \\@voce: a lista precisa do telefone? responda antes de mudar -->/' planos/oficina.md\nclaude -p \"Resolva os comentários @voce de planos/oficina.md.\" --model haiku --permission-mode acceptEdits --allowedTools \"Bash(python3 ferramentas/comentarios.py:*)\" < /dev/null > /dev/null\npython3 ferramentas/comentarios.py; echo \"saída: $?\""
         }
       ],
       "saida": {
@@ -228,7 +228,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>Pendentes: 0\nResolvidos: 2\n  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 nesta linha; a evidência citada (README.md, linha 3) ainda não diz 10, conferir antes do OK\n  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não tem campo de telefone: inscrever(turma, nome, email) só guarda nome e e-mail. Incluir telefone mexe na inscrição, na lista e no dado pessoal a apagar depois; a decisão é sua\nsaída: 0</pre><p>O texto das respostas muda de uma vez para outra. O que conta: <code>Pendentes: 0</code> e a pergunta do telefone respondida com \"não fiz, porque…\".</p>"
+            "html": "<pre>Pendentes: 0\nResolvidos: 2\n  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10. Atenção: a evidência citada (README.md, linha 3) ainda diz 12 vagas; não mexi no README, para você decidir se corrige também\n  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque não há telefone no plano: inscrever guarda só nome e e-mail, e a lista usa esses dados. Nada mudou no trecho; se quiser telefone, é uma decisão nova sua\nsaída: 0</pre><p>O texto das respostas muda de uma vez para outra. O que conta: <code>Pendentes: 0</code> e a pergunta do telefone respondida com \"não fiz, porque…\".</p>"
           }
         ]
       }
@@ -290,10 +290,10 @@
         {
           "p": "Quando a regra .claude/rules/comentarios.md entra na conversa?",
           "opcoes": [
-            "Em toda sessão, desde o início",
-            "Quando o agente lê ou mexe num arquivo de planos/ ou war-games/",
-            "Só quando você digita /comentarios",
-            "Só no plan mode"
+            "Em toda sessão, desde o início, junto com o CLAUDE.md do projeto",
+            "Quando o agente lê ou mexe em arquivo de planos/ ou war-games/",
+            "Só quando você digita /comentarios no começo da conversa",
+            "Só no plan mode, quando o agente ainda não pode gravar nada"
           ],
           "certa": 1,
           "explica": "Regra com paths: carrega sob demanda, quando o caminho entra em jogo. Sem paths:, entraria sempre (e pesaria sempre, como na aula 1).",

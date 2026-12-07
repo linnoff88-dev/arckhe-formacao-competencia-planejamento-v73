@@ -1,0 +1,13 @@
+vai: planos (1)
+vai: .claude (6)
+vai: AGENTS.md (1)
+vai: CLAUDE.md (1)
+fica: o login do Claude Code e o ~/.claude de cada máquina
+FALHOU: planos/senha-wifi.txt parece segredo e iria no git; tire do projeto ou ponha no .gitignore
+saída: 1
+vai: planos (1)
+vai: .claude (6)
+vai: AGENTS.md (1)
+vai: CLAUDE.md (1)
+fica: o login do Claude Code e o ~/.claude de cada máquina
+OK: 9 arquivos prontos para a outra máquina, nenhum segredo

@@ -1,5 +1,5 @@
-criado: handoffs/2026-12-07-0300-oficina-fase-1.md (latest.md aponta para ele)
-FALTA em handoffs/2026-12-07-0300-oficina-fase-1.md:
+criado: handoffs/2026-12-07-0313-oficina-fase-1.md (latest.md aponta para ele)
+FALTA em handoffs/2026-12-07-0313-oficina-fase-1.md:
   - seção 'Objetivo' vazia
   - seção 'Feito' vazia
   - seção 'Decisões' vazia

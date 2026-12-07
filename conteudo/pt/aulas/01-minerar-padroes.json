@@ -178,7 +178,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>aula1\naula2\naula3\naula4\naula5\naula6\naula7\naula8\nexemplos\nferramentas\nprompts\nREADME.md</pre>"
+            "html": "<pre>aula1\naula2\naula3\naula4\naula5\naula6\naula7\naula8\naula9\nexemplos\nferramentas\nprompts\nREADME.md</pre>"
           }
         ]
       }
@@ -231,12 +231,12 @@
     {
       "tipo": "codigo",
       "titulo": "O pedido para minerar",
-      "sub": "Clone um framework numa pasta ao lado (ex.: Superpowers ou BMAD, links no fim), abra o Claude Code na pasta do seu projeto e cole.",
+      "sub": "O clone vai numa pasta com o nome que o pedido usa, ../framework-estudado (o comando está no exercício). Cole com o Claude Code aberto na pasta do seu projeto.",
       "blocos": [
         {
           "rot": "Arquivo · prompts/minerar.md (tag aula1)",
           "icone": "arquivo",
-          "conteudo": "Clonei um framework de agente em ../framework-estudado (não vou instalar). Quero minerar, não casar.\n\nAbra 3 subagentes em paralelo, cada um só lendo:\n1. Como esse framework planeja: que perguntas faz, que arquivos gera, quando para para pedir OK.\n2. O que ele põe no contexto: tamanho dos arquivos de instrução, comandos e agentes que carregam no início.\n3. O que o Claude Code já faz sozinho: para cada recurso do framework, diga se existe nativo\n   (plan mode, skills, rules com paths, hooks, subagentes) e qual.\n\nDepois junte numa tabela: padrão | o que resolve | já existe nativo? | custo de trazer.\nEscolha no máximo 3 padrões que valem a pena e diga como cada um vira UMA peça pequena\n(uma skill, uma regra ou um gancho). Não instale nada e não altere esta pasta."
+          "conteudo": "Clonei um framework de agente em ../framework-estudado (não vou instalar). Quero minerar, não casar.\n\nAbra 3 subagentes em paralelo, cada um só lendo:\n1. Como esse framework planeja: que perguntas faz, que arquivos gera, quando para para pedir OK.\n2. O que ele põe no contexto: tamanho dos arquivos de instrução, comandos e agentes que carregam no início.\n3. O que o Claude Code já faz sozinho: para cada recurso do framework, diga se existe nativo\n   (plan mode, skills, rules com paths, hooks, subagentes) e qual.\n\nDepois junte numa tabela: padrão | o que resolve | já existe nativo? | custo de trazer.\nEscolha no máximo 3 padrões que valem a pena e diga como cada um vira UMA peça pequena\n(uma skill, uma regra ou um gancho). Grave os 3 em padroes.md, nesta pasta, uma linha por padrão:\npadrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho.\nNão instale nada e não altere ../framework-estudado."
         }
       ]
     },
@@ -248,14 +248,14 @@
           "id": "a1-medir",
           "titulo": "Meça o seu projeto",
           "min": 5,
-          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>.",
+          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>. Enquanto o kit não estiver no ar no GitHub, use a pasta local do kit: ela tem o mesmo conteúdo.",
           "pronto": "você anotou os dois números do medir.py (no início e sob demanda) e qual item mais pesa no /context."
         },
         {
           "id": "a1-minerar",
           "titulo": "Minere 3 padrões",
           "min": 20,
-          "texto": "Clone um framework numa pasta ao lado e cole o pedido acima. Escolha no máximo 3 padrões.",
+          "texto": "Na pasta do seu projeto, rode <code>git clone https://github.com/obra/superpowers ../framework-estudado</code> (ou troque pelo endereço do BMAD; o nome da pasta fica igual). Abra o Claude Code no seu projeto e cole o pedido acima: ele grava os 3 padrões em <code>padroes.md</code>.",
           "pronto": "existe um padroes.md com 3 linhas no formato: padrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho."
         }
       ]

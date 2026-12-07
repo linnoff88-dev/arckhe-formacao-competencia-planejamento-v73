@@ -1,2 +1,2 @@
-inscricoes-oficina.md
-OK: 6 suposições com evidência, 5 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+oficina.md
+OK: 7 suposições com evidência, 4 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª

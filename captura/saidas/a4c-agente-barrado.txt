@@ -1,4 +1,4 @@
-Portão fechado: nenhum plano aprovado
+Portão fechado
 plano-furado.md
 plano.md
 README.md

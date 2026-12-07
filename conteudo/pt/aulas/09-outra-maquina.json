@@ -1,0 +1,366 @@
+{
+  "slug": "outra-maquina",
+  "num": 9,
+  "menu": "Máquinas",
+  "titulo": "Outra máquina: o plano viaja, o segredo fica",
+  "titulo_curto": "Outra máquina",
+  "minutos": 16,
+  "lead": "O plano nasceu no notebook, mas o trabalho pesado roda no computador de casa, que fica ligado. Como tudo neste curso é arquivo, levar é fácil: planos, war games, handoffs e skills vão pelo git. O cuidado é o que não pode ir junto: senha, chave e o seu login. E se você só quer dirigir de longe, nem precisa levar.",
+  "objetivo": "levar planos, handoffs e skills para outra máquina pelo git, sem nenhum segredo junto, e retomar lá com /prime.",
+  "competencias": [
+    "levar-o-trabalho-entre-maquinas",
+    "proteger-segredos",
+    "escolher-entre-levar-e-dirigir"
+  ],
+  "pecas": [
+    "padroes",
+    "plano",
+    "arquivo",
+    "feedback",
+    "html",
+    "portao",
+    "handoff",
+    "execucao",
+    "wargame",
+    "maquina"
+  ],
+  "aprende": [
+    {
+      "t": "O que viaja pelo git e o que fica em cada máquina"
+    },
+    {
+      "t": "Conferir a mala antes do push, para nenhum segredo ir junto"
+    },
+    {
+      "t": "Dois caminhos seguros: repositório privado ou ssh pela Tailscale, e o Remote Control para dirigir sem levar"
+    }
+  ],
+  "hero_alt": "Mulher fecha o zíper de uma mala com cadeado, entre um notebook e um computador de mesa.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Da máquina A para a máquina B",
+      "sub": "Clique em Próximo passo. A ponte é o git; a mala é conferida antes.",
+      "nos": [
+        {
+          "id": "a",
+          "titulo": "Máquina A",
+          "sub": "onde planejou",
+          "icone": "terminal",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Plano aprovado, war game, handoff: tudo em arquivos do projeto."
+        },
+        {
+          "id": "mala",
+          "titulo": "Mala",
+          "sub": "mala.py",
+          "icone": "cadeado",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Lista o que vai (planos, war games, handoffs, <code>.claude/</code>, <code>.agents/</code>, AGENTS.md) e barra arquivo com cara de senha, chave ou token."
+        },
+        {
+          "id": "ponte",
+          "titulo": "Ponte",
+          "sub": "git push",
+          "icone": "git",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Um repositório privado seu (GitHub, por exemplo) ou a própria máquina B por ssh, dentro da sua rede Tailscale."
+        },
+        {
+          "id": "b",
+          "titulo": "Máquina B",
+          "sub": "git pull",
+          "icone": "usuario",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Recebe os arquivos. O login do Claude Code é feito nela, uma vez, com a sua conta: login não viaja."
+        },
+        {
+          "id": "prime",
+          "titulo": "/prime",
+          "sub": "retoma",
+          "icone": "lupa",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "A sessão nova lê o handoff e o plano e devolve o briefing. Igual à aula 8, em outro computador."
+        },
+        {
+          "id": "segredo",
+          "titulo": "Segredo",
+          "sub": "fica",
+          "icone": "x",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Senha, chave, <code>.env</code> e o <code>settings.local.json</code> ficam fora do git. Cada máquina tem os seus."
+        },
+        {
+          "id": "rc",
+          "titulo": "Dirigir",
+          "sub": "sem levar",
+          "icone": "nuvem",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Com o Remote Control, a sessão continua rodando na máquina A e você a dirige do celular ou de outro computador."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "a",
+          "para": "mala"
+        },
+        {
+          "de": "mala",
+          "para": "ponte",
+          "rot": "ok"
+        },
+        {
+          "de": "mala",
+          "para": "segredo",
+          "rot": "barra"
+        },
+        {
+          "de": "ponte",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "prime"
+        },
+        {
+          "de": "a",
+          "para": "rc",
+          "rot": "ou"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "a",
+            "mala"
+          ],
+          "ligar": [
+            "a>mala"
+          ],
+          "titulo": "Confira a mala.",
+          "texto": "Antes do push, o <code>mala.py</code> mostra o que vai."
+        },
+        {
+          "acende": [
+            "mala",
+            "segredo"
+          ],
+          "ligar": [
+            "mala>segredo"
+          ],
+          "titulo": "Segredo não passa.",
+          "texto": "Um <code>senha-wifi.txt</code> dentro de <code>planos/</code> faz a mala falhar até você tirar o arquivo."
+        },
+        {
+          "acende": [
+            "mala",
+            "ponte",
+            "b"
+          ],
+          "ligar": [
+            "mala>ponte",
+            "ponte>b"
+          ],
+          "titulo": "Push aqui, pull lá.",
+          "texto": "O git leva só o que está versionado."
+        },
+        {
+          "acende": [
+            "b",
+            "prime"
+          ],
+          "ligar": [
+            "b>prime"
+          ],
+          "titulo": "Retome com /prime.",
+          "texto": "Na máquina B, a sessão nova começa pelo handoff."
+        },
+        {
+          "acende": [
+            "a",
+            "rc"
+          ],
+          "ligar": [
+            "a>rc"
+          ],
+          "titulo": "Ou nem leve.",
+          "texto": "Para só acompanhar e dar ordens de longe, o Remote Control basta."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Confira a mala",
+      "sub": "O bloco põe uma senha de propósito dentro de planos/ e depois tira.",
+      "blocos": [
+        {
+          "rot": "Terminal · conferir a mala",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula9 && git clean -fdq && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\necho \"wifi da associação: 1234\" > planos/senha-wifi.txt\npython3 ferramentas/mala.py; echo \"saída: $?\"\nrm planos/senha-wifi.txt && python3 ferramentas/mala.py"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>vai: planos (1)\nvai: .claude (6)\nvai: AGENTS.md (1)\nvai: CLAUDE.md (1)\nfica: o login do Claude Code e o ~/.claude de cada máquina\nFALHOU: planos/senha-wifi.txt parece segredo e iria no git; tire do projeto ou ponha no .gitignore\nsaída: 1\nvai: planos (1)\nvai: .claude (6)\nvai: AGENTS.md (1)\nvai: CLAUDE.md (1)\nfica: o login do Claude Code e o ~/.claude de cada máquina\nOK: 9 arquivos prontos para a outra máquina, nenhum segredo</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Uma segunda máquina, simulada",
+      "sub": "Sem rede: uma pasta faz o papel do repositório privado e outra faz o papel da máquina B. Precisa do git configurado com seu nome e e-mail.",
+      "blocos": [
+        {
+          "rot": "Terminal · levar para a máquina B",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula9 && git switch -qC minha-maquina && mkdir -p planos\n[ -f planos/oficina.md ] || cp exemplos/oficina/plano.md planos/oficina.md\ngit add planos .claude AGENTS.md CLAUDE.md && git commit -qm \"plano da oficina\" && echo \"commit: plano da oficina\"\nPONTE=$(mktemp -d)/ponte.git && git init -q --bare \"$PONTE\" && git push -q \"$PONTE\" HEAD:main && echo \"push: ok\"\nB=$(mktemp -d)/maquina-b && git clone -q -b main \"$PONTE\" \"$B\" && cd \"$B\" && echo \"na máquina B:\"\nls planos .claude/skills\npython3 ferramentas/checar_plano.py planos/oficina.md"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>commit: plano da oficina\npush: ok\nna máquina B:\n.claude/skills:\nhandoff\nplano\nprime\nwargame\n\nplanos:\noficina.md\nOK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O plano chegou inteiro e o checador diz OK na máquina B. As 4 skills também.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Com uma segunda máquina de verdade",
+      "sub": "Escolha uma ponte. Nas duas, nenhuma porta fica aberta para a internet.",
+      "passos": [
+        {
+          "titulo": "Repositório privado",
+          "texto": [
+            "Crie um repositório privado no GitHub (ou onde você já usa), faça <code>git push</code> na máquina A e <code>git clone</code> ou <code>git pull</code> na B. É o caminho mais simples."
+          ]
+        },
+        {
+          "titulo": "ssh pela Tailscale",
+          "texto": [
+            "Sem nuvem no meio: instale a Tailscale nas duas máquinas com a mesma conta. Com o MagicDNS (ligado por padrão em redes novas), a máquina B chama a A pelo nome: <code>git clone voce@notebook:projetos/oficina</code>. A máquina A precisa aceitar ssh."
+          ]
+        },
+        {
+          "titulo": "Login em cada máquina",
+          "texto": [
+            "Rode <code>claude</code> e faça <code>/login</code> com a sua conta em cada computador. Não copie a pasta <code>~/.claude</code> de um para outro: ali estão o seu login e as suas skills pessoais."
+          ]
+        },
+        {
+          "titulo": "Dirigir sem levar",
+          "texto": [
+            "<code>claude --remote-control</code> (ou <code>/remote-control</code> numa sessão aberta) deixa você seguir a sessão em claude.ai/code ou no app do Claude. Os arquivos e os comandos continuam na máquina A, que precisa ficar ligada. Existe nos planos Pro, Max, Ultra, Team e Enterprise, não com chave de API."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a9-mala",
+          "titulo": "A mala do seu projeto",
+          "min": 10,
+          "texto": "Copie <code>ferramentas/mala.py</code> para o seu projeto e rode na pasta dele.",
+          "pronto": "python3 ferramentas/mala.py imprime uma linha que começa com OK: e nenhuma linha FALHOU:."
+        },
+        {
+          "id": "a9-levar",
+          "titulo": "Leve e retome",
+          "min": 20,
+          "texto": "Pelo repositório privado ou pela Tailscale, leve o projeto para outro computador (ou outra conta de usuário). Lá, faça o login e rode <code>/prime</code>.",
+          "pronto": "o briefing do /prime na outra máquina traz a próxima ação do seu último handoff."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "O que NÃO deve ir para a outra máquina pelo git?",
+          "opcoes": [
+            "A pasta planos/ com os planos que você já aprovou",
+            "As skills do projeto, em .claude/skills e .agents/skills",
+            "Um arquivo com a senha do wi-fi da associação",
+            "O handoff mais recente, com a próxima ação"
+          ],
+          "certa": 2,
+          "explica": "Planos, skills e handoffs são o trabalho; viajam. Segredo fica fora do git, e o mala.py barra antes do push.",
+          "ref": "s2"
+        },
+        {
+          "p": "Você quer só acompanhar do celular uma sessão que está rodando em casa. O que basta?",
+          "opcoes": [
+            "O Remote Control, com a máquina de casa ligada",
+            "Copiar a pasta ~/.claude para o celular",
+            "Fazer git push dos planos para o celular",
+            "Abrir uma porta do roteador para o Claude Code"
+          ],
+          "certa": 0,
+          "explica": "Com o Remote Control a sessão continua em casa; o celular é só a janela. Nada é copiado e nenhuma porta é aberta.",
+          "ref": "s4"
+        },
+        {
+          "p": "Na máquina B o Claude Code pede login. Qual é o certo?",
+          "opcoes": [
+            "Copiar o ~/.claude da máquina A pelo git, com o login dentro",
+            "Pôr o token do login dentro de planos/ para ele viajar junto",
+            "Usar a máquina B sem login, só com o AGENTS.md do projeto",
+            "Fazer /login com a sua conta na própria máquina B"
+          ],
+          "certa": 3,
+          "explica": "Login é de cada máquina. Copiar a pasta leva junto credencial e skills pessoais que não são do projeto.",
+          "ref": "s4"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Arquivo viaja",
+          "texto": "Planos, war games, handoffs e skills vão pelo git."
+        },
+        {
+          "t": "Segredo fica",
+          "texto": "O mala.py barra senha, chave e token antes do push; login é de cada máquina."
+        },
+        {
+          "t": "Levar ou dirigir",
+          "texto": "Repositório privado ou ssh pela Tailscale para levar; Remote Control para dirigir de longe."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Claude Code: Remote Control (documentação)",
+          "href": "https://code.claude.com/docs/en/remote-control"
+        },
+        {
+          "t": "Tailscale: MagicDNS, chamar a máquina pelo nome (documentação)",
+          "href": "https://tailscale.com/kb/1081/magicdns"
+        }
+      ]
+    }
+  ]
+}

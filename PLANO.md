@@ -3,9 +3,9 @@
 - Público: quem já usa o Claude Code e quer planejar trabalho maior sem se perder.
 - Promessa: sair com um jeito próprio de planejar (skill `/plano`), um portão que impede código antes do seu OK,
   um war game para trabalho arriscado, um executor barato que segue o plano a frio, feedback no trecho e
-  passagem de turno entre sessões e ferramentas.
+  passagem de turno entre sessões, ferramentas e máquinas.
 - Formato: INEMA Learning v7.3. Curso em `~/projetos/formacao-competencia-planejamento-v73`, kit em
-  `~/projetos/formacao-competencia-planejamento-kit` (tags `aula1`…`aula8`). Nada publicado.
+  `~/projetos/formacao-competencia-planejamento-kit` (tags `aula1`…`aula9`). Nada publicado.
 - Caso condutor (nosso): inscrições de uma oficina gratuita de bicicleta de uma associação de bairro (12 vagas,
   lista de espera). Os exemplos da fonte (chatbot de site, site de agência, painel de cliente) não entram.
 
@@ -20,7 +20,8 @@
 | 5 | wargame | simular a execução com o modelo forte: caminho crítico e, por fase, otimista, pessimistas com resposta e saída | plano → modelo forte → por fase: otimista / pessimista → resposta → saída → versão | `/wargame` de uma tarefa sua → `checar_wargame.py` diz `OK:`; `versoes/v1.md` existe | 021 | 07/12/2026: `--model`, `--effort` (low…max), `/effort` |
 | 6 | executor-a-frio | entregar o plano aprovado a uma sessão nova, com modelo mais barato, e conferir pelo "pronto quando" | aprovado → sessão nova → lê tudo → fase → pronto? → (3×) → log | executor roda a fase 1 → `OK: 6 testes` + `planos/oficina-log.md` | 020 (sessão nova), 021 (executor a frio) | 07/12/2026: `claude -p`, `--model haiku`, `--effort low`, `--allowedTools` (rodado de verdade) |
 | 7 | feedback-no-trecho | comentar dentro do plano e ver o Claude responder em cada comentário, sem reescrever o resto | você comenta → regra (paths) → muda o trecho → responde no comentário → pendentes? | 2 comentários seus → `comentarios.py` com `Pendentes: 0` | 022 | 07/12/2026: rules com `paths:`; Google Workspace CLI (`gws drive comments`) como alternativa citada, sem uso |
-| 8 | handoff-portatil | fechar a sessão com handoff, retomar com prime e levar as skills para o Codex | sessão → /handoff → latest.md → sessão nova → /prime → Codex (.agents/skills) | `handoff.py conferir` → `OK:`; `espelhar_skills.py --conferir` → `OK:` | 019, 023 (parcial), 024 (só o conceito modelo × harness × interface) | 07/12/2026: AGENTS.md no Claude Code (só sem CLAUDE.md; senão `@AGENTS.md`), Codex lê AGENTS.md, skills em `.agents/skills`, `/import` no Codex |
+| 8 | handoff-portatil | fechar a sessão com handoff, retomar com prime e levar as skills para o Codex | sessão → /handoff → latest.md → sessão nova → /prime → Codex (.agents/skills) | `handoff.py conferir` → `OK:`; `espelhar_skills.py --conferir` → `OK:` | 019, 023 (parcial), 024 (modelo × ferramenta × arquivos) | 07/12/2026: AGENTS.md no Claude Code (só sem CLAUDE.md; senão `@AGENTS.md`), Codex lê AGENTS.md, skills em `.agents/skills` (a frase do `/import` saiu da aula na revisão 1) |
+| 9 | outra-maquina | levar planos, handoffs e skills para outra máquina pelo git, sem segredo junto, e retomar com /prime; ou dirigir de longe | máquina A → mala.py → (segredo: barra) → ponte git → máquina B → /prime; ou Remote Control | `mala.py` → `OK:`; `/prime` na outra máquina traz a próxima ação | 024 | 07/12/2026: Remote Control (`claude --remote-control`, `/remote-control`; roda na máquina local; Pro, Max, Ultra, Team, Enterprise; sem chave de API); Tailscale MagicDNS (ligado por padrão em tailnets criadas desde 20/10/2022; `ssh usuario@nome-da-maquina`) |
 
 ## Conferências (07/12/2026, docs oficiais; Claude Code 2.1.337, codex-cli 0.174.0)
 
@@ -31,7 +32,8 @@
 - Rules: `.claude/rules/*.md`, campo `paths:` (não `globs:`), com paths carrega sob demanda — https://code.claude.com/docs/en/memory
 - `/context`, `/effort` (low, medium, high, xhigh, max), `--effort`, `/clear` — https://code.claude.com/docs/en/commands
 - AGENTS.md: o Claude Code lê nativo só sem CLAUDE.md; com CLAUDE.md, `@AGENTS.md` — https://code.claude.com/docs/en/memory
-- Codex: AGENTS.md; skills em `.agents/skills` com `name` e `description`; `/import` traz setup do Claude Code — https://developers.openai.com/codex/guides/agents-md , https://developers.openai.com/codex/skills , https://developers.openai.com/codex/migrate
+- Codex: AGENTS.md; skills em `.agents/skills` com `name` e `description` — https://developers.openai.com/codex/guides/agents-md , https://developers.openai.com/codex/skills
+- Remote Control: https://code.claude.com/docs/en/remote-control — Tailscale MagicDNS: https://tailscale.com/kb/1081/magicdns (Tailscale SSH com regras de acesso não é ensinado: a aula usa o ssh comum pelo nome da máquina).
 - Frameworks: BMAD (github.com/bmad-code-org/BMAD-METHOD), Superpowers (github.com/obra/superpowers), GSD arquivado, continua como GSD Core (github.com/open-gsd/gsd-core). Na aula só como exemplo de "framework grande", sem números deles.
 - Google Workspace CLI: github.com/googleworkspace/cli, `gws drive comments`/`replies`. Citado como caminho para quem trabalha em Docs; o kit usa comentários no próprio arquivo (sem API, sem conta de serviço).
 
@@ -40,10 +42,18 @@
 - Números sem fonte fora: custo de framework (US$ 30 × 0,50, 100 mil tokens), "70 % já é nativo", "20 % mais tokens em HTML", setup de terceiros (linhas de CLAUDE.md, PRs por semana). A aula 1 mede com o `medir.py` (estimativa declarada) e manda conferir no `/context`.
 - Escritos do zero (não vieram na fonte): a skill de plano, o gancho que arquiva, o portão, a skill de war game, os prompts de execução e de migração, o checador de cada artefato.
 - Nomes de modelo: só aliases do CLI (`opus`, `sonnet`, `haiku`); nada de versão.
-- Fora deste curso: mineração de conversas antigas e CLAUDE.md enxuto (curso 2, contexto); hooks a fundo (curso 4); vários computadores, Remote Control e interfaces de terceiros (curso 15, agentic-os); Google Docs com conta de serviço (sem API).
+- Fora deste curso: mineração de conversas antigas e CLAUDE.md enxuto (curso 2, contexto); hooks a fundo (curso 4); interfaces de terceiros para comandar várias máquinas, acesso remoto de tela e dev box 24/7 (curso 15, agentic-os); Google Docs com conta de serviço (sem API).
 - Segurança dita na aula 4: o portão não cobre escrita pelo terminal (Bash); é contra pressa, não um cofre.
 
 ## Execução com modelo nas capturas (assinatura, nada de API)
 
 - a2a: `/plano` com `--model sonnet` (1 chamada). a4c, a6a, a7b: `--model haiku` (1 chamada cada). "Pronto quando" estrutural.
 - a5c (war game com opus, esforço alto): só o bloco, sem captura (o aluno roda).
+
+## Revisão 1 (07/12/2026, nota 6,5, reprovado) — o que mudou
+
+- Estado que sobrava entre aulas: o primeiro bloco de cada aula (2 a 9) começa com `git checkout -qf aulaN && git clean -fdq`; `testes/rodar.py` ignora `versoes/` e `conversa.jsonl`. Prova: as aulas 1→9 rodadas em ordem numa bancada só (`captura/em-ordem.sh`).
+- Aula 4: o grep do agente barrado procura só "Portão fechado".
+- Aula 1: comando de clone com `../framework-estudado`; o pedido de `prompts/minerar.md` grava o `padroes.md`; linha na primeira prática sobre a pasta local do kit enquanto o GitHub dá 404.
+- Tema que faltava (aula-fonte 024): aula 9 nova, com `ferramentas/mala.py` (tag `aula9`).
+- Sugestões: quizzes reequilibrados; `--allowedTools` da aula 6 só com `cd` e o teste; glossário no início; `cp -r` pronto na aula 2; frase do `/import` cortada; aula 5 diz o que fazer sem opus; capa e heróis das aulas 6 e 8 refeitos pelo Codex mostrando o problema.

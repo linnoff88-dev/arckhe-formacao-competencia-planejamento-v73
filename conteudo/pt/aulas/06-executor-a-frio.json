@@ -26,7 +26,7 @@
       "t": "Ler o log para auditar o que ele fez e o que ele escolheu"
     }
   ],
-  "hero_alt": "Homem recebe de outra mão uma pasta azul fechada, pronto para começar.",
+  "hero_alt": "Homem numa mesa vazia marca o primeiro quadrado de um checklist; ao lado, um notebook com um visto verde; atrás, desfocada, a parede bagunçada de quem planejou.",
   "secoes": [
     {
       "tipo": "fluxo",
@@ -207,12 +207,12 @@
     {
       "tipo": "codigo",
       "titulo": "Execute a fase 1 a frio",
-      "sub": "Aprova, abre a sessão nova com o haiku e confere pelos testes. Gasta a sua assinatura (pouco: modelo barato, esforço baixo).",
+      "sub": "Aprova, abre a sessão nova com o haiku e confere pelos testes. O --allowedTools libera só o cd e o teste: com python3 livre, o executor poderia rodar o aprovar.py. Gasta pouco da assinatura.",
       "blocos": [
         {
           "rot": "Terminal · o executor a frio",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula6 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/aprovar.py planos/oficina.md\nclaude -p \"$(cat prompts/executar.md)\" --model haiku --effort low --permission-mode acceptEdits --allowedTools \"Bash(python3:*)\" \"Bash(cd:*)\" > /dev/null\nls planos/ exemplos/oficina/\ncd exemplos/oficina && python3 testes_inscricoes.py"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula6 && git clean -fdq && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/aprovar.py planos/oficina.md\nclaude -p \"$(cat prompts/executar.md)\" --model haiku --effort low --permission-mode acceptEdits --allowedTools \"Bash(cd:*)\" \"Bash(python3 testes_inscricoes.py)\" < /dev/null > /dev/null\nls planos/ exemplos/oficina/\ncd exemplos/oficina && python3 testes_inscricoes.py"
         }
       ],
       "saida": {
@@ -306,10 +306,10 @@
         {
           "p": "O plano não dizia o que fazer ao cancelar quem está na espera. O que o pedido do executor manda?",
           "opcoes": [
-            "Escolher a leitura mais conservadora e anotar a dúvida no log",
-            "Parar a execução e apagar o que fez",
-            "Mudar o plano para incluir a regra",
-            "Escolher qualquer regra e não comentar"
+            "Seguir a leitura mais conservadora e anotar a dúvida no log",
+            "Parar a execução na hora e apagar tudo o que já tinha feito",
+            "Mudar o plano aprovado para incluir a regra que faltava",
+            "Escolher qualquer regra que funcione e não comentar nada"
           ],
           "certa": 0,
           "explica": "Ele não muda o plano (está aprovado) nem esconde a escolha: anota no log para você decidir.",

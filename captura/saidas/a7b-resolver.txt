@@ -1,5 +1,5 @@
 Pendentes: 0
 Resolvidos: 2
-  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 nesta linha; a evidência citada (README.md, linha 3) ainda não diz 10, conferir antes do OK
-  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não tem campo de telefone: inscrever(turma, nome, email) só guarda nome e e-mail. Incluir telefone mexe na inscrição, na lista e no dado pessoal a apagar depois; a decisão é sua
+  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10. Atenção: a evidência citada (README.md, linha 3) ainda diz 12 vagas; não mexi no README, para você decidir se corrige também
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque não há telefone no plano: inscrever guarda só nome e e-mail, e a lista usa esses dados. Nada mudou no trecho; se quiser telefone, é uma decisão nova sua
 saída: 0

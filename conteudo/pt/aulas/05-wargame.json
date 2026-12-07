@@ -219,7 +219,7 @@
         {
           "rot": "Terminal · checar dois war games",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\npython3 ferramentas/checar_wargame.py exemplos/war-games/oficina-janeiro/wargame.md\npython3 ferramentas/checar_wargame.py exemplos/war-games/ceu-azul/wargame.md; echo \"saída: $?\""
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula5 && git clean -fdq\npython3 ferramentas/checar_wargame.py exemplos/war-games/oficina-janeiro/wargame.md\npython3 ferramentas/checar_wargame.py exemplos/war-games/ceu-azul/wargame.md; echo \"saída: $?\""
         }
       ],
       "saida": {
@@ -235,12 +235,12 @@
     {
       "tipo": "codigo",
       "titulo": "Rode o seu war game",
-      "sub": "Na conversa, com o modelo forte e esforço alto (o opus aparece no /model se a sua assinatura tiver). Gasta mais da assinatura: use para trabalho arriscado.",
+      "sub": "Na conversa, com o modelo forte e esforço alto (--effort high). Se o opus não aparecer no /model da sua assinatura, use o melhor modelo da lista e mantenha --effort high. Gasta mais da assinatura: use para trabalho arriscado.",
       "blocos": [
         {
           "rot": "Terminal · war game com o modelo forte",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\nclaude --model opus --effort high\n# dentro do Claude Code, digite:\n# /wargame passar as inscrições do caderno para o programa antes da oficina de janeiro"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\nclaude --model opus --effort high\n# dentro do Claude Code, digite:\n# /wargame passar as inscrições do caderno para o programa antes da oficina de janeiro# sem o opus no /model da sua assinatura: use o melhor modelo da lista, sempre com --effort high"
         }
       ]
     },
@@ -304,10 +304,10 @@
         {
           "p": "Por que usar o modelo forte para o war game e o barato para executar?",
           "opcoes": [
-            "Porque pensar nos cenários exige mais capacidade; seguir um plano bem escrito exige menos",
-            "Porque o modelo barato não sabe ler Markdown",
-            "Porque o modelo forte não consegue executar",
-            "Porque a assinatura proíbe executar com o forte"
+            "Pensar nos cenários pede mais capacidade; seguir o plano, menos",
+            "Porque o modelo barato não sabe ler Markdown nem seguir uma lista de fases",
+            "Porque o modelo forte não consegue executar comandos no terminal da máquina",
+            "Porque a assinatura proíbe executar código com o modelo mais forte da lista"
           ],
           "certa": 0,
           "explica": "A inteligência fica no arquivo. O executor não precisa ser genial, precisa seguir e conferir a saída.",

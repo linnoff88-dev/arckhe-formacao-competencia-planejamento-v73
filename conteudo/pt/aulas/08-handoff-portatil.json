@@ -13,15 +13,7 @@
     "manter-setup-portatil"
   ],
   "pecas": [
-    "padroes",
-    "plano",
-    "arquivo",
-    "feedback",
-    "html",
-    "portao",
-    "handoff",
-    "execucao",
-    "wargame"
+    "handoff"
   ],
   "aprende": [
     {
@@ -34,7 +26,7 @@
       "t": "AGENTS.md, @AGENTS.md e as skills em .agents/skills para o Codex"
     }
   ],
-  "hero_alt": "Homem entrega a uma colega um caderno de capa amarela numa passagem de turno.",
+  "hero_alt": "Homem fecha um notebook e, com a outra mão, deixa um caderno amarelo aberto sobre o teclado de um segundo notebook, ligado.",
   "secoes": [
     {
       "tipo": "fluxo",
@@ -188,7 +180,7 @@
         {
           "rot": "Terminal · criar e conferir um handoff",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula8\npython3 ferramentas/handoff.py novo oficina fase 1\npython3 ferramentas/handoff.py conferir; echo \"saída: $?\""
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula8 && git clean -fdq\npython3 ferramentas/handoff.py novo oficina fase 1\npython3 ferramentas/handoff.py conferir; echo \"saída: $?\""
         }
       ],
       "saida": {
@@ -196,7 +188,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>criado: handoffs/2026-12-07-0300-oficina-fase-1.md (latest.md aponta para ele)\nFALTA em handoffs/2026-12-07-0300-oficina-fase-1.md:\n  - seção 'Objetivo' vazia\n  - seção 'Feito' vazia\n  - seção 'Decisões' vazia\n  - seção 'Falta' vazia\n  - seção 'Próxima ação' vazia\n  - seção 'Arquivos' vazia\n  - seção 'Não fazer' vazia\nsaída: 1</pre><p>Na conversa, o <code>/handoff</code> preenche as seções e roda o mesmo conferir até sair <code>OK:</code>.</p>"
+            "html": "<pre>criado: handoffs/2026-12-07-0313-oficina-fase-1.md (latest.md aponta para ele)\nFALTA em handoffs/2026-12-07-0313-oficina-fase-1.md:\n  - seção 'Objetivo' vazia\n  - seção 'Feito' vazia\n  - seção 'Decisões' vazia\n  - seção 'Falta' vazia\n  - seção 'Próxima ação' vazia\n  - seção 'Arquivos' vazia\n  - seção 'Não fazer' vazia\nsaída: 1</pre><p>Na conversa, o <code>/handoff</code> preenche as seções e roda o mesmo conferir até sair <code>OK:</code>.</p>"
           }
         ]
       }
@@ -250,7 +242,7 @@
     {
       "tipo": "codigo",
       "titulo": "Antes de migrar, audite",
-      "sub": "Cole no Claude Code ou no Codex. Ele não muda nada: devolve a tabela e os testes. O Codex também tem o comando /import, que traz configuração do Claude Code.",
+      "sub": "Cole no Claude Code ou no Codex. Ele não muda nada: devolve a tabela e os testes.",
       "blocos": [
         {
           "rot": "Arquivo · prompts/migrar.md (tag aula8)",

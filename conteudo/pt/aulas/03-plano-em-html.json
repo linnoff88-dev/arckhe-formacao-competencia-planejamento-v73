@@ -177,7 +177,7 @@
         {
           "rot": "Terminal · o plano vira página",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula3 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/plano_html.py planos/oficina.md"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula3 && git clean -fdq && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/plano_html.py planos/oficina.md"
         }
       ],
       "saida": {

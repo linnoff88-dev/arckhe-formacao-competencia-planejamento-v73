@@ -1,0 +1,12 @@
+commit: plano da oficina
+push: ok
+na máquina B:
+.claude/skills:
+handoff
+plano
+prime
+wargame
+
+planos:
+oficina.md
+OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª

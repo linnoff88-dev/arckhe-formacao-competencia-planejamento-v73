@@ -1,4 +1,4 @@
-cd ~/formacao-competencia-planejamento-kit && git checkout -q aula4 && mkdir -p planos
+cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula4 && git clean -fdq && mkdir -p planos
 cp exemplos/oficina/plano.md planos/oficina.md
 export CLAUDE_PROJECT_DIR=$PWD
 pede() { echo "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$1\"}}" | python3 ferramentas/ganchos/portao.py; echo "$1 → saída: $?"; }

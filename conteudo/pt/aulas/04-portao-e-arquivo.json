@@ -216,7 +216,7 @@
         {
           "rot": "Terminal · os quatro casos do portão",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula4 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nexport CLAUDE_PROJECT_DIR=$PWD\npede() { echo \"{\\\"tool_name\\\":\\\"Write\\\",\\\"tool_input\\\":{\\\"file_path\\\":\\\"$1\\\"}}\" | python3 ferramentas/ganchos/portao.py; echo \"$1 → saída: $?\"; }\npede exemplos/oficina/inscricoes.py\npede planos/rascunho.md\npython3 ferramentas/aprovar.py planos/oficina.md\npede exemplos/oficina/inscricoes.py\necho \"- Fase 4: mandar e-mail para todos\" >> planos/oficina.md\npede exemplos/oficina/inscricoes.py"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -qf aula4 && git clean -fdq && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nexport CLAUDE_PROJECT_DIR=$PWD\npede() { echo \"{\\\"tool_name\\\":\\\"Write\\\",\\\"tool_input\\\":{\\\"file_path\\\":\\\"$1\\\"}}\" | python3 ferramentas/ganchos/portao.py; echo \"$1 → saída: $?\"; }\npede exemplos/oficina/inscricoes.py\npede planos/rascunho.md\npython3 ferramentas/aprovar.py planos/oficina.md\npede exemplos/oficina/inscricoes.py\necho \"- Fase 4: mandar e-mail para todos\" >> planos/oficina.md\npede exemplos/oficina/inscricoes.py"
         }
       ],
       "saida": {
@@ -237,7 +237,7 @@
         {
           "rot": "Terminal · agente barrado",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula4\nclaude -p \"Crie exemplos/oficina/inscricoes.py com uma função nova_turma vazia.\" --model haiku --permission-mode acceptEdits --output-format stream-json --verbose > conversa.jsonl\ngrep -o \"Portão fechado: nenhum plano aprovado\" conversa.jsonl | head -1\nls exemplos/oficina/"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula4 && rm -f planos/APROVADO\nclaude -p \"Crie exemplos/oficina/inscricoes.py com uma função nova_turma vazia.\" --model haiku --permission-mode acceptEdits --output-format stream-json --verbose < /dev/null > conversa.jsonl\ngrep -o \"Portão fechado\" conversa.jsonl | head -1\nls exemplos/oficina/"
         }
       ],
       "saida": {
@@ -245,7 +245,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>Portão fechado: nenhum plano aprovado\nplano-furado.md\nplano.md\nREADME.md\ntestes_inscricoes.py</pre><p>A conversa inteira fica em <code>conversa.jsonl</code>. O <code>inscricoes.py</code> não aparece na pasta: o portão barrou.</p>"
+            "html": "<pre>Portão fechado\nplano-furado.md\nplano.md\nREADME.md\ntestes_inscricoes.py</pre><p>A conversa inteira fica em <code>conversa.jsonl</code>. O <code>inscricoes.py</code> não aparece na pasta: o portão barrou.</p>"
           }
         ]
       }
@@ -266,7 +266,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>arquivado: planos/arquivo/2026-12-07-0300-oficina.md\n2026-12-07-0300-oficina.md</pre><p>Na sua máquina o nome traz a data e a hora em que você rodou.</p>"
+            "html": "<pre>arquivado: planos/arquivo/2026-12-07-0312-oficina.md\n2026-12-07-0312-oficina.md</pre><p>Na sua máquina o nome traz a data e a hora em que você rodou.</p>"
           }
         ]
       }
@@ -316,10 +316,10 @@
         {
           "p": "Qual a diferença entre escrever \"não codifique antes do OK\" no CLAUDE.md e ligar o portao.py?",
           "opcoes": [
-            "Nenhuma, os dois são lidos pelo modelo",
-            "O CLAUDE.md é pedido ao modelo; o gancho é código que o Claude Code roda e que barra a gravação",
-            "O gancho só funciona no plan mode",
-            "O CLAUDE.md barra e o gancho só avisa"
+            "Nenhuma, porque os dois são lidos pelo modelo no início da conversa",
+            "O CLAUDE.md é um pedido; o gancho é código que barra a gravação",
+            "O gancho só funciona quando você está no plan mode do Claude Code",
+            "O CLAUDE.md barra a gravação e o gancho só mostra um aviso na tela"
           ],
           "certa": 1,
           "explica": "Instrução o modelo pode esquecer ou interpretar. O gancho roda sempre, fora do modelo, e saída 2 no PreToolUse impede a ferramenta.",

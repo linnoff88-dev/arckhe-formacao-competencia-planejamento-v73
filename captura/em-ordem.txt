@@ -1,0 +1,163 @@
+=== a1a-baixar
+aula1
+aula2
+aula3
+aula4
+aula5
+aula6
+aula7
+aula8
+aula9
+exemplos
+ferramentas
+prompts
+README.md
+a1a-baixar: igual à captura
+=== a1b-medir
+setup                           no início    sob demanda   itens
+framework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras
+vanilla                            73 tok         77 tok   1 skills, 0 comandos, 0 agentes, 1 regras
+tok = caracteres / 4 (estimativa). O número exato da sessão: /context
+a1b-medir: igual à captura
+=== a2a-plano
+inscricoes-oficina.md
+OK: 8 suposições com evidência, 6 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+a2a-plano: estrutura ok
+=== a2b-furado
+OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+FALTA em exemplos/oficina/plano-furado.md:
+  - S2 sem 'evidência:'
+  - consequências sem '3ª ordem:'
+  - Fase 2 — gravar em arquivo: falta '- Pronto quando: `comando` → resultado'
+  - sobrou marcador de modelo (<…> ou TODO)
+saída: 1
+a2b-furado: igual à captura
+=== a2c-aprovar
+Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
+plano: planos/oficina.md
+sha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90
+em: 2026-12-07 03:19
+a2c-aprovar: igual à captura
+=== a3a-html
+planos/oficina.html: 6 abas · 3 fases · portão aguardando OK · 0 comentário(s) pendente(s)
+a3a-html: igual à captura
+=== a4a-portao
+Portão fechado: nenhum plano aprovado, então não escrevo exemplos/oficina/inscricoes.py. Grave o plano em planos/ e peça o OK da pessoa (ela roda: python3 ferramentas/aprovar.py planos/<plano>.md).
+exemplos/oficina/inscricoes.py → saída: 2
+planos/rascunho.md → saída: 0
+Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
+exemplos/oficina/inscricoes.py → saída: 0
+Portão fechado: planos/oficina.md mudou depois do OK. Mostre a mudança e peça o OK de novo.
+exemplos/oficina/inscricoes.py → saída: 2
+a4a-portao: igual à captura
+=== a4c-agente-barrado
+Portão fechado
+plano-furado.md
+plano.md
+README.md
+testes_inscricoes.py
+a4c-agente-barrado: estrutura ok
+=== a4b-arquivar
+arquivado: planos/arquivo/2026-12-07-0319-oficina.md
+2026-12-07-0319-oficina.md
+a4b-arquivar: igual à captura
+=== a5a-checar-wargame
+OK: 3 fases, 7 cenários pessimistas com resposta, saída com comando em todas
+FALTA em exemplos/war-games/ceu-azul/wargame.md:
+  - Fase 2 — passar o caderno para o programa: 0 pessimista(s), precisa de 2 ou mais
+  - Fase 3 — conferir e imprimir: pessimista 1 sem '→ resposta:'
+saída: 1
+a5a-checar-wargame: igual à captura
+a5c-wargame-real: interativo, pulado
+=== a5b-versionar
+guardado: exemplos/war-games/oficina-janeiro/versoes/v1.md
+guardado: exemplos/war-games/oficina-janeiro/versoes/v2.md
+v1.md
+v2.md
+a5b-versionar: igual à captura
+=== a6a-executar
+Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
+exemplos/oficina/:
+inscricoes.py
+plano-furado.md
+plano.md
+__pycache__
+README.md
+testes_inscricoes.py
+
+planos/:
+APROVADO
+oficina-log.md
+oficina.md
+OK: 6 testes
+a6a-executar: estrutura ok
+=== a7a-comentar
+Pendentes: 2
+  planos/oficina.md:15  são 10 vagas, não 12
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar
+Resolvidos: 0
+saída: 1
+a7a-comentar: igual à captura
+=== a7b-resolver
+Pendentes: 0
+Resolvidos: 2
+  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não mudei nada. Hoje a inscrição guarda só nome e e-mail (Fase 1) e o plano não pede telefone. Incluir telefone é decisão sua: vira um campo a mais em inscrever e na lista, e é mais um dado pessoal para apagar depois da oficina
+saída: 0
+a7b-resolver: estrutura ok
+=== a8a-handoff
+criado: handoffs/2026-12-07-0320-oficina-fase-1.md (latest.md aponta para ele)
+FALTA em handoffs/2026-12-07-0320-oficina-fase-1.md:
+  - seção 'Objetivo' vazia
+  - seção 'Feito' vazia
+  - seção 'Decisões' vazia
+  - seção 'Falta' vazia
+  - seção 'Próxima ação' vazia
+  - seção 'Arquivos' vazia
+  - seção 'Não fazer' vazia
+saída: 1
+a8a-handoff: igual à captura
+=== a8b-portatil
+@AGENTS.md
+
+No Claude Code: skills em `.claude/skills/` (plano, wargame, handoff, prime); ganchos em `.claude/settings.json`.
+copiadas 4 de 4 skills para .agents/skills (handoff, plano, prime, wargame)
+OK: 4 skills iguais nas duas pastas (handoff, plano, prime, wargame)
+setup                           no início    sob demanda   itens
+formacao-competencia-plan…        491 tok       1742 tok   4 skills, 0 comandos, 0 agentes, 1 regras
+framework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras
+tok = caracteres / 4 (estimativa). O número exato da sessão: /context
+a8b-portatil: igual à captura
+=== a8c-testes
+OK: 16 testes
+a8c-testes: igual à captura
+=== a9a-mala
+vai: planos (1)
+vai: .claude (6)
+vai: AGENTS.md (1)
+vai: CLAUDE.md (1)
+fica: o login do Claude Code e o ~/.claude de cada máquina
+FALHOU: planos/senha-wifi.txt parece segredo e iria no git; tire do projeto ou ponha no .gitignore
+saída: 1
+vai: planos (1)
+vai: .claude (6)
+vai: AGENTS.md (1)
+vai: CLAUDE.md (1)
+fica: o login do Claude Code e o ~/.claude de cada máquina
+OK: 9 arquivos prontos para a outra máquina, nenhum segredo
+a9a-mala: igual à captura
+=== a9b-segunda-maquina
+commit: plano da oficina
+push: ok
+na máquina B:
+.claude/skills:
+handoff
+plano
+prime
+wargame
+
+planos:
+oficina.md
+OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+a9b-segunda-maquina: igual à captura
+em ordem: 0 falha(s)
