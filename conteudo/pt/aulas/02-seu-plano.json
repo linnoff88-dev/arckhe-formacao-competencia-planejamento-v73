@@ -314,7 +314,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nplano: planos/oficina.md\nsha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90\nem: 2026-12-07 03:31</pre>"
+            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nplano: planos/oficina.md\nsha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90\nem: 2026-12-07 04:00</pre>"
           }
         ]
       }
@@ -327,14 +327,14 @@
           "id": "a2-plano",
           "titulo": "Um plano de uma tarefa sua",
           "min": 20,
-          "texto": "No seu projeto, copie a skill e as ferramentas (<code>.claude</code> é pasta oculta): <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/plano .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_plano,aprovar}.py ferramentas/</code>. Rode <code>/plano</code> com uma tarefa real e responda às perguntas.",
+          "texto": "No seu projeto, copie a skill e as ferramentas: <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/plano .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_plano,aprovar}.py ferramentas/</code>. Rode <code>/plano</code> com uma tarefa real. Skill pessoal <code>plano</code> em <code>~/.claude/skills</code> vence a do projeto: renomeie uma.",
           "pronto": "python3 ferramentas/checar_plano.py planos/[seu plano].md imprime uma linha que começa com OK:."
         },
         {
           "id": "a2-suposicao",
           "titulo": "Derrube uma suposição",
           "min": 10,
-          "texto": "Ache no seu plano a suposição de confiança mais baixa. Diga ao Claude o que é verdade e peça para ele ajustar só ela e o que depende dela.",
+          "texto": "Ache a suposição de confiança mais baixa do seu plano. Diga ao Claude o que é verdade e peça para ajustar só ela e o que depende dela.",
           "pronto": "a suposição mudou (ou virou decisão D) e o checador continua dizendo OK:."
         }
       ]

@@ -20,8 +20,8 @@ vanilla                            73 tok         77 tok   1 skills, 0 comandos,
 tok = caracteres / 4 (estimativa). O número exato da sessão: /context
 a1b-medir: igual à captura
 === a2a-plano
-oficina.md
-OK: 7 suposições com evidência, 5 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+oficina-inscricoes.md
+OK: 6 suposições com evidência, 3 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
 a2a-plano: estrutura ok
 === a2b-furado
 OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
@@ -36,7 +36,7 @@ a2b-furado: igual à captura
 Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
 plano: planos/oficina.md
 sha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90
-em: 2026-12-07 03:35
+em: 2026-12-07 04:02
 a2c-aprovar: igual à captura
 === a3a-html
 planos/oficina.html: 6 abas · 3 fases · portão aguardando OK · 0 comentário(s) pendente(s)
@@ -58,8 +58,8 @@ README.md
 testes_inscricoes.py
 a4c-agente-barrado: estrutura ok
 === a4b-arquivar
-arquivado: planos/arquivo/2026-12-07-0335-oficina.md
-2026-12-07-0335-oficina.md
+arquivado: planos/arquivo/2026-12-07-0403-oficina.md
+2026-12-07-0403-oficina.md
 a4b-arquivar: igual à captura
 === a5a-checar-wargame
 OK: 3 fases, 7 cenários pessimistas com resposta, saída com comando em todas
@@ -102,12 +102,12 @@ a7a-comentar: igual à captura
 Pendentes: 0
 Resolvidos: 2
   planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 neste trecho
-  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não tem telefone em lugar nenhum: inscrever(turma, nome, email) só recebe nome e e-mail, e o telefone exigiria mudar a assinatura da Fase 1, a saída da lista e guardar mais dado pessoal. Se quiser o telefone, a decisão é sua
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não tem telefone em nenhum passo: inscrever(turma, nome, email) só guarda nome e e-mail, então a lista não traz telefone. Se a associação quiser o telefone, isso muda a Fase 1 e o dado guardado, e fica para você decidir
 saída: 0
 a7b-resolver: estrutura ok
 === a8a-handoff
-criado: handoffs/2026-12-07-0336-oficina-fase-1.md (latest.md aponta para ele)
-FALTA em handoffs/2026-12-07-0336-oficina-fase-1.md:
+criado: handoffs/2026-12-07-0404-oficina-fase-1.md (latest.md aponta para ele)
+FALTA em handoffs/2026-12-07-0404-oficina-fase-1.md:
   - seção 'Objetivo' vazia
   - seção 'Feito' vazia
   - seção 'Decisões' vazia
@@ -129,7 +129,7 @@ framework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos
 tok = caracteres / 4 (estimativa). O número exato da sessão: /context
 a8b-portatil: igual à captura
 === a8c-testes
-OK: 17 testes
+OK: 20 testes
 a8c-testes: igual à captura
 === a9a-mala
 vai: planos (1)

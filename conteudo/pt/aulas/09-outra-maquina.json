@@ -276,7 +276,7 @@
           "id": "a9-mala",
           "titulo": "A mala do seu projeto",
           "min": 10,
-          "texto": "Copie <code>ferramentas/mala.py</code> para o seu projeto e rode na pasta dele.",
+          "texto": "No seu projeto: <code>mkdir -p ferramentas && cp ~/formacao-competencia-planejamento-kit/ferramentas/mala.py ferramentas/ && python3 ferramentas/mala.py</code>.",
           "pronto": "python3 ferramentas/mala.py imprime uma linha que começa com OK: e nenhuma linha FALHOU:."
         },
         {

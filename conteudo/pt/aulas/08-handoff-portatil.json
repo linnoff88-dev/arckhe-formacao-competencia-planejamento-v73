@@ -188,7 +188,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>criado: handoffs/2026-12-07-0332-oficina-fase-1.md (latest.md aponta para ele)\nFALTA em handoffs/2026-12-07-0332-oficina-fase-1.md:\n  - seção 'Objetivo' vazia\n  - seção 'Feito' vazia\n  - seção 'Decisões' vazia\n  - seção 'Falta' vazia\n  - seção 'Próxima ação' vazia\n  - seção 'Arquivos' vazia\n  - seção 'Não fazer' vazia\nsaída: 1</pre><p>Na conversa, o <code>/handoff</code> preenche as seções e roda o mesmo conferir até sair <code>OK:</code>.</p>"
+            "html": "<pre>criado: handoffs/2026-12-07-0400-oficina-fase-1.md (latest.md aponta para ele)\nFALTA em handoffs/2026-12-07-0400-oficina-fase-1.md:\n  - seção 'Objetivo' vazia\n  - seção 'Feito' vazia\n  - seção 'Decisões' vazia\n  - seção 'Falta' vazia\n  - seção 'Próxima ação' vazia\n  - seção 'Arquivos' vazia\n  - seção 'Não fazer' vazia\nsaída: 1</pre><p>Na conversa, o <code>/handoff</code> preenche as seções e roda o mesmo conferir até sair <code>OK:</code>.</p>"
           }
         ]
       }
@@ -267,7 +267,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>OK: 17 testes</pre>"
+            "html": "<pre>OK: 20 testes</pre>"
           }
         ]
       }
@@ -287,14 +287,14 @@
           "id": "a8-prime",
           "titulo": "Retome no dia seguinte",
           "min": 10,
-          "texto": "Abra uma sessão nova (ou <code>/clear</code>) e rode <code>/prime</code>.",
+          "texto": "Abra uma sessão nova (ou <code>/clear</code>) e rode <code>/prime</code>. Skill pessoal <code>prime</code> ou <code>handoff</code> em <code>~/.claude/skills</code> vence a do projeto: renomeie uma.",
           "pronto": "o briefing traz as 6 linhas (objetivo, não fazer, última decisão, pela metade, próxima ação, conflitos) e o agente não executou nada antes de você mandar."
         },
         {
           "id": "a8-codex",
           "titulo": "As skills no Codex",
           "min": 10,
-          "texto": "Rode o <code>espelhar_skills.py</code> no seu projeto. Se você usa o Codex, abra-o na pasta e peça <code>/plano</code> de uma tarefa pequena.",
+          "texto": "No seu projeto: <code>cp ~/formacao-competencia-planejamento-kit/ferramentas/espelhar_skills.py ferramentas/ && python3 ferramentas/espelhar_skills.py</code>. Se você usa o Codex, abra-o na pasta e peça <code>/plano</code> de uma tarefa pequena.",
           "pronto": "python3 ferramentas/espelhar_skills.py --conferir imprime OK: com as suas skills."
         }
       ]
@@ -321,7 +321,7 @@
             "Nada: o Claude Code lê os dois arquivos sempre, juntos",
             "Apagar o CLAUDE.md para o Claude Code ler só o AGENTS.md",
             "Renomear o AGENTS.md para CLAUDE.md e apagar o antigo",
-            "Pôr a linha @AGENTS.md no CLAUDE.md"
+            "Pôr a linha @AGENTS.md no CLAUDE.md, que importa o arquivo"
           ],
           "certa": 3,
           "explica": "Com CLAUDE.md presente, o Claude Code não lê o AGENTS.md sozinho; a importação @AGENTS.md resolve sem duplicar texto.",

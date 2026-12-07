@@ -238,7 +238,7 @@
           "id": "a3-pagina",
           "titulo": "A página do seu plano",
           "min": 5,
-          "texto": "Copie <code>ferramentas/plano_html.py</code> para o seu projeto e rode com o plano da aula 2.",
+          "texto": "No seu projeto: <code>mkdir -p ferramentas && cp ~/formacao-competencia-planejamento-kit/ferramentas/plano_html.py ferramentas/</code>. Rode com o plano da aula 2.",
           "pronto": "planos/[seu plano].html abre no navegador e mostra 6 abas."
         },
         {

@@ -64,3 +64,11 @@
 - Aula 6: exercício com a cópia do `prompts/executar.md` e como trocar o `--allowedTools` pelo "pronto quando" do aluno.
 - Kit: o portão agora barra o agente de gravar `planos/APROVADO` pelo Write (teste novo; 17 testes na aula 8, 19 na aula 9); a regra de comentários pede que a recusa comece com "não fiz, porque".
 - Sugestões: herói do início refeito com a casa torta e a cancela (alt igual à imagem); heróis de Plano, Página e Handoff refeitos pelo Codex; tamanhos das respostas equilibrados (a certa é a mais longa em 3 de 32 e a 2ª mais longa em 10); nota do `/context` × `medir.py`; aviso de sobrescrita do `settings.json` e como desligar o portão; furo novo na aula 3 (adiamento pela chuva, que o plano não cobre); aula 7 aceita a ideia da recusa; aula 8 lista o que copiar; glossário com slug, subagente, TL;DR e `git switch -qC`, e o sha256 explicado na aula 2.
+
+## Revisão 3 (07/12/2026, nota 7, reprovado) — o que mudou
+
+- Kit: `plano_html.py` confere o sha256 no Estado (como o portão: plano mudado depois do OK aparece "fechado") e mostra todas as linhas de cada ordem nas Consequências; 2 testes novos (20 na aula 8, 22 na aula 9). `prompts/minerar.md` pede "até 3" padrões.
+- Aula 1: bloco "Enquanto o kit não está no GitHub" (igual ao curso 1; sai na publicação) no lugar da nota da primeira prática; "pronto" com até 3 linhas.
+- Aulas 3, 4, 7, 8, 9: `cp` completo nos exercícios; aula 4 com a junção do `settings.json` pedida ao Claude e o aviso de que o portão barra todo arquivo fora de planos/; "pronto" das aulas 4 e 7 conta o sentido, não a frase.
+- Aulas 2 e 8: aviso de que a skill pessoal com o mesmo nome vence a do projeto (conferido em https://code.claude.com/docs/en/skills, 07/12/2026: "personal over project").
+- Glossário sem repetição, com plan mode, Codex, MCP e plugins, BMAD e --allowedTools; perl descrito como é; 2 quizzes com a certa de tamanho igual às outras.

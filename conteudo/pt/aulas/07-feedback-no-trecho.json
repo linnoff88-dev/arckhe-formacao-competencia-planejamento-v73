@@ -194,7 +194,7 @@
     {
       "tipo": "codigo",
       "titulo": "Dois comentários no plano",
-      "sub": "O perl põe os comentários no fim de duas linhas (no seu plano, você escreve no editor).",
+      "sub": "O perl cola um comentário dentro de duas linhas do plano: na suposição S1 e no resumo da fase 3 (no seu plano, você escreve no editor).",
       "blocos": [
         {
           "rot": "Terminal · comentar o plano",
@@ -259,7 +259,7 @@
           "id": "a7-dois",
           "titulo": "Dois comentários no seu plano",
           "min": 10,
-          "texto": "Copie a regra e o <code>comentarios.py</code> para o seu projeto. Comente dois trechos do seu plano e peça: \"Resolva os comentários @voce de planos/[seu plano].md\".",
+          "texto": "No seu projeto: <code>mkdir -p .claude/rules ferramentas && cp ~/formacao-competencia-planejamento-kit/.claude/rules/comentarios.md .claude/rules/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/comentarios.py ferramentas/</code>. Comente dois trechos do seu plano e peça: \"Resolva os comentários @voce de planos/[seu plano].md\".",
           "pronto": "python3 ferramentas/comentarios.py mostra Pendentes: 0 e Resolvidos: 2."
         },
         {
@@ -267,7 +267,7 @@
           "titulo": "Um pedido contra uma decisão travada",
           "min": 10,
           "texto": "Comente um trecho pedindo algo que contradiz uma decisão D do seu plano.",
-          "pronto": "a resposta no comentário diz que não mudou e por quê (a regra pede que comece com \"não fiz, porque\"), e a decisão D continua igual."
+          "pronto": "a resposta no comentário diz que não mudou e por quê, e a decisão D continua igual. Conta o sentido, não a frase exata."
         }
       ]
     },
@@ -302,7 +302,7 @@
         {
           "p": "Você resolveu os comentários e o plano mudou. E o portão da aula 4?",
           "opcoes": [
-            "Fecha até você aprovar de novo: o plano mudou",
+            "Fecha até você aprovar de novo, porque o plano mudou",
             "Continua aberto, porque comentário não conta como mudança",
             "Abre para qualquer arquivo, já que o comentário foi resolvido",
             "Apaga o arquivo de planos e pede um /plano novo do começo"

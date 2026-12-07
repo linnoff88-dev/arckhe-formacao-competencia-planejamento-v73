@@ -171,6 +171,11 @@
           "rot": "Terminal · baixar o kit",
           "icone": "terminal",
           "conteudo": "cd ~ && git clone -q https://github.com/inematds/formacao-competencia-planejamento-kit\ncd formacao-competencia-planejamento-kit && git tag && git checkout -q aula1 && ls"
+        },
+        {
+          "rot": "Enquanto o kit não está no GitHub",
+          "icone": "terminal",
+          "conteudo": "# Se o git clone acima responder 404 (repositório ainda não publicado), use a cópia local:\ngit clone ~/projetos/formacao-competencia-planejamento-kit ~/formacao-competencia-planejamento-kit"
         }
       ],
       "saida": {
@@ -236,7 +241,7 @@
         {
           "rot": "Arquivo · prompts/minerar.md (tag aula1)",
           "icone": "arquivo",
-          "conteudo": "Clonei um framework de agente em ../framework-estudado (não vou instalar). Quero minerar, não casar.\n\nAbra 3 subagentes em paralelo, cada um só lendo:\n1. Como esse framework planeja: que perguntas faz, que arquivos gera, quando para para pedir OK.\n2. O que ele põe no contexto: tamanho dos arquivos de instrução, comandos e agentes que carregam no início.\n3. O que o Claude Code já faz sozinho: para cada recurso do framework, diga se existe nativo\n   (plan mode, skills, rules com paths, hooks, subagentes) e qual.\n\nDepois junte numa tabela: padrão | o que resolve | já existe nativo? | custo de trazer.\nEscolha no máximo 3 padrões que valem a pena e diga como cada um vira UMA peça pequena\n(uma skill, uma regra ou um gancho). Grave os 3 em padroes.md, nesta pasta, uma linha por padrão:\npadrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho.\nNão instale nada e não altere ../framework-estudado."
+          "conteudo": "Clonei um framework de agente em ../framework-estudado (não vou instalar). Quero minerar, não casar.\n\nAbra 3 subagentes em paralelo, cada um só lendo:\n1. Como esse framework planeja: que perguntas faz, que arquivos gera, quando para para pedir OK.\n2. O que ele põe no contexto: tamanho dos arquivos de instrução, comandos e agentes que carregam no início.\n3. O que o Claude Code já faz sozinho: para cada recurso do framework, diga se existe nativo\n   (plan mode, skills, rules com paths, hooks, subagentes) e qual.\n\nDepois junte numa tabela: padrão | o que resolve | já existe nativo? | custo de trazer.\nEscolha no máximo 3 padrões que valem a pena e diga como cada um vira UMA peça pequena\n(uma skill, uma regra ou um gancho). Grave os escolhidos (até 3) em padroes.md, nesta pasta, uma linha por padrão:\npadrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho.\nNão instale nada e não altere ../framework-estudado."
         }
       ]
     },
@@ -248,7 +253,7 @@
           "id": "a1-medir",
           "titulo": "Meça o seu projeto",
           "min": 5,
-          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>. O <code>/context</code> dá mais, porque soma também o seu <code>~/.claude</code> (CLAUDE.md pessoal, skills, plugins, MCP); o <code>medir.py</code> olha só a pasta do projeto. Enquanto o kit não estiver no ar no GitHub, use a pasta local do kit: ela tem o mesmo conteúdo.",
+          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>. O <code>/context</code> dá mais, porque soma também o seu <code>~/.claude</code> (CLAUDE.md pessoal, skills, plugins, MCP); o <code>medir.py</code> olha só a pasta do projeto.",
           "pronto": "você anotou os dois números do medir.py (no início e sob demanda) e qual item mais pesa no /context."
         },
         {
@@ -256,7 +261,7 @@
           "titulo": "Minere 3 padrões",
           "min": 20,
           "texto": "Na pasta do seu projeto, rode <code>git clone https://github.com/obra/superpowers ../framework-estudado</code> (ou troque pelo endereço do BMAD; o nome da pasta fica igual). Abra o Claude Code no seu projeto e cole o pedido acima: ele grava os 3 padrões em <code>padroes.md</code>.",
-          "pronto": "existe um padroes.md com 3 linhas no formato: padrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho."
+          "pronto": "existe um padroes.md com até 3 linhas no formato: padrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho."
         }
       ]
     },

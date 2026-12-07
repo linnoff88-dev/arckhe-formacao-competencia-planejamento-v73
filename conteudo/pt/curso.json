@@ -70,9 +70,6 @@
           "Slug: o nome curto do plano no arquivo, em minúsculas e com hífens (planos/oficina-janeiro.md).",
           "Subagente: uma segunda instância do Claude que o agente abre para uma tarefa à parte e que devolve só o resultado.",
           "TL;DR: o resumo de poucas linhas no topo do plano, para ler em 10 segundos.",
-          "Slug: o nome curto do plano no arquivo, em minúsculas e com hífens (planos/oficina-janeiro.md).",
-          "Subagente: uma segunda instância do Claude que o agente abre para uma tarefa à parte e que devolve só o resultado.",
-          "TL;DR: o resumo de poucas linhas no topo do plano, para ler em 10 segundos.",
           "Gancho (hook): script que o Claude Code roda antes (PreToolUse) ou depois (PostToolUse) de uma ferramenta; saída 2 antes de gravar barra a gravação.",
           "Matcher: a parte do gancho que diz em quais ferramentas ele roda, como Write|Edit.",
           "sha256 (impressão digital): um código calculado do conteúdo do plano; muda se uma letra mudar. É assim que o portão sabe que o plano mudou depois do OK.",
@@ -84,7 +81,11 @@
           "perl -pi -e: troca um trecho dentro de um arquivo pelo terminal; aqui só põe os comentários de exemplo.",
           "Tailscale e MagicDNS: rede privada entre as suas máquinas, em que cada uma é chamada pelo nome.",
           "git switch -qC: cria (ou recria) um ramo do git a partir de onde a pasta está, em silêncio; na aula 9 ele guarda o seu commit fora das tags.",
-          "git switch -qC: cria (ou recria) um ramo do git a partir de onde a pasta está, em silêncio; na aula 9 ele guarda o seu commit fora das tags."
+          "Plan mode: modo do Claude Code em que ele só lê e planeja, sem gravar; liga com Shift+Tab ou /plan.",
+          "Codex: o agente de programação de terminal da OpenAI; lê o AGENTS.md do projeto.",
+          "MCP e plugins: jeitos de dar ferramentas e extensões ao Claude Code; os que você instala na sua conta também ocupam a conversa.",
+          "BMAD e Superpowers: frameworks prontos de agente, com muitos comandos e agentes; a aula 1 estuda um sem instalar.",
+          "--allowedTools: lista do que o claude -p pode rodar sem pedir licença, como \"Bash(python3 testes_inscricoes.py)\"."
         ]
       }
     ]
