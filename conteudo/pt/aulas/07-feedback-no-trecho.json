@@ -187,7 +187,7 @@
         {
           "rot": "Arquivo · .claude/rules/comentarios.md (tag aula7)",
           "icone": "arquivo",
-          "conteudo": "---\npaths:\n  - \"planos/**\"\n  - \"war-games/**\"\n---\n\n# Comentários no trecho\n\n- `<!-- @voce: … -->` é um pedido da pessoa sobre AQUELE trecho. Mude só o trecho; não reescreva o resto.\n- Responda no mesmo comentário, sem apagá-lo: `<!-- @voce: <pedido> | Claude: <o que você mudou> -->`.\n- Pedido que você não vai fazer (ou que contradiz uma decisão travada): responda `| Claude: não fiz, porque …` e deixe a decisão para a pessoa.\n- Ao regenerar o arquivo inteiro, mantenha todos os comentários no lugar.\n- No fim, rode `python3 ferramentas/comentarios.py` e diga quantos ficaram pendentes."
+          "conteudo": "---\npaths:\n  - \"planos/**\"\n  - \"war-games/**\"\n---\n\n# Comentários no trecho\n\n- `<!-- @voce: … -->` é um pedido da pessoa sobre AQUELE trecho. Mude só o trecho; não reescreva o resto.\n- Responda no mesmo comentário, sem apagá-lo: `<!-- @voce: <pedido> | Claude: <o que você mudou> -->`.\n- Pedido que você não vai fazer (ou que contradiz uma decisão travada): comece a resposta com as palavras `| Claude: não fiz, porque …` e deixe a decisão para a pessoa.\n- Ao regenerar o arquivo inteiro, mantenha todos os comentários no lugar.\n- No fim, rode `python3 ferramentas/comentarios.py` e diga quantos ficaram pendentes."
         }
       ]
     },
@@ -228,7 +228,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>Pendentes: 0\nResolvidos: 2\n  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10. Atenção: a evidência citada (README.md, linha 3) ainda diz 12 vagas; não mexi no README, para você decidir se corrige também\n  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque não há telefone no plano: inscrever guarda só nome e e-mail, e a lista usa esses dados. Nada mudou no trecho; se quiser telefone, é uma decisão nova sua\nsaída: 0</pre><p>O texto das respostas muda de uma vez para outra. O que conta: <code>Pendentes: 0</code> e a pergunta do telefone respondida com \"não fiz, porque…\".</p>"
+            "html": "<pre>Pendentes: 0\nResolvidos: 2\n  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 nesta suposição\n  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não mudei o trecho, porque é uma pergunta. Pelo plano atual a turma guarda só nome e e-mail (fase 1, inscrever(turma, nome, email)), então a lista não tem telefone. Incluir o telefone muda inscrever(), o arquivo da turma e a lista; a decisão é sua\nsaída: 0</pre><p>O texto das respostas muda de uma vez para outra. O que conta: <code>Pendentes: 0</code> e a pergunta do telefone respondida sem mudar o trecho, dizendo por quê.</p>"
           }
         ]
       }
@@ -267,7 +267,7 @@
           "titulo": "Um pedido contra uma decisão travada",
           "min": 10,
           "texto": "Comente um trecho pedindo algo que contradiz uma decisão D do seu plano.",
-          "pronto": "a resposta no comentário começa com \"não fiz, porque\" e a decisão D continua igual."
+          "pronto": "a resposta no comentário diz que não mudou e por quê (a regra pede que comece com \"não fiz, porque\"), e a decisão D continua igual."
         }
       ]
     },
@@ -278,9 +278,9 @@
         {
           "p": "Por que o Claude responde DENTRO do comentário em vez de apagá-lo?",
           "opcoes": [
-            "Para ocupar menos linhas",
+            "Para ocupar menos linhas no arquivo e deixar o plano mais curto",
             "Porque o Markdown não deixa apagar um comentário depois de gravado",
-            "Porque o checador exige comentários longos",
+            "Porque o checador exige comentários longos para contar como resolvidos",
             "Para ficar o rastro do pedido e da resposta, e o script contar"
           ],
           "certa": 3,
@@ -304,8 +304,8 @@
           "opcoes": [
             "Fecha até você aprovar de novo: o plano mudou",
             "Continua aberto, porque comentário não conta como mudança",
-            "Abre para qualquer arquivo",
-            "Apaga o arquivo de planos"
+            "Abre para qualquer arquivo, já que o comentário foi resolvido",
+            "Apaga o arquivo de planos e pede um /plano novo do começo"
           ],
           "certa": 0,
           "explica": "Qualquer mudança no plano muda o sha256. É de propósito: plano mudado, OK novo.",

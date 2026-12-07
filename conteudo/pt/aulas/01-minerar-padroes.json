@@ -248,7 +248,7 @@
           "id": "a1-medir",
           "titulo": "Meça o seu projeto",
           "min": 5,
-          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>. Enquanto o kit não estiver no ar no GitHub, use a pasta local do kit: ela tem o mesmo conteúdo.",
+          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>. O <code>/context</code> dá mais, porque soma também o seu <code>~/.claude</code> (CLAUDE.md pessoal, skills, plugins, MCP); o <code>medir.py</code> olha só a pasta do projeto. Enquanto o kit não estiver no ar no GitHub, use a pasta local do kit: ela tem o mesmo conteúdo.",
           "pronto": "você anotou os dois números do medir.py (no início e sob demanda) e qual item mais pesa no /context."
         },
         {
@@ -267,9 +267,9 @@
         {
           "p": "Um framework traz 36 comandos e você usa só 2. O que os outros 34 custam?",
           "opcoes": [
-            "Nada, comando só pesa quando você chama",
+            "Nada, porque um comando só pesa quando você o chama na conversa",
             "Nome e descrição entram no início da conversa",
-            "Só espaço em disco, sem efeito no agente",
+            "Só ocupam espaço em disco, sem nenhum efeito no agente",
             "Eles só pesam se estiverem numa regra sem paths"
           ],
           "certa": 1,
@@ -292,9 +292,9 @@
           "p": "Por que o medir.py fala em estimativa?",
           "opcoes": [
             "Porque ele chama um modelo que pode errar no cálculo",
-            "Porque ele lê só metade dos arquivos",
+            "Porque ele lê só metade dos arquivos de cada pasta do setup",
             "Porque conta caracteres ÷ 4, não tokens",
-            "Porque o tamanho muda a cada sessão"
+            "Porque o tamanho do setup muda a cada sessão que você abre"
           ],
           "certa": 2,
           "explica": "Caracteres ÷ 4 serve para comparar setups entre si. O número exato da sessão está no /context. Ele não chama modelo nenhum.",

@@ -27,7 +27,7 @@
       "t": "Pedir o que falta sem deixar o agente reescrever tudo"
     }
   ],
-  "hero_alt": "Homem aponta para um monitor grande com abas coloridas e blocos de layout.",
+  "hero_alt": "Mulher aponta uma lupa para uma página com abas coloridas, onde um bloco vazio está circulado de vermelho.",
   "secoes": [
     {
       "tipo": "fluxo",
@@ -154,7 +154,7 @@
             "pede>md"
           ],
           "titulo": "Pede só o que faltou.",
-          "texto": "\"E quem falta no sábado? A vaga fica perdida?\" O agente ajusta o plano; você gera a página de novo."
+          "texto": "\"E se a oficina for adiada pela chuva? Quem confirmou continua garantido na nova data?\" O plano não cobre isso. O agente ajusta; você gera a página de novo."
         },
         {
           "acende": [
@@ -259,7 +259,7 @@
           "opcoes": [
             "Porque o HTML deixa o agente mais preciso",
             "Porque o Claude Code só executa planos que estejam em HTML com abas",
-            "Porque HTML ocupa menos contexto",
+            "Porque HTML ocupa menos contexto que Markdown na conversa toda",
             "Porque quem revisa é você, e página com abas se lê melhor"
           ],
           "certa": 3,
@@ -282,7 +282,7 @@
           "p": "Você achou um furo na página. Qual o melhor pedido?",
           "opcoes": [
             "\"Liste o que falta e não mude nada; eu escolho o que entra\"",
-            "\"Refaça o plano inteiro, melhor\"",
+            "\"Refaça o plano inteiro do zero, agora bem melhor e mais completo\"",
             "\"Pode começar a codar e a gente ajusta depois\"",
             "\"Gere a página de novo para ver se o furo some sozinho no final\""
           ],

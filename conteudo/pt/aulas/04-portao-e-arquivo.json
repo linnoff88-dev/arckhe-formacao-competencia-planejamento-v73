@@ -50,7 +50,7 @@
           "icone": "pasta",
           "col": 2,
           "lin": 1,
-          "detalhe": "Planejar pode sempre: <code>planos/</code>, <code>war-games/</code> e <code>handoffs/</code> estão livres."
+          "detalhe": "Planejar pode sempre: <code>planos/</code>, <code>war-games/</code> e <code>handoffs/</code> estão livres, menos o <code>planos/APROVADO</code>: esse só você grava, pelo <code>aprovar.py</code>."
         },
         {
           "id": "ok",
@@ -266,7 +266,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>arquivado: planos/arquivo/2026-12-07-0312-oficina.md\n2026-12-07-0312-oficina.md</pre><p>Na sua máquina o nome traz a data e a hora em que você rodou.</p>"
+            "html": "<pre>arquivado: planos/arquivo/2026-12-07-0331-oficina.md\n2026-12-07-0331-oficina.md</pre><p>Na sua máquina o nome traz a data e a hora em que você rodou.</p>"
           }
         ]
       }
@@ -284,7 +284,7 @@
         {
           "titulo": "Quem aprova",
           "texto": [
-            "O <code>aprovar.py</code> é seu. Se você deixar o agente rodar comandos livres, ele pode rodá-lo também: não libere isso. Permissões e ganchos a fundo ficam no curso 4 da formação."
+            "O <code>aprovar.py</code> é seu, e o portão barra o agente de gravar <code>planos/APROVADO</code> pelo Write. Mas se você deixar o agente rodar comandos livres, ele pode rodar o <code>aprovar.py</code>: não libere isso. Permissões e ganchos a fundo ficam no curso 4."
           ]
         }
       ]
@@ -304,7 +304,7 @@
           "id": "a4-seu",
           "titulo": "O portão no seu projeto",
           "min": 15,
-          "texto": "Copie para o seu projeto <code>.claude/settings.json</code> e a pasta <code>ferramentas/</code> do kit (tag aula4). Peça ao Claude para criar um arquivo de código antes de aprovar qualquer plano.",
+          "texto": "Copie para o seu projeto a pasta <code>ferramentas/</code> do kit (tag aula4) e o <code>.claude/settings.json</code>. Se o seu projeto já tem um <code>settings.json</code>, não sobrescreva: junte o bloco <code>hooks</code> do kit ao seu. Peça ao Claude para criar um arquivo de código antes de aprovar qualquer plano. Para desligar o portão depois, tire o <code>PreToolUse</code> do <code>settings.json</code>.",
           "pronto": "o arquivo não foi criado e a resposta do Claude cita \"Portão fechado\"."
         }
       ]
@@ -329,9 +329,9 @@
           "p": "Você aprovou o plano e depois pediu ao Claude para acrescentar uma fase. O que acontece com o portão?",
           "opcoes": [
             "Continua aberto, porque o OK que você deu vale para o plano para sempre",
-            "Abre só para a fase nova",
+            "Abre só para a fase nova, e as antigas continuam liberadas",
             "Fecha: a impressão digital do plano mudou e ele pede OK de novo",
-            "Apaga o planos/APROVADO sozinho"
+            "Apaga sozinho o planos/APROVADO e o plano antigo da pasta"
           ],
           "certa": 2,
           "explica": "O aprovar.py guarda o sha256 do plano. Plano diferente, sha diferente: decisão travada só muda com OK novo. O arquivo APROVADO continua lá, só não bate.",
@@ -342,7 +342,7 @@
           "opcoes": [
             "Porque só depois de gravar existe a versão nova para copiar",
             "Porque o PreToolUse não recebe o caminho do arquivo que vai ser gravado",
-            "Porque PostToolUse roda mais rápido",
+            "Porque o PostToolUse roda mais rápido que o PreToolUse em tudo",
             "Porque o PreToolUse não deixa copiar arquivos"
           ],
           "certa": 0,

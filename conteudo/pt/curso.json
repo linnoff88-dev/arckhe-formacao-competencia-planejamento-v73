@@ -26,7 +26,7 @@
       "t": "Ver o kit no GitHub",
       "href": "https://github.com/inematds/formacao-competencia-planejamento-kit"
     },
-    "capa_alt": "Planejar antes de construir: uma casinha de blocos construída torta, uma cancela baixada e o plano desenhado num caderno.",
+    "capa_alt": "Mulher com um plano desenhado numa prancheta, diante de uma casinha de blocos construída torta e de uma cancela amarela baixada.",
     "numeros": [
       {
         "v": "4",
@@ -67,6 +67,12 @@
       {
         "t": "Termos que aparecem",
         "itens": [
+          "Slug: o nome curto do plano no arquivo, em minúsculas e com hífens (planos/oficina-janeiro.md).",
+          "Subagente: uma segunda instância do Claude que o agente abre para uma tarefa à parte e que devolve só o resultado.",
+          "TL;DR: o resumo de poucas linhas no topo do plano, para ler em 10 segundos.",
+          "Slug: o nome curto do plano no arquivo, em minúsculas e com hífens (planos/oficina-janeiro.md).",
+          "Subagente: uma segunda instância do Claude que o agente abre para uma tarefa à parte e que devolve só o resultado.",
+          "TL;DR: o resumo de poucas linhas no topo do plano, para ler em 10 segundos.",
           "Gancho (hook): script que o Claude Code roda antes (PreToolUse) ou depois (PostToolUse) de uma ferramenta; saída 2 antes de gravar barra a gravação.",
           "Matcher: a parte do gancho que diz em quais ferramentas ele roda, como Write|Edit.",
           "sha256 (impressão digital): um código calculado do conteúdo do plano; muda se uma letra mudar. É assim que o portão sabe que o plano mudou depois do OK.",
@@ -76,7 +82,9 @@
           "Caminho crítico: a sequência de passos que, se atrasar, atrasa o trabalho inteiro.",
           "Tag do kit e git clean -fdq: a tag deixa a pasta como está naquela aula; o clean apaga o que sobrou das anteriores.",
           "perl -pi -e: troca um trecho dentro de um arquivo pelo terminal; aqui só põe os comentários de exemplo.",
-          "Tailscale e MagicDNS: rede privada entre as suas máquinas, em que cada uma é chamada pelo nome."
+          "Tailscale e MagicDNS: rede privada entre as suas máquinas, em que cada uma é chamada pelo nome.",
+          "git switch -qC: cria (ou recria) um ramo do git a partir de onde a pasta está, em silêncio; na aula 9 ele guarda o seu commit fora das tags.",
+          "git switch -qC: cria (ou recria) um ramo do git a partir de onde a pasta está, em silêncio; na aula 9 ele guarda o seu commit fora das tags."
         ]
       }
     ]

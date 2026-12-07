@@ -1,5 +1,5 @@
 Pendentes: 0
 Resolvidos: 2
-  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10. Atenção: a evidência citada (README.md, linha 3) ainda diz 12 vagas; não mexi no README, para você decidir se corrige também
-  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque não há telefone no plano: inscrever guarda só nome e e-mail, e a lista usa esses dados. Nada mudou no trecho; se quiser telefone, é uma decisão nova sua
+  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 nesta suposição
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não mudei o trecho, porque é uma pergunta. Pelo plano atual a turma guarda só nome e e-mail (fase 1, inscrever(turma, nome, email)), então a lista não tem telefone. Incluir o telefone muda inscrever(), o arquivo da turma e a lista; a decisão é sua
 saída: 0

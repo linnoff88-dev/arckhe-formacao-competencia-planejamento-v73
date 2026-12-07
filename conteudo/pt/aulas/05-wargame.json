@@ -240,7 +240,7 @@
         {
           "rot": "Terminal · war game com o modelo forte",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\nclaude --model opus --effort high\n# dentro do Claude Code, digite:\n# /wargame passar as inscrições do caderno para o programa antes da oficina de janeiro# sem o opus no /model da sua assinatura: use o melhor modelo da lista, sempre com --effort high"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\nclaude --model opus --effort high\n# dentro do Claude Code, digite:\n# /wargame passar as inscrições do caderno para o programa antes da oficina de janeiro"
         }
       ]
     },
@@ -266,6 +266,37 @@
       }
     },
     {
+      "tipo": "passos",
+      "titulo": "A escada: quanto planejar",
+      "sub": "Suba um degrau só quando o de baixo não basta.",
+      "passos": [
+        {
+          "titulo": "Sem plano",
+          "texto": [
+            "Tarefa pequena e reversível: corrigir um texto, renomear uma variável. Peça e confira."
+          ]
+        },
+        {
+          "titulo": "Plano",
+          "texto": [
+            "Mais de um arquivo ou mais de uma sessão: <code>/plano</code> com fases e \"pronto quando\" (aula 2)."
+          ]
+        },
+        {
+          "titulo": "Plano com suposições",
+          "texto": [
+            "Quando o código não responde tudo: suposições com evidência e decisões travadas, que você confere antes do OK."
+          ]
+        },
+        {
+          "titulo": "War game",
+          "texto": [
+            "Quando errar custa caro: produção, dados de gente, prazo que não volta. O modelo forte imagina o que dá errado antes."
+          ]
+        }
+      ]
+    },
+    {
       "tipo": "pratica",
       "titulo": "Sua vez",
       "exercicios": [
@@ -273,7 +304,7 @@
           "id": "a5-wargame",
           "titulo": "Um war game seu",
           "min": 25,
-          "texto": "Escolha uma tarefa arriscada sua (migração, mudança em produção, prazo apertado). Rode <code>/wargame</code> com o modelo forte e esforço alto.",
+          "texto": "Escolha uma tarefa arriscada sua (migração, mudança em produção, prazo apertado). No seu projeto, copie a skill e as duas ferramentas (com o kit na tag aula5 ou depois): <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/wargame .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_wargame,versionar}.py ferramentas/</code>. Rode <code>/wargame</code> com o modelo forte e esforço alto.",
           "pronto": "python3 ferramentas/checar_wargame.py war-games/[sua tarefa]/wargame.md imprime uma linha que começa com OK:."
         },
         {
@@ -295,7 +326,7 @@
             "O war game é mais longo, tem mais fases e mais detalhes de cada passo",
             "O war game só serve para código",
             "Ele supõe que vai dar errado e escreve a resposta de cada cenário",
-            "O war game é escrito pelo modelo barato"
+            "O war game é escrito pelo modelo barato, para economizar a assinatura"
           ],
           "certa": 2,
           "explica": "Tamanho não é a diferença. O plano comum supõe céu azul; o war game traz, por fase, o que costuma dar errado e o que fazer.",
@@ -330,7 +361,7 @@
           "opcoes": [
             "Apagar a versão anterior para não confundir",
             "Pedir ao modelo para lembrar a versão anterior e comparar depois",
-            "Nada, o arquivo de planos guarda tudo",
+            "Nada: o gancho do arquivo de planos já guarda todas as versões",
             "Rodar o versionar.py para guardar a versão atual em versoes/"
           ],
           "certa": 3,

@@ -26,7 +26,7 @@
       "t": "AGENTS.md, @AGENTS.md e as skills em .agents/skills para o Codex"
     }
   ],
-  "hero_alt": "Homem fecha um notebook e, com a outra mão, deixa um caderno amarelo aberto sobre o teclado de um segundo notebook, ligado.",
+  "hero_alt": "Mulher de casaco, indo embora, entrega um caderno amarelo aberto a um colega que acaba de chegar com uma caneca.",
   "secoes": [
     {
       "tipo": "fluxo",
@@ -188,7 +188,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>criado: handoffs/2026-12-07-0313-oficina-fase-1.md (latest.md aponta para ele)\nFALTA em handoffs/2026-12-07-0313-oficina-fase-1.md:\n  - seção 'Objetivo' vazia\n  - seção 'Feito' vazia\n  - seção 'Decisões' vazia\n  - seção 'Falta' vazia\n  - seção 'Próxima ação' vazia\n  - seção 'Arquivos' vazia\n  - seção 'Não fazer' vazia\nsaída: 1</pre><p>Na conversa, o <code>/handoff</code> preenche as seções e roda o mesmo conferir até sair <code>OK:</code>.</p>"
+            "html": "<pre>criado: handoffs/2026-12-07-0332-oficina-fase-1.md (latest.md aponta para ele)\nFALTA em handoffs/2026-12-07-0332-oficina-fase-1.md:\n  - seção 'Objetivo' vazia\n  - seção 'Feito' vazia\n  - seção 'Decisões' vazia\n  - seção 'Falta' vazia\n  - seção 'Próxima ação' vazia\n  - seção 'Arquivos' vazia\n  - seção 'Não fazer' vazia\nsaída: 1</pre><p>Na conversa, o <code>/handoff</code> preenche as seções e roda o mesmo conferir até sair <code>OK:</code>.</p>"
           }
         ]
       }
@@ -234,7 +234,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>@AGENTS.md\n\nNo Claude Code: skills em `.claude/skills/` (plano, wargame, handoff, prime); ganchos em `.claude/settings.json`.\ncopiadas 4 de 4 skills para .agents/skills (handoff, plano, prime, wargame)\nOK: 4 skills iguais nas duas pastas (handoff, plano, prime, wargame)\nsetup                           no início    sob demanda   itens\nformacao-competencia-plan…        491 tok       1742 tok   4 skills, 0 comandos, 0 agentes, 1 regras\nframework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras\ntok = caracteres / 4 (estimativa). O número exato da sessão: /context</pre><p>Volta da aula 1: o kit inteiro, com 4 skills e 2 ganchos, põe cerca de 10 vezes menos texto no início que o setup pesado.</p>"
+            "html": "<pre>@AGENTS.md\n\nNo Claude Code: skills em `.claude/skills/` (plano, wargame, handoff, prime); ganchos em `.claude/settings.json`.\ncopiadas 4 de 4 skills para .agents/skills (handoff, plano, prime, wargame)\nOK: 4 skills iguais nas duas pastas (handoff, plano, prime, wargame)\nsetup                           no início    sob demanda   itens\nformacao-competencia-plan…        491 tok       1748 tok   4 skills, 0 comandos, 0 agentes, 1 regras\nframework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras\ntok = caracteres / 4 (estimativa). O número exato da sessão: /context</pre><p>Volta da aula 1: o kit inteiro, com 4 skills e 2 ganchos, põe cerca de 10 vezes menos texto no início que o setup pesado.</p>"
           }
         ]
       }
@@ -267,7 +267,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>OK: 16 testes</pre>"
+            "html": "<pre>OK: 17 testes</pre>"
           }
         ]
       }
@@ -280,7 +280,7 @@
           "id": "a8-handoff",
           "titulo": "Feche uma sessão de verdade",
           "min": 10,
-          "texto": "No fim de uma sessão de trabalho no seu projeto (com a skill e o <code>handoff.py</code> copiados), rode <code>/handoff</code> com o assunto.",
+          "texto": "Copie para o seu projeto as skills <code>handoff</code> e <code>prime</code> e o <code>handoff.py</code>: <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/{handoff,prime} .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/handoff.py ferramentas/</code>. No fim de uma sessão de trabalho, rode <code>/handoff</code> com o assunto.",
           "pronto": "python3 ferramentas/handoff.py conferir imprime uma linha que começa com OK:."
         },
         {
@@ -309,7 +309,7 @@
             "Publica, já que a sessão anterior decidiu e deixou isso por escrito no handoff",
             "Apaga o handoff para não confundir",
             "Cita no briefing e espera você mandar; handoff é registro, não ordem",
-            "Publica só se o plano estiver aprovado"
+            "Publica, mas só se o plano estiver aprovado no planos/APROVADO"
           ],
           "certa": 2,
           "explica": "O /prime é só leitura. Ação externa ou irreversível sempre espera a sua palavra no momento.",
@@ -318,8 +318,8 @@
         {
           "p": "Seu projeto tem CLAUDE.md e AGENTS.md. Como fazer o Claude Code ler o AGENTS.md?",
           "opcoes": [
-            "Nada: ele lê os dois sempre",
-            "Apagar o CLAUDE.md",
+            "Nada: o Claude Code lê os dois arquivos sempre, juntos",
+            "Apagar o CLAUDE.md para o Claude Code ler só o AGENTS.md",
             "Renomear o AGENTS.md para CLAUDE.md e apagar o antigo",
             "Pôr a linha @AGENTS.md no CLAUDE.md"
           ],

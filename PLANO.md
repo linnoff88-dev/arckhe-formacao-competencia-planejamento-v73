@@ -57,3 +57,10 @@
 - Aula 1: comando de clone com `../framework-estudado`; o pedido de `prompts/minerar.md` grava o `padroes.md`; linha na primeira prática sobre a pasta local do kit enquanto o GitHub dá 404.
 - Tema que faltava (aula-fonte 024): aula 9 nova, com `ferramentas/mala.py` (tag `aula9`).
 - Sugestões: quizzes reequilibrados; `--allowedTools` da aula 6 só com `cd` e o teste; glossário no início; `cp -r` pronto na aula 2; frase do `/import` cortada; aula 5 diz o que fazer sem opus; capa e heróis das aulas 6 e 8 refeitos pelo Codex mostrando o problema.
+
+## Revisão 2 (07/12/2026, nota 7, reprovado) — o que mudou
+
+- Aula 5: seção "A escada: quanto planejar" escrita; bloco do war game sem a linha colada; exercício com o `cp` da skill wargame, `checar_wargame.py` e `versionar.py`.
+- Aula 6: exercício com a cópia do `prompts/executar.md` e como trocar o `--allowedTools` pelo "pronto quando" do aluno.
+- Kit: o portão agora barra o agente de gravar `planos/APROVADO` pelo Write (teste novo; 17 testes na aula 8, 19 na aula 9); a regra de comentários pede que a recusa comece com "não fiz, porque".
+- Sugestões: herói do início refeito com a casa torta e a cancela (alt igual à imagem); heróis de Plano, Página e Handoff refeitos pelo Codex; tamanhos das respostas equilibrados (a certa é a mais longa em 3 de 32 e a 2ª mais longa em 10); nota do `/context` × `medir.py`; aviso de sobrescrita do `settings.json` e como desligar o portão; furo novo na aula 3 (adiamento pela chuva, que o plano não cobre); aula 7 aceita a ideia da recusa; aula 8 lista o que copiar; glossário com slug, subagente, TL;DR e `git switch -qC`, e o sha256 explicado na aula 2.

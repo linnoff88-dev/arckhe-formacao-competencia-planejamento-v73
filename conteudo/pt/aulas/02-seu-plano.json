@@ -26,7 +26,7 @@
       "t": "Conferir a forma do plano e dar o seu OK"
     }
   ],
-  "hero_alt": "Mulher segura em leque cartões em branco, um deles amarelo, ao lado de um notebook.",
+  "hero_alt": "Homem segura três cartões com pontos de interrogação; na mesa, uma pasta fechada com um cadeado.",
   "secoes": [
     {
       "tipo": "fluxo",
@@ -221,7 +221,7 @@
     {
       "tipo": "codigo",
       "titulo": "Rode o /plano de verdade",
-      "sub": "Pelo terminal, sem conversa (claude -p): sem como perguntar, ele grava as perguntas em \"Perguntas em aberto\". Gasta a sua assinatura. O <code>git clean -fdq</code> apaga sobras das aulas anteriores no kit.",
+      "sub": "Pelo terminal (claude -p), sem como perguntar: ele grava as \"Perguntas em aberto\". Gasta a assinatura. O <code>git clean -fdq</code> apaga sobras das aulas anteriores.",
       "blocos": [
         {
           "rot": "Terminal · /plano com o Claude",
@@ -234,7 +234,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>oficina.md\nOK: 7 suposições com evidência, 4 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O nome do arquivo e as contagens mudam a cada vez: é o modelo escrevendo. O que não muda é a linha começar por <code>OK:</code>. Abra o plano e leia as suposições.</p>"
+            "html": "<pre>oficina.md\nOK: 6 suposições com evidência, 4 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O nome do arquivo e as contagens mudam a cada vez. O que não muda: a linha começa por <code>OK:</code>. Abra o plano e leia as suposições.</p>"
           }
         ]
       }
@@ -301,7 +301,7 @@
     {
       "tipo": "codigo",
       "titulo": "O OK é seu",
-      "sub": "O aprovar.py confere o plano e grava a impressão digital dele. Na aula 4, um gancho usa isso para barrar código antes do OK.",
+      "sub": "O aprovar.py grava a impressão digital do plano (sha256: muda se uma letra mudar). A aula 4 usa isso.",
       "blocos": [
         {
           "rot": "Terminal · aprovar o plano",
@@ -314,7 +314,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nplano: planos/oficina.md\nsha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90\nem: 2026-12-07 03:12</pre>"
+            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nplano: planos/oficina.md\nsha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90\nem: 2026-12-07 03:31</pre>"
           }
         ]
       }
@@ -349,7 +349,7 @@
             "Faz 4 perguntas mesmo assim, por segurança",
             "Pula as perguntas e vai direto às suposições",
             "Começa a escrever o código, já que está tudo claro",
-            "Pede um pedido mais curto"
+            "Pede que você reescreva o pedido em bem menos palavras"
           ],
           "certa": 1,
           "explica": "Detalhe alto pula para o estágio 3. Perguntar o que já foi dito cansa; escrever código antes do OK quebra o portão.",
@@ -372,8 +372,8 @@
           "opcoes": [
             "Lista a pergunta em aberto e marca a suposição \"a confirmar\"",
             "Escolhe a resposta mais provável e segue sem avisar ninguém no plano",
-            "Para com erro e não grava plano",
-            "Espera até você responder no terminal"
+            "Para com uma mensagem de erro e não grava plano nenhum na pasta",
+            "Espera você responder no terminal, sem gravar nada até lá"
           ],
           "certa": 0,
           "explica": "A regra da skill é não inventar resposta: a dúvida fica visível no plano para você confirmar antes do OK.",

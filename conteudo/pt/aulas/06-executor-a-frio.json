@@ -270,7 +270,7 @@
           "id": "a6-sua",
           "titulo": "A fase 1 do seu plano",
           "min": 20,
-          "texto": "Aprove o seu plano da aula 2, troque o caminho do plano em <code>prompts/executar.md</code> e rode o executor numa sessão nova.",
+          "texto": "Aprove o seu plano da aula 2 e copie o pedido: <code>mkdir -p prompts && cp ~/formacao-competencia-planejamento-kit/prompts/executar.md prompts/</code>. Nele, troque <code>planos/oficina.md</code> e <code>planos/oficina-log.md</code> pelos nomes do seu plano. No comando do executor, troque <code>\"Bash(python3 testes_inscricoes.py)\"</code> pelo comando do \"pronto quando\" da sua fase 1, por exemplo <code>\"Bash(npm test)\"</code>; se ele começa com <code>cd</code>, mantenha o <code>\"Bash(cd:*)\"</code>. Rode numa sessão nova.",
           "pronto": "o comando do \"pronto quando\" da sua fase 1 dá o resultado escrito no plano, e o log tem uma linha por passo."
         }
       ]
@@ -295,9 +295,9 @@
           "p": "O executor respondeu \"Terminei a fase 1\". O que confere se é verdade?",
           "opcoes": [
             "A resposta dele, se for longa e detalhada, com a lista de passos",
-            "Pedir para ele confirmar de novo",
+            "Pedir para ele confirmar de novo, com mais detalhes desta vez",
             "Rodar o comando do \"pronto quando\" e ver o resultado esperado",
-            "Ver se o arquivo do código existe"
+            "Ver se o arquivo do código existe na pasta e tem a função pedida"
           ],
           "certa": 2,
           "explica": "O arquivo existir não prova que funciona, e o agente confirmar não é prova. O comando da fase é.",
