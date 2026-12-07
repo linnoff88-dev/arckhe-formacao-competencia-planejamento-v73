@@ -72,3 +72,9 @@
 - Aulas 3, 4, 7, 8, 9: `cp` completo nos exercícios; aula 4 com a junção do `settings.json` pedida ao Claude e o aviso de que o portão barra todo arquivo fora de planos/; "pronto" das aulas 4 e 7 conta o sentido, não a frase.
 - Aulas 2 e 8: aviso de que a skill pessoal com o mesmo nome vence a do projeto (conferido em https://code.claude.com/docs/en/skills, 07/12/2026: "personal over project").
 - Glossário sem repetição, com plan mode, Codex, MCP e plugins, BMAD e --allowedTools; perl descrito como é; 2 quizzes com a certa de tamanho igual às outras.
+
+## Revisão 4 (07/12/2026)
+
+- Defeito: o `mala.py` dava falsa segurança. Agora ele olha todo arquivo que o git levaria (`git ls-files` + novos não ignorados), barra pelo nome (`.env`, chaves, credenciais, `settings.local.json`) e pelo conteúdo (`senha:`/`token=`/`api_key`, chave privada, prefixos `sk-`, `ghp_`, `github_pat_`, `AKIA`, `xox?-`) e sai 1. Teste novo no kit com o cenário do revisor (`.env` na raiz, `notas-acesso.md` com token, chave dentro do plano): `OK: 23 testes`. A aula 9 manda ler o `git status` antes do push; a máquina B simulada mostra o `git status` e recebe um handoff.
+- Sugestões: aviso da licença para ler `../framework-estudado` e do custo (aula 1); aviso de que o war game passa de 10 min (aula 5); aviso de skill pessoal + `/skills` no bloco de cópia (aulas 2 e 8); exemplo da aula 7 alinhado à regra; linha exata para desligar o portão (aula 4); bloco "O que usar para planejar" (Claude Code × Codex × MCP × plugin, conferido em code.claude.com/docs/en/plugins e /mcp em 07/12/2026) na aula 8; quizzes rebalanceados (a certa deixou de ser a mais curta em 11 perguntas; sobra 03.1, de rótulos "1ª/2ª/3ª ordem", e 06.1, com 3 letras de diferença).
+- Fica para a publicação: o "PRO" do cabeçalho e o link do kit (404 até o push), por ordem do coordenador.

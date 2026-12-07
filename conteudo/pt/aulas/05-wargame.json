@@ -235,7 +235,7 @@
     {
       "tipo": "codigo",
       "titulo": "Rode o seu war game",
-      "sub": "Na conversa, com o modelo forte e esforço alto (--effort high). Se o opus não aparecer no /model da sua assinatura, use o melhor modelo da lista e mantenha --effort high. Gasta mais da assinatura: use para trabalho arriscado.",
+      "sub": "Na conversa, com o modelo forte e esforço alto (--effort high). Se o opus não aparecer no /model da sua assinatura, use o melhor modelo da lista e mantenha --effort high. Pode levar mais de 10 minutos num projeto pequeno: não travou. Gasta mais da assinatura: use para trabalho arriscado.",
       "blocos": [
         {
           "rot": "Terminal · war game com o modelo forte",
@@ -335,7 +335,7 @@
         {
           "p": "Por que usar o modelo forte para o war game e o barato para executar?",
           "opcoes": [
-            "Pensar nos cenários pede mais capacidade; seguir o plano, menos",
+            "Pensar nos cenários de falha pede mais capacidade; seguir um plano pronto pede menos",
             "Porque o modelo barato não sabe ler Markdown nem seguir uma lista de fases",
             "Porque o modelo forte não consegue executar comandos no terminal da máquina",
             "Porque a assinatura proíbe executar código com o modelo mais forte da lista"
@@ -347,13 +347,13 @@
         {
           "p": "\"Pessimista 1: o Docker está parado.\" O que falta nessa linha?",
           "opcoes": [
-            "Nada, já está completa",
-            "A resposta: o que o executor faz quando acontecer",
+            "Nada: a linha já diz o cenário, e isso basta para o executor",
+            "O que o executor deve fazer quando encontrar o Docker parado",
             "A probabilidade, em porcentagem, de o Docker estar parado",
-            "O nome de quem vai consertar"
+            "O nome da pessoa que vai consertar o Docker quando ele cair"
           ],
           "certa": 1,
-          "explica": "Sem resposta, o pessimista é só medo, e o checador reclama (\"sem '→ resposta:'\").",
+          "explica": "Sem o que fazer, o pessimista é só medo, e o checador reclama (\"sem '→ resposta:'\").",
           "ref": "s3"
         },
         {

@@ -209,7 +209,7 @@
     {
       "tipo": "codigo",
       "titulo": "A skill inteira",
-      "sub": "Uma skill é uma pasta com um SKILL.md. O $ARGUMENTS recebe o que você escreve depois de /plano.",
+      "sub": "Uma skill é uma pasta com um SKILL.md. O $ARGUMENTS recebe o texto depois de /plano.",
       "blocos": [
         {
           "rot": "Arquivo · .claude/skills/plano/SKILL.md (tag aula2)",
@@ -221,7 +221,7 @@
     {
       "tipo": "codigo",
       "titulo": "Rode o /plano de verdade",
-      "sub": "Pelo terminal (claude -p), sem como perguntar: ele grava as \"Perguntas em aberto\". Gasta a assinatura. O <code>git clean -fdq</code> apaga sobras das aulas anteriores.",
+      "sub": "Pelo terminal (claude -p), sem como perguntar: ele grava as \"Perguntas em aberto\". Gasta a assinatura. O <code>git clean</code> apaga sobras.",
       "blocos": [
         {
           "rot": "Terminal · /plano com o Claude",
@@ -327,14 +327,14 @@
           "id": "a2-plano",
           "titulo": "Um plano de uma tarefa sua",
           "min": 20,
-          "texto": "No seu projeto, copie a skill e as ferramentas: <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/plano .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_plano,aprovar}.py ferramentas/</code>. Rode <code>/plano</code> com uma tarefa real. Skill pessoal <code>plano</code> em <code>~/.claude/skills</code> vence a do projeto: renomeie uma.",
+          "texto": "No seu projeto, copie a skill e as ferramentas: <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/plano .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_plano,aprovar}.py ferramentas/</code>. Rode <code>/plano</code> com uma tarefa real. Skill pessoal <code>plano</code> em <code>~/.claude/skills</code> vence a do projeto: renomeie uma; o <code>/skills</code> mostra qual carregou.",
           "pronto": "python3 ferramentas/checar_plano.py planos/[seu plano].md imprime uma linha que começa com OK:."
         },
         {
           "id": "a2-suposicao",
           "titulo": "Derrube uma suposição",
           "min": 10,
-          "texto": "Ache a suposição de confiança mais baixa do seu plano. Diga ao Claude o que é verdade e peça para ajustar só ela e o que depende dela.",
+          "texto": "Ache a suposição de confiança mais baixa. Diga ao Claude o que é verdade e peça para ajustar só ela e o que depende dela.",
           "pronto": "a suposição mudou (ou virou decisão D) e o checador continua dizendo OK:."
         }
       ]
@@ -358,13 +358,13 @@
         {
           "p": "Qual destas suposições está no formato certo?",
           "opcoes": [
-            "S1 · São 12 vagas por oficina, como a associação disse no grupo do bairro na semana passada",
+            "S1 · 12 vagas · evidência: a associação disse no grupo · confiança: alta",
             "S1 · São 12 vagas · confiança: alta · conferir com a associação no sábado",
             "S1 · 12 vagas · evidência: README.md:3 · confiança: alta · se errada: muda o padrão",
-            "S1 · Acho que são umas 12 vagas na oficina, confirmar com alguém depois"
+            "S1 · 12 vagas · evidência: acho que é isso · se errada: confirmar depois"
           ],
           "certa": 2,
-          "explica": "Suposição útil diz de onde veio, quanto confia e o que quebra se estiver errada. Sem evidência, você não tem como conferir.",
+          "explica": "Suposição útil diz de onde veio (arquivo e linha), quanto confia e o que quebra se estiver errada.",
           "ref": "passos"
         },
         {
@@ -382,10 +382,10 @@
         {
           "p": "O checar_plano.py disse OK. Isso garante que o plano é bom?",
           "opcoes": [
-            "Sim, ele lê o código e confere a lógica",
+            "Sim: ele lê o código do projeto e confere a lógica de cada fase",
             "Sim, se todas as suposições tiverem confiança alta no plano",
-            "Só se o plano tiver 3 fases ou mais",
-            "Não: ele confere a forma; se é bom, quem julga é você"
+            "Não: ele só confere quando o plano tem 3 fases ou mais",
+            "Não: ele confere só a forma; se o plano é bom, quem julga é você"
           ],
           "certa": 3,
           "explica": "Ele confere títulos, campos e \"pronto quando\" com comando. Plano bem formatado pode estar errado; por isso o OK é seu.",

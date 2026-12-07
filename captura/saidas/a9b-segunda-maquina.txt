@@ -1,4 +1,8 @@
-commit: plano da oficina
+mala: ok
+A  handoffs/2026-12-07-0420-oficina-fase-2.md
+A  handoffs/latest.md
+A  planos/oficina.md
+commit: plano e handoff da oficina
 push: ok
 na máquina B:
 .claude/skills:
@@ -6,6 +10,10 @@ handoff
 plano
 prime
 wargame
+
+handoffs:
+2026-12-07-0420-oficina-fase-2.md
+latest.md
 
 planos:
 oficina.md

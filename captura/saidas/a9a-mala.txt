@@ -1,13 +1,8 @@
-vai: planos (1)
-vai: .claude (6)
-vai: AGENTS.md (1)
-vai: CLAUDE.md (1)
+vai: .claude (6), .gitignore (1), AGENTS.md (1), CLAUDE.md (1), README.md (1), exemplos (58), ferramentas (12), planos (2), prompts (3), testes (1)
 fica: o login do Claude Code e o ~/.claude de cada máquina
-FALHOU: planos/senha-wifi.txt parece segredo e iria no git; tire do projeto ou ponha no .gitignore
+FALHOU: planos/senha-wifi.txt: nome de arquivo de segredo
+Tire do projeto, ponha no .gitignore ou troque o valor por um lugar fora do git. Depois rode de novo.
 saída: 1
-vai: planos (1)
-vai: .claude (6)
-vai: AGENTS.md (1)
-vai: CLAUDE.md (1)
+vai: .claude (6), .gitignore (1), AGENTS.md (1), CLAUDE.md (1), README.md (1), exemplos (58), ferramentas (12), planos (1), prompts (3), testes (1)
 fica: o login do Claude Code e o ~/.claude de cada máquina
-OK: 9 arquivos prontos para a outra máquina, nenhum segredo
+OK: 85 arquivos prontos para a outra máquina, nenhum segredo à vista (confira também o git status)

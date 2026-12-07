@@ -58,7 +58,7 @@
           "icone": "cadeado",
           "col": 2,
           "lin": 1,
-          "detalhe": "Lista o que vai (planos, war games, handoffs, <code>.claude/</code>, <code>.agents/</code>, AGENTS.md) e barra arquivo com cara de senha, chave ou token."
+          "detalhe": "Olha todo arquivo que o git levaria (os versionados e os novos que o <code>.gitignore</code> não esconde) e barra senha, chave ou token, pelo nome e pelo conteúdo. É rede de segurança: leia também o <code>git status</code>."
         },
         {
           "id": "ponte",
@@ -169,7 +169,7 @@
             "ponte>b"
           ],
           "titulo": "Push aqui, pull lá.",
-          "texto": "O git leva só o que está versionado."
+          "texto": "Leia o <code>git status</code>: só vai o que aparece ali. O git leva só o que está versionado."
         },
         {
           "acende": [
@@ -198,7 +198,7 @@
     {
       "tipo": "codigo",
       "titulo": "Confira a mala",
-      "sub": "O bloco põe uma senha de propósito dentro de planos/ e depois tira.",
+      "sub": "O bloco põe uma senha de propósito dentro de planos/ e depois tira. O mala.py olha todo arquivo que o git levaria, pelo nome e pelo conteúdo.",
       "blocos": [
         {
           "rot": "Terminal · conferir a mala",
@@ -211,7 +211,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>vai: planos (1)\nvai: .claude (6)\nvai: AGENTS.md (1)\nvai: CLAUDE.md (1)\nfica: o login do Claude Code e o ~/.claude de cada máquina\nFALHOU: planos/senha-wifi.txt parece segredo e iria no git; tire do projeto ou ponha no .gitignore\nsaída: 1\nvai: planos (1)\nvai: .claude (6)\nvai: AGENTS.md (1)\nvai: CLAUDE.md (1)\nfica: o login do Claude Code e o ~/.claude de cada máquina\nOK: 9 arquivos prontos para a outra máquina, nenhum segredo</pre>"
+            "html": "<pre>vai: .claude (6), .gitignore (1), AGENTS.md (1), CLAUDE.md (1), README.md (1), exemplos (58), ferramentas (12), planos (2), prompts (3), testes (1)\nfica: o login do Claude Code e o ~/.claude de cada máquina\nFALHOU: planos/senha-wifi.txt: nome de arquivo de segredo\nTire do projeto, ponha no .gitignore ou troque o valor por um lugar fora do git. Depois rode de novo.\nsaída: 1\nvai: .claude (6), .gitignore (1), AGENTS.md (1), CLAUDE.md (1), README.md (1), exemplos (58), ferramentas (12), planos (1), prompts (3), testes (1)\nfica: o login do Claude Code e o ~/.claude de cada máquina\nOK: 85 arquivos prontos para a outra máquina, nenhum segredo à vista (confira também o git status)</pre>"
           }
         ]
       }
@@ -219,12 +219,12 @@
     {
       "tipo": "codigo",
       "titulo": "Uma segunda máquina, simulada",
-      "sub": "Sem rede: uma pasta faz o papel do repositório privado e outra faz o papel da máquina B. Precisa do git configurado com seu nome e e-mail.",
+      "sub": "Sem rede: uma pasta faz o papel do repositório privado e outra, o da máquina B. Leva plano, skills e um handoff (aqui só o esqueleto), e mostra o git status antes do commit. Precisa do git com seu nome e e-mail.",
       "blocos": [
         {
           "rot": "Terminal · levar para a máquina B",
           "icone": "terminal",
-          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula9 && git switch -qC minha-maquina && mkdir -p planos\n[ -f planos/oficina.md ] || cp exemplos/oficina/plano.md planos/oficina.md\ngit add planos .claude AGENTS.md CLAUDE.md && git commit -qm \"plano da oficina\" && echo \"commit: plano da oficina\"\nPONTE=$(mktemp -d)/ponte.git && git init -q --bare \"$PONTE\" && git push -q \"$PONTE\" HEAD:main && echo \"push: ok\"\nB=$(mktemp -d)/maquina-b && git clone -q -b main \"$PONTE\" \"$B\" && cd \"$B\" && echo \"na máquina B:\"\nls planos .claude/skills\npython3 ferramentas/checar_plano.py planos/oficina.md"
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula9 && git switch -qC minha-maquina && mkdir -p planos\n[ -f planos/oficina.md ] || cp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/handoff.py novo oficina fase 2 > /dev/null\npython3 ferramentas/mala.py > /dev/null && echo \"mala: ok\"\ngit add planos handoffs .claude AGENTS.md CLAUDE.md && git status --short\ngit commit -qm \"plano e handoff da oficina\" && echo \"commit: plano e handoff da oficina\"\nPONTE=$(mktemp -d)/ponte.git && git init -q --bare \"$PONTE\" && git push -q \"$PONTE\" HEAD:main && echo \"push: ok\"\nB=$(mktemp -d)/maquina-b && git clone -q -b main \"$PONTE\" \"$B\" && cd \"$B\" && echo \"na máquina B:\"\nls planos handoffs .claude/skills\npython3 ferramentas/checar_plano.py planos/oficina.md"
         }
       ],
       "saida": {
@@ -232,7 +232,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>commit: plano da oficina\npush: ok\nna máquina B:\n.claude/skills:\nhandoff\nplano\nprime\nwargame\n\nplanos:\noficina.md\nOK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O plano chegou inteiro e o checador diz OK na máquina B. As 4 skills também.</p>"
+            "html": "<pre>mala: ok\nA  handoffs/2026-12-07-0420-oficina-fase-2.md\nA  handoffs/latest.md\nA  planos/oficina.md\ncommit: plano e handoff da oficina\npush: ok\nna máquina B:\n.claude/skills:\nhandoff\nplano\nprime\nwargame\n\nhandoffs:\n2026-12-07-0420-oficina-fase-2.md\nlatest.md\n\nplanos:\noficina.md\nOK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O plano, o handoff e as 4 skills chegaram; o checador diz OK na máquina B. Lá, o <code>/prime</code> começa pelo <code>handoffs/latest.md</code>.</p>"
           }
         ]
       }
@@ -283,7 +283,7 @@
           "id": "a9-levar",
           "titulo": "Leve e retome",
           "min": 20,
-          "texto": "Pelo repositório privado ou pela Tailscale, leve o projeto para outro computador (ou outra conta de usuário). Lá, faça o login e rode <code>/prime</code>.",
+          "texto": "Pelo repositório privado ou pela Tailscale, leve o projeto para outro computador (ou outra conta de usuário). Antes do push, rode o <code>mala.py</code> e leia o <code>git status</code>. Lá, faça o login e rode <code>/prime</code>.",
           "pronto": "o briefing do /prime na outra máquina traz a próxima ação do seu último handoff."
         }
       ]
@@ -301,7 +301,7 @@
             "O handoff mais recente, com a próxima ação"
           ],
           "certa": 2,
-          "explica": "Planos, skills e handoffs são o trabalho; viajam. Segredo fica fora do git, e o mala.py barra antes do push.",
+          "explica": "Planos, skills e handoffs são o trabalho; viajam. Segredo fica fora do git: o mala.py ajuda a achar, e o git status mostra o que vai.",
           "ref": "s2"
         },
         {
@@ -322,7 +322,7 @@
             "Copiar o ~/.claude da máquina A pelo git, com o login dentro",
             "Pôr o token do login dentro de planos/ para ele viajar junto",
             "Usar a máquina B sem login, só com o AGENTS.md do projeto",
-            "Fazer /login com a sua conta na própria máquina B"
+            "Fazer /login com a sua conta na própria máquina B, que guarda o login dela"
           ],
           "certa": 3,
           "explica": "Login é de cada máquina. Copiar a pasta leva junto credencial e skills pessoais que não são do projeto.",

@@ -253,14 +253,14 @@
           "id": "a1-medir",
           "titulo": "Meça o seu projeto",
           "min": 5,
-          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>. O <code>/context</code> dá mais, porque soma também o seu <code>~/.claude</code> (CLAUDE.md pessoal, skills, plugins, MCP); o <code>medir.py</code> olha só a pasta do projeto.",
+          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>. O <code>/context</code> dá mais: soma o seu <code>~/.claude</code> (skills, plugins, MCP).",
           "pronto": "você anotou os dois números do medir.py (no início e sob demanda) e qual item mais pesa no /context."
         },
         {
           "id": "a1-minerar",
           "titulo": "Minere 3 padrões",
           "min": 20,
-          "texto": "Na pasta do seu projeto, rode <code>git clone https://github.com/obra/superpowers ../framework-estudado</code> (ou troque pelo endereço do BMAD; o nome da pasta fica igual). Abra o Claude Code no seu projeto e cole o pedido acima: ele grava os 3 padrões em <code>padroes.md</code>.",
+          "texto": "Na pasta do seu projeto, rode <code>git clone https://github.com/obra/superpowers ../framework-estudado</code> (ou troque pelo endereço do BMAD; o nome da pasta fica igual). Abra o Claude Code no seu projeto e cole o pedido acima: ele grava os 3 padrões em <code>padroes.md</code>. O Claude Code vai pedir licença para ler <code>../framework-estudado</code>, que fica fora do projeto: é normal. Três subagentes gastam mais da assinatura.",
           "pronto": "existe um padroes.md com até 3 linhas no formato: padrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho."
         }
       ]
@@ -273,7 +273,7 @@
           "p": "Um framework traz 36 comandos e você usa só 2. O que os outros 34 custam?",
           "opcoes": [
             "Nada, porque um comando só pesa quando você o chama na conversa",
-            "Nome e descrição entram no início da conversa",
+            "Nome e descrição de cada um entram no início de toda conversa",
             "Só ocupam espaço em disco, sem nenhum efeito no agente",
             "Eles só pesam se estiverem numa regra sem paths"
           ],
@@ -284,7 +284,7 @@
         {
           "p": "Os subagentes acharam que as \"fases\" do framework fazem o mesmo que o plan mode. O que fazer?",
           "opcoes": [
-            "Usar o plan mode e não trazer nada",
+            "Usar o plan mode que já existe e não trazer nada do framework",
             "Copiar as fases do framework para o seu CLAUDE.md",
             "Instalar o framework só para ter as fases",
             "Criar uma skill igual às fases, por garantia"
@@ -298,7 +298,7 @@
           "opcoes": [
             "Porque ele chama um modelo que pode errar no cálculo",
             "Porque ele lê só metade dos arquivos de cada pasta do setup",
-            "Porque conta caracteres ÷ 4, não tokens",
+            "Porque conta caracteres e divide por 4, em vez de contar tokens de verdade",
             "Porque o tamanho do setup muda a cada sessão que você abre"
           ],
           "certa": 2,

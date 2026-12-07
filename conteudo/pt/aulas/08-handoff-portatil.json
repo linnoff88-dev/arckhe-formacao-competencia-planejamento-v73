@@ -163,7 +163,7 @@
     {
       "tipo": "codigo",
       "titulo": "A skill /handoff",
-      "sub": "O script cria o arquivo e o ponteiro; o agente preenche; o conferir não deixa seção vazia passar.",
+      "sub": "O script cria o arquivo; o agente preenche; o conferir barra seção vazia.",
       "blocos": [
         {
           "rot": "Arquivo · .claude/skills/handoff/SKILL.md (tag aula8)",
@@ -175,7 +175,7 @@
     {
       "tipo": "codigo",
       "titulo": "Handoff vazio não passa",
-      "sub": "Aqui o arquivo foi criado e ninguém preencheu: o conferir lista cada seção vazia.",
+      "sub": "Criado e não preenchido: o conferir lista cada seção vazia.",
       "blocos": [
         {
           "rot": "Terminal · criar e conferir um handoff",
@@ -221,7 +221,7 @@
     {
       "tipo": "codigo",
       "titulo": "O mesmo setup no Codex",
-      "sub": "O Codex lê o AGENTS.md. O Claude Code lê o AGENTS.md sozinho só quando não há CLAUDE.md; com CLAUDE.md, a linha @AGENTS.md importa. As skills vão para .agents/skills, a pasta do Codex.",
+      "sub": "O Claude Code lê o AGENTS.md sozinho só sem CLAUDE.md; com ele, a linha @AGENTS.md importa. Skills do Codex: .agents/skills.",
       "blocos": [
         {
           "rot": "Terminal · núcleo comum e skills no Codex",
@@ -242,7 +242,7 @@
     {
       "tipo": "codigo",
       "titulo": "Antes de migrar, audite",
-      "sub": "Cole no Claude Code ou no Codex. Ele não muda nada: devolve a tabela e os testes.",
+      "sub": "Cole no Claude Code ou no Codex. Ele não muda nada: devolve tabela e testes.",
       "blocos": [
         {
           "rot": "Arquivo · prompts/migrar.md (tag aula8)",
@@ -273,6 +273,36 @@
       }
     },
     {
+      "tipo": "passos",
+      "titulo": "O que usar para planejar",
+      "passos": [
+        {
+          "titulo": "Claude Code",
+          "texto": [
+            "Onde roda o planejamento do curso: skills, ganchos, regras e plan mode."
+          ]
+        },
+        {
+          "titulo": "Codex",
+          "texto": [
+            "Lê o AGENTS.md e <code>.agents/skills</code>: o mesmo plano serve às duas."
+          ]
+        },
+        {
+          "titulo": "MCP",
+          "texto": [
+            "Liga o agente a um sistema de fora, como o rastreador de tarefas. Use quando você copia dados de lá."
+          ]
+        },
+        {
+          "titulo": "Plugin",
+          "texto": [
+            "Pacote de skills, ganchos e MCP. Cada skill pesa em toda conversa: instale só o que usa."
+          ]
+        }
+      ]
+    },
+    {
       "tipo": "pratica",
       "titulo": "Sua vez",
       "exercicios": [
@@ -280,14 +310,14 @@
           "id": "a8-handoff",
           "titulo": "Feche uma sessão de verdade",
           "min": 10,
-          "texto": "Copie para o seu projeto as skills <code>handoff</code> e <code>prime</code> e o <code>handoff.py</code>: <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/{handoff,prime} .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/handoff.py ferramentas/</code>. No fim de uma sessão de trabalho, rode <code>/handoff</code> com o assunto.",
+          "texto": "No seu projeto: <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/{handoff,prime} .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/handoff.py ferramentas/</code>. Skill pessoal <code>prime</code> ou <code>handoff</code> em <code>~/.claude/skills</code> vence a do projeto: renomeie uma; o <code>/skills</code> mostra qual carregou. No fim de uma sessão de trabalho, rode <code>/handoff</code> com o assunto.",
           "pronto": "python3 ferramentas/handoff.py conferir imprime uma linha que começa com OK:."
         },
         {
           "id": "a8-prime",
           "titulo": "Retome no dia seguinte",
           "min": 10,
-          "texto": "Abra uma sessão nova (ou <code>/clear</code>) e rode <code>/prime</code>. Skill pessoal <code>prime</code> ou <code>handoff</code> em <code>~/.claude/skills</code> vence a do projeto: renomeie uma.",
+          "texto": "Abra uma sessão nova (ou <code>/clear</code>) e rode <code>/prime</code>.",
           "pronto": "o briefing traz as 6 linhas (objetivo, não fazer, última decisão, pela metade, próxima ação, conflitos) e o agente não executou nada antes de você mandar."
         },
         {
@@ -343,9 +373,9 @@
           "p": "Onde o Codex procura as skills do projeto?",
           "opcoes": [
             "Em .claude/skills, igual ao Claude Code",
-            "Em .agents/skills",
+            "Em .agents/skills, a pasta que o espelhar_skills preenche",
             "No AGENTS.md, escritas por extenso",
-            "Ele não usa skills"
+            "Ele não usa skills, só lê o AGENTS.md"
           ],
           "certa": 1,
           "explica": "Mesmo formato (SKILL.md com name e description), outra pasta. O espelhar_skills.py copia de uma para a outra.",

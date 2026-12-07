@@ -21,7 +21,7 @@ tok = caracteres / 4 (estimativa). O número exato da sessão: /context
 a1b-medir: igual à captura
 === a2a-plano
 oficina-inscricoes.md
-OK: 6 suposições com evidência, 3 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+OK: 6 suposições com evidência, 4 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
 a2a-plano: estrutura ok
 === a2b-furado
 OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
@@ -36,7 +36,7 @@ a2b-furado: igual à captura
 Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
 plano: planos/oficina.md
 sha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90
-em: 2026-12-07 04:02
+em: 2026-12-07 04:24
 a2c-aprovar: igual à captura
 === a3a-html
 planos/oficina.html: 6 abas · 3 fases · portão aguardando OK · 0 comentário(s) pendente(s)
@@ -58,8 +58,8 @@ README.md
 testes_inscricoes.py
 a4c-agente-barrado: estrutura ok
 === a4b-arquivar
-arquivado: planos/arquivo/2026-12-07-0403-oficina.md
-2026-12-07-0403-oficina.md
+arquivado: planos/arquivo/2026-12-07-0424-oficina.md
+2026-12-07-0424-oficina.md
 a4b-arquivar: igual à captura
 === a5a-checar-wargame
 OK: 3 fases, 7 cenários pessimistas com resposta, saída com comando em todas
@@ -102,12 +102,12 @@ a7a-comentar: igual à captura
 Pendentes: 0
 Resolvidos: 2
   planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 neste trecho
-  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não tem telefone em nenhum passo: inscrever(turma, nome, email) só guarda nome e e-mail, então a lista não traz telefone. Se a associação quiser o telefone, isso muda a Fase 1 e o dado guardado, e fica para você decidir
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não guarda telefone: inscrever(turma, nome, email) só recebe nome e e-mail. Incluir telefone muda a assinatura de inscrever e passa a gravar mais dado pessoal. Decisão sua: precisa ou não?
 saída: 0
 a7b-resolver: estrutura ok
 === a8a-handoff
-criado: handoffs/2026-12-07-0404-oficina-fase-1.md (latest.md aponta para ele)
-FALTA em handoffs/2026-12-07-0404-oficina-fase-1.md:
+criado: handoffs/2026-12-07-0425-oficina-fase-1.md (latest.md aponta para ele)
+FALTA em handoffs/2026-12-07-0425-oficina-fase-1.md:
   - seção 'Objetivo' vazia
   - seção 'Feito' vazia
   - seção 'Decisões' vazia
@@ -132,22 +132,21 @@ a8b-portatil: igual à captura
 OK: 20 testes
 a8c-testes: igual à captura
 === a9a-mala
-vai: planos (1)
-vai: .claude (6)
-vai: AGENTS.md (1)
-vai: CLAUDE.md (1)
+vai: .claude (6), .gitignore (1), AGENTS.md (1), CLAUDE.md (1), README.md (1), exemplos (58), ferramentas (12), planos (2), prompts (3), testes (1)
 fica: o login do Claude Code e o ~/.claude de cada máquina
-FALHOU: planos/senha-wifi.txt parece segredo e iria no git; tire do projeto ou ponha no .gitignore
+FALHOU: planos/senha-wifi.txt: nome de arquivo de segredo
+Tire do projeto, ponha no .gitignore ou troque o valor por um lugar fora do git. Depois rode de novo.
 saída: 1
-vai: planos (1)
-vai: .claude (6)
-vai: AGENTS.md (1)
-vai: CLAUDE.md (1)
+vai: .claude (6), .gitignore (1), AGENTS.md (1), CLAUDE.md (1), README.md (1), exemplos (58), ferramentas (12), planos (1), prompts (3), testes (1)
 fica: o login do Claude Code e o ~/.claude de cada máquina
-OK: 9 arquivos prontos para a outra máquina, nenhum segredo
+OK: 85 arquivos prontos para a outra máquina, nenhum segredo à vista (confira também o git status)
 a9a-mala: igual à captura
 === a9b-segunda-maquina
-commit: plano da oficina
+mala: ok
+A  handoffs/2026-12-07-0425-oficina-fase-2.md
+A  handoffs/latest.md
+A  planos/oficina.md
+commit: plano e handoff da oficina
 push: ok
 na máquina B:
 .claude/skills:
@@ -155,6 +154,10 @@ handoff
 plano
 prime
 wargame
+
+handoffs:
+2026-12-07-0425-oficina-fase-2.md
+latest.md
 
 planos:
 oficina.md
