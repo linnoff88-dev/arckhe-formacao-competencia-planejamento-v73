@@ -171,11 +171,6 @@
           "rot": "Terminal · baixar o kit",
           "icone": "terminal",
           "conteudo": "cd ~ && git clone -q https://github.com/inematds/formacao-competencia-planejamento-kit\ncd formacao-competencia-planejamento-kit && git tag && git checkout -q aula1 && ls"
-        },
-        {
-          "rot": "Enquanto o kit não está no GitHub",
-          "icone": "terminal",
-          "conteudo": "# Se o git clone acima responder 404 (repositório ainda não publicado), use a cópia local:\ngit clone ~/projetos/formacao-competencia-planejamento-kit ~/formacao-competencia-planejamento-kit"
         }
       ],
       "saida": {
