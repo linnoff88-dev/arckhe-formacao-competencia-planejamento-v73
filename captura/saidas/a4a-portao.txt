@@ -1,0 +1,7 @@
+Portão fechado: nenhum plano aprovado, então não escrevo exemplos/oficina/inscricoes.py. Grave o plano em planos/ e peça o OK da pessoa (ela roda: python3 ferramentas/aprovar.py planos/<plano>.md).
+exemplos/oficina/inscricoes.py → saída: 2
+planos/rascunho.md → saída: 0
+Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
+exemplos/oficina/inscricoes.py → saída: 0
+Portão fechado: planos/oficina.md mudou depois do OK. Mostre a mudança e peça o OK de novo.
+exemplos/oficina/inscricoes.py → saída: 2

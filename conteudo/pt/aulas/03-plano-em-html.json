@@ -1,0 +1,324 @@
+{
+  "slug": "plano-em-html",
+  "num": 3,
+  "menu": "Página",
+  "titulo": "Um plano que você lê de verdade",
+  "titulo_curto": "Plano em página",
+  "minutos": 14,
+  "lead": "Plano longo em Markdown no terminal vira \"parece bom, pode seguir\": ninguém revisa parede de texto. Em página, com abas, o resumo de cada fase em negrito e as consequências lado a lado, o furo aparece. O modelo não ganha nada com o HTML. Quem ganha é você, que precisa dizer sim ou não ao plano.",
+  "objetivo": "gerar a página do plano e achar, antes de aprovar, uma consequência de 3ª ordem que o plano não cobria.",
+  "competencias": [
+    "revisar-plano",
+    "pensar-consequencias",
+    "pedir-o-que-falta"
+  ],
+  "pecas": [
+    "html",
+    "plano"
+  ],
+  "aprende": [
+    {
+      "t": "Transformar o plano numa página com 6 abas, sem gastar modelo"
+    },
+    {
+      "t": "Consequências de 1ª, 2ª e 3ª ordem num exemplo real"
+    },
+    {
+      "t": "Pedir o que falta sem deixar o agente reescrever tudo"
+    }
+  ],
+  "hero_alt": "Homem aponta para um monitor grande com abas coloridas e blocos de layout.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Ler, achar o furo, voltar",
+      "sub": "Clique em Próximo passo. A volta para o plano é a parte que mais rende.",
+      "nos": [
+        {
+          "id": "md",
+          "titulo": "planos/x.md",
+          "sub": "do /plano",
+          "icone": "arquivo",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "O plano da aula 2, em Markdown: bom para o agente, cansativo para você."
+        },
+        {
+          "id": "html",
+          "titulo": "Página",
+          "sub": "6 abas",
+          "icone": "camadas",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "O <code>plano_html.py</code> monta a página: Resumo, Fases, Consequências, Suposições e decisões, Log, Estado. Não chama modelo."
+        },
+        {
+          "id": "le",
+          "titulo": "Você lê",
+          "sub": "aba por aba",
+          "icone": "usuario",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Comece por Consequências e pelas suposições de confiança baixa."
+        },
+        {
+          "id": "falta",
+          "titulo": "Faltou algo?",
+          "sub": "3ª ordem?",
+          "icone": "lupa",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "A pergunta útil: o que isso obriga a existir, e o que acontece com o tempo e com o uso?"
+        },
+        {
+          "id": "pede",
+          "titulo": "\"E X?\"",
+          "sub": "pedido curto",
+          "icone": "chat",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Você pede só o que faltou. O agente ajusta o plano e gera a página de novo."
+        },
+        {
+          "id": "ok",
+          "titulo": "Portão",
+          "sub": "aula 4",
+          "icone": "portao",
+          "col": 3,
+          "lin": 3,
+          "detalhe": "Nada faltando: aí sim o OK. Na aula 4, o OK vira um portão de verdade."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "md",
+          "para": "html"
+        },
+        {
+          "de": "html",
+          "para": "le"
+        },
+        {
+          "de": "le",
+          "para": "falta"
+        },
+        {
+          "de": "falta",
+          "para": "pede",
+          "rot": "sim"
+        },
+        {
+          "de": "pede",
+          "para": "md",
+          "rot": "ajusta"
+        },
+        {
+          "de": "falta",
+          "para": "ok",
+          "rot": "não"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "md",
+            "html"
+          ],
+          "ligar": [
+            "md>html"
+          ],
+          "titulo": "Vira página.",
+          "texto": "Um comando, sem modelo: o mesmo .md dá sempre o mesmo .html."
+        },
+        {
+          "acende": [
+            "html",
+            "le",
+            "falta"
+          ],
+          "ligar": [
+            "html>le",
+            "le>falta"
+          ],
+          "titulo": "Você procura o furo.",
+          "texto": "Na aba Consequências, as três ordens ficam lado a lado. É ali que a falta salta aos olhos."
+        },
+        {
+          "acende": [
+            "falta",
+            "pede",
+            "md"
+          ],
+          "ligar": [
+            "falta>pede",
+            "pede>md"
+          ],
+          "titulo": "Pede só o que faltou.",
+          "texto": "\"E quem falta no sábado? A vaga fica perdida?\" O agente ajusta o plano; você gera a página de novo."
+        },
+        {
+          "acende": [
+            "falta",
+            "ok"
+          ],
+          "ligar": [
+            "falta>ok"
+          ],
+          "titulo": "Nada faltando: OK.",
+          "texto": "Só então o plano segue para o portão."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Gere a página do plano",
+      "sub": "Depois abra planos/oficina.html no navegador (duplo clique no arquivo serve).",
+      "blocos": [
+        {
+          "rot": "Terminal · o plano vira página",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula3 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/plano_html.py planos/oficina.md"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>planos/oficina.html: 6 abas · 3 fases · portão aguardando OK · 0 comentário(s) pendente(s)</pre><p>As 6 abas: Resumo, Fases, Consequências, Suposições e decisões, Log (vazia até a aula 6) e Estado (o portão).</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "As três ordens, na oficina",
+      "sub": "Cada ordem pergunta uma coisa diferente.",
+      "passos": [
+        {
+          "titulo": "1ª ordem",
+          "sub": "o que foi pedido",
+          "texto": [
+            "Inscrever e ver quem está confirmado. É o que o pedido diz."
+          ]
+        },
+        {
+          "titulo": "2ª ordem",
+          "sub": "o que isso obriga",
+          "texto": [
+            "Se tem vaga limitada, tem lista de espera. Se tem espera, cancelar precisa liberar a vaga. Se tem e-mail, tem e-mail repetido."
+          ]
+        },
+        {
+          "titulo": "3ª ordem",
+          "sub": "o tempo e o uso",
+          "texto": [
+            "Turma nova todo mês. A lista guarda dado pessoal, que precisa ser apagado depois. Gente confirmada que falta no sábado."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Pedir o que falta, sem reescrever tudo",
+      "sub": "Cole no Claude Code, na pasta do kit. Ele lista; você escolhe o que entra.",
+      "blocos": [
+        {
+          "rot": "Prompt · consequências que faltam",
+          "icone": "chat",
+          "conteudo": "Releia planos/oficina.md. Para cada fase, liste as consequências de 2ª e 3ª ordem que o plano ainda não cobre\n(o que isso obriga a existir; o que acontece com o tempo e com o uso), uma por linha, com a fase.\nNão mude o plano agora: me mostre a lista e eu escolho o que entra."
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a3-pagina",
+          "titulo": "A página do seu plano",
+          "min": 5,
+          "texto": "Copie <code>ferramentas/plano_html.py</code> para o seu projeto e rode com o plano da aula 2.",
+          "pronto": "planos/[seu plano].html abre no navegador e mostra 6 abas."
+        },
+        {
+          "id": "a3-terceira",
+          "titulo": "Uma consequência de 3ª ordem nova",
+          "min": 15,
+          "texto": "Leia a aba Consequências e use o pedido acima. Escolha uma consequência de 3ª ordem que faltava e peça para entrar no plano.",
+          "pronto": "a aba Consequências mostra a nova 3ª ordem depois de gerar a página de novo, e o checar_plano.py continua dizendo OK:."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Por que gerar o plano em HTML se o agente lê Markdown muito bem?",
+          "opcoes": [
+            "Porque o HTML deixa o agente mais preciso",
+            "Porque o Claude Code só executa planos que estejam em HTML com abas",
+            "Porque HTML ocupa menos contexto",
+            "Porque quem revisa é você, e página com abas se lê melhor"
+          ],
+          "certa": 3,
+          "explica": "O ganho é do humano que aprova. Para o modelo, tanto faz. O erro comum é achar que o formato muda a execução.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Na oficina, \"a lista guarda dado pessoal e precisa ser apagada depois\" é consequência de que ordem?",
+          "opcoes": [
+            "1ª ordem",
+            "2ª ordem",
+            "3ª ordem",
+            "Não é consequência, é requisito"
+          ],
+          "certa": 2,
+          "explica": "Aparece com o tempo e com o uso, não no pedido nem no que ele obriga de imediato. A 2ª ordem seria a lista de espera e o cancelamento.",
+          "ref": "passos"
+        },
+        {
+          "p": "Você achou um furo na página. Qual o melhor pedido?",
+          "opcoes": [
+            "\"Liste o que falta e não mude nada; eu escolho o que entra\"",
+            "\"Refaça o plano inteiro, melhor\"",
+            "\"Pode começar a codar e a gente ajusta depois\"",
+            "\"Gere a página de novo para ver se o furo some sozinho no final\""
+          ],
+          "certa": 0,
+          "explica": "Pedido curto e com escolha sua evita que o agente reescreva o que estava bom. Gerar a página de novo não muda o plano.",
+          "ref": "s4"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "A página é para você",
+          "texto": "6 abas, resumo de cada fase em negrito, consequências lado a lado."
+        },
+        {
+          "t": "Três ordens",
+          "texto": "O pedido; o que ele obriga; o que acontece com o tempo e com o uso."
+        },
+        {
+          "t": "Volta curta",
+          "texto": "Peça só o que faltou e gere a página de novo antes do OK."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Using Claude Code: the unreasonable effectiveness of HTML (blog do Claude)",
+          "href": "https://claude.com/blog/using-claude-code-the-unreasonable-effectiveness-of-html"
+        }
+      ]
+    }
+  ]
+}

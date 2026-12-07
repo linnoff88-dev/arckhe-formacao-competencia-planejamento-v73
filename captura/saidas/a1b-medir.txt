@@ -1,0 +1,4 @@
+setup                           no início    sob demanda   itens
+framework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras
+vanilla                            73 tok         77 tok   1 skills, 0 comandos, 0 agentes, 1 regras
+tok = caracteres / 4 (estimativa). O número exato da sessão: /context

@@ -1,0 +1,5 @@
+Pendentes: 2
+  planos/oficina.md:15  são 10 vagas, não 12
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar
+Resolvidos: 0
+saída: 1

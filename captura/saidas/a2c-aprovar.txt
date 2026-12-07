@@ -1,0 +1,4 @@
+Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
+plano: planos/oficina.md
+sha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90
+em: 2026-12-07 03:00

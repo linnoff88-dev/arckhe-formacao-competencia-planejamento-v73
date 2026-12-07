@@ -1,0 +1,14 @@
+Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
+exemplos/oficina/:
+inscricoes.py
+plano-furado.md
+plano.md
+__pycache__
+README.md
+testes_inscricoes.py
+
+planos/:
+APROVADO
+oficina-log.md
+oficina.md
+OK: 6 testes

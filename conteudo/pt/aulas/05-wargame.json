@@ -1,0 +1,371 @@
+{
+  "slug": "wargame",
+  "num": 5,
+  "menu": "Wargame",
+  "titulo": "War game: o modelo forte imagina o que vai dar errado",
+  "titulo_curto": "War game",
+  "minutos": 16,
+  "lead": "Plano comum supõe céu azul: tudo dá certo de primeira. War game é o contrário. Antes de executar, o modelo mais forte, com esforço alto, simula cada fase supondo que vai bater em barreira e escreve a resposta para cada uma. O executor, mais barato, recebe isso pronto: não precisa ser genial, precisa seguir.",
+  "objetivo": "gerar um war game com caminho crítico e, em cada fase, um cenário otimista, dois pessimistas com resposta e uma saída com comando.",
+  "competencias": [
+    "antecipar-falhas",
+    "separar-quem-pensa-de-quem-executa",
+    "versionar-iteracoes"
+  ],
+  "pecas": [
+    "wargame"
+  ],
+  "aprende": [
+    {
+      "t": "A escada: sem plano, plano, plano com suposições, war game"
+    },
+    {
+      "t": "O formato: caminho crítico e, por fase, otimista e pessimistas com resposta"
+    },
+    {
+      "t": "Guardar versões antes de pedir \"melhore\""
+    }
+  ],
+  "hero_alt": "Homem e mulher inclinados sobre uma maquete de terreno com caminhos marcados.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Uma fase dentro do war game",
+      "sub": "Clique em Próximo passo. O que importa são as setas de \"deu errado\".",
+      "nos": [
+        {
+          "id": "plano",
+          "titulo": "Plano aprovado",
+          "sub": "aulas 2 a 4",
+          "icone": "arquivo",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "O war game parte do plano. Se não houver plano, parte da tarefa e do código."
+        },
+        {
+          "id": "forte",
+          "titulo": "Modelo forte",
+          "sub": "esforço alto",
+          "icone": "cerebro",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Para pensar vale o modelo mais capaz que a sua assinatura oferece, com esforço alto (<code>--effort high</code>). Ele escreve pouco e pensa muito."
+        },
+        {
+          "id": "critico",
+          "titulo": "Caminho crítico",
+          "sub": "não pode atrasar",
+          "icone": "seta",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "A sequência que, se atrasar, atrasa tudo. Na oficina: testes passando → digitar o caderno → conferir → imprimir na sexta."
+        },
+        {
+          "id": "otimista",
+          "titulo": "Otimista",
+          "sub": "tudo certo",
+          "icone": "check",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "O cenário em que tudo dá certo de primeira. Serve de referência, não de plano."
+        },
+        {
+          "id": "pessimista",
+          "titulo": "Pessimistas",
+          "sub": "2 ou mais",
+          "icone": "x",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "O que costuma dar errado nesta fase: e-mail ilegível no caderno, duas pessoas com o mesmo e-mail, Python antigo."
+        },
+        {
+          "id": "resposta",
+          "titulo": "Resposta",
+          "sub": "o que fazer",
+          "icone": "lista",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Para cada pessimista, o que o executor faz. Sem resposta, o pessimista é só medo."
+        },
+        {
+          "id": "saida",
+          "titulo": "Saída",
+          "sub": "comando",
+          "icone": "terminal",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "Um comando e o resultado que provam que a fase acabou. O executor só passa de fase quando bate."
+        },
+        {
+          "id": "versao",
+          "titulo": "Versão",
+          "sub": "versoes/vN.md",
+          "icone": "memoria",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Antes de reescrever, guarde a versão. Um laço de \"melhore\" pode estragar o que estava bom."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "plano",
+          "para": "forte"
+        },
+        {
+          "de": "forte",
+          "para": "critico"
+        },
+        {
+          "de": "critico",
+          "para": "otimista"
+        },
+        {
+          "de": "otimista",
+          "para": "pessimista",
+          "rot": "e se?"
+        },
+        {
+          "de": "pessimista",
+          "para": "resposta"
+        },
+        {
+          "de": "resposta",
+          "para": "saida"
+        },
+        {
+          "de": "saida",
+          "para": "versao"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "plano",
+            "forte",
+            "critico"
+          ],
+          "ligar": [
+            "plano>forte",
+            "forte>critico"
+          ],
+          "titulo": "Quem pensa é o forte.",
+          "texto": "O modelo mais capaz, com esforço alto, acha primeiro o caminho crítico."
+        },
+        {
+          "acende": [
+            "critico",
+            "otimista"
+          ],
+          "ligar": [
+            "critico>otimista"
+          ],
+          "titulo": "O céu azul.",
+          "texto": "\"Os 6 testes passam na primeira rodada.\" Bom saber, mas não é com isso que se planeja."
+        },
+        {
+          "acende": [
+            "otimista",
+            "pessimista",
+            "resposta"
+          ],
+          "ligar": [
+            "otimista>pessimista",
+            "pessimista>resposta"
+          ],
+          "titulo": "E se der errado?",
+          "texto": "\"E-mail ilegível no caderno → resposta: inscrever com 'a confirmar' e listar para a associação ligar; não inventar o e-mail.\""
+        },
+        {
+          "acende": [
+            "resposta",
+            "saida"
+          ],
+          "ligar": [
+            "resposta>saida"
+          ],
+          "titulo": "Como saber que acabou.",
+          "texto": "A saída é um comando com resultado esperado. É ela que o executor da aula 6 confere."
+        },
+        {
+          "acende": [
+            "saida",
+            "versao"
+          ],
+          "ligar": [
+            "saida>versao"
+          ],
+          "titulo": "Versão antes de mexer.",
+          "texto": "Cada rodada de melhora começa guardando a anterior em <code>versoes/</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Uma fase de verdade",
+      "sub": "Trecho do war game de exemplo do kit: a oficina de janeiro passa do caderno para o programa.",
+      "blocos": [
+        {
+          "rot": "Trecho · exemplos/war-games/oficina-janeiro/wargame.md (tag aula5)",
+          "icone": "arquivo",
+          "conteudo": "### Fase 2 — passar o caderno para o programa\n- Passos: digitar cada inscrição na ordem de chegada do caderno; quem passar das 12 vai para a espera\n- Otimista: 15 inscrições legíveis, 12 confirmadas e 3 na espera\n- Pessimista 1: e-mail ilegível no caderno → resposta: inscrever com nota \"a confirmar\" e listar para a associação ligar; não inventar o e-mail\n- Pessimista 2: duas pessoas da mesma família com o mesmo e-mail → resposta: parar e perguntar à associação; a regra de duplicado recusaria a segunda\n- Pessimista 3: a ordem de chegada não está clara no caderno → resposta: seguir a ordem das páginas e anotar a dúvida no log\n- Saída: `python3 inscricoes.py lista turma-2027-01.json` → 12 confirmados e a espera, na ordem do caderno"
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O checador separa war game de céu azul",
+      "sub": "O segundo arquivo é o mesmo war game sem os pessimistas da fase 2.",
+      "blocos": [
+        {
+          "rot": "Terminal · checar dois war games",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\npython3 ferramentas/checar_wargame.py exemplos/war-games/oficina-janeiro/wargame.md\npython3 ferramentas/checar_wargame.py exemplos/war-games/ceu-azul/wargame.md; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>OK: 3 fases, 7 cenários pessimistas com resposta, saída com comando em todas\nFALTA em exemplos/war-games/ceu-azul/wargame.md:\n  - Fase 2 — passar o caderno para o programa: 0 pessimista(s), precisa de 2 ou mais\n  - Fase 3 — conferir e imprimir: pessimista 1 sem '→ resposta:'\nsaída: 1</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Rode o seu war game",
+      "sub": "Na conversa, com o modelo forte e esforço alto (o opus aparece no /model se a sua assinatura tiver). Gasta mais da assinatura: use para trabalho arriscado.",
+      "blocos": [
+        {
+          "rot": "Terminal · war game com o modelo forte",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\nclaude --model opus --effort high\n# dentro do Claude Code, digite:\n# /wargame passar as inscrições do caderno para o programa antes da oficina de janeiro"
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Versão antes de pedir \"melhore\"",
+      "sub": "Cada chamada guarda a versão atual com o próximo número livre.",
+      "blocos": [
+        {
+          "rot": "Terminal · guardar versões",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula5\npython3 ferramentas/versionar.py exemplos/war-games/oficina-janeiro/wargame.md\npython3 ferramentas/versionar.py exemplos/war-games/oficina-janeiro/wargame.md\nls exemplos/war-games/oficina-janeiro/versoes/"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>guardado: exemplos/war-games/oficina-janeiro/versoes/v1.md\nguardado: exemplos/war-games/oficina-janeiro/versoes/v2.md\nv1.md\nv2.md</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a5-wargame",
+          "titulo": "Um war game seu",
+          "min": 25,
+          "texto": "Escolha uma tarefa arriscada sua (migração, mudança em produção, prazo apertado). Rode <code>/wargame</code> com o modelo forte e esforço alto.",
+          "pronto": "python3 ferramentas/checar_wargame.py war-games/[sua tarefa]/wargame.md imprime uma linha que começa com OK:."
+        },
+        {
+          "id": "a5-versao",
+          "titulo": "Uma rodada de melhora com versão",
+          "min": 10,
+          "texto": "Guarde a versão com o <code>versionar.py</code> e peça: \"deixe cada passo mais claro para quem começa a frio\".",
+          "pronto": "existe versoes/v1.md e o checador continua dizendo OK: no wargame.md novo."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre um plano comum e um war game?",
+          "opcoes": [
+            "O war game é mais longo, tem mais fases e mais detalhes de cada passo",
+            "O war game só serve para código",
+            "Ele supõe que vai dar errado e escreve a resposta de cada cenário",
+            "O war game é escrito pelo modelo barato"
+          ],
+          "certa": 2,
+          "explica": "Tamanho não é a diferença. O plano comum supõe céu azul; o war game traz, por fase, o que costuma dar errado e o que fazer.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Por que usar o modelo forte para o war game e o barato para executar?",
+          "opcoes": [
+            "Porque pensar nos cenários exige mais capacidade; seguir um plano bem escrito exige menos",
+            "Porque o modelo barato não sabe ler Markdown",
+            "Porque o modelo forte não consegue executar",
+            "Porque a assinatura proíbe executar com o forte"
+          ],
+          "certa": 0,
+          "explica": "A inteligência fica no arquivo. O executor não precisa ser genial, precisa seguir e conferir a saída.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "\"Pessimista 1: o Docker está parado.\" O que falta nessa linha?",
+          "opcoes": [
+            "Nada, já está completa",
+            "A resposta: o que o executor faz quando acontecer",
+            "A probabilidade, em porcentagem, de o Docker estar parado",
+            "O nome de quem vai consertar"
+          ],
+          "certa": 1,
+          "explica": "Sem resposta, o pessimista é só medo, e o checador reclama (\"sem '→ resposta:'\").",
+          "ref": "s3"
+        },
+        {
+          "p": "Você vai pedir 3 rodadas de \"deixe mais claro\" no war game. O que fazer antes de cada uma?",
+          "opcoes": [
+            "Apagar a versão anterior para não confundir",
+            "Pedir ao modelo para lembrar a versão anterior e comparar depois",
+            "Nada, o arquivo de planos guarda tudo",
+            "Rodar o versionar.py para guardar a versão atual em versoes/"
+          ],
+          "certa": 3,
+          "explica": "O gancho de arquivo cuida de planos/, não de war-games/. Um laço sem versão pode estragar o que estava bom na rodada anterior.",
+          "ref": "s5"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Supõe barreira",
+          "texto": "Caminho crítico e, por fase, otimista e 2+ pessimistas com resposta."
+        },
+        {
+          "t": "Forte pensa, barato executa",
+          "texto": "Esforço alto para o war game; a execução vem na aula 6."
+        },
+        {
+          "t": "Versão antes de mexer",
+          "texto": "versoes/v1.md, v2.md… a cada rodada."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Claude Code: comandos, /model e /effort (documentação)",
+          "href": "https://code.claude.com/docs/en/commands"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+OK: 3 fases, 7 cenários pessimistas com resposta, saída com comando em todas
+FALTA em exemplos/war-games/ceu-azul/wargame.md:
+  - Fase 2 — passar o caderno para o programa: 0 pessimista(s), precisa de 2 ou mais
+  - Fase 3 — conferir e imprimir: pessimista 1 sem '→ resposta:'
+saída: 1

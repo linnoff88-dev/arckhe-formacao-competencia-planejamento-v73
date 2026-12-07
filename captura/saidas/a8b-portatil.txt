@@ -1,0 +1,9 @@
+@AGENTS.md
+
+No Claude Code: skills em `.claude/skills/` (plano, wargame, handoff, prime); ganchos em `.claude/settings.json`.
+copiadas 4 de 4 skills para .agents/skills (handoff, plano, prime, wargame)
+OK: 4 skills iguais nas duas pastas (handoff, plano, prime, wargame)
+setup                           no início    sob demanda   itens
+formacao-competencia-plan…        491 tok       1742 tok   4 skills, 0 comandos, 0 agentes, 1 regras
+framework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras
+tok = caracteres / 4 (estimativa). O número exato da sessão: /context

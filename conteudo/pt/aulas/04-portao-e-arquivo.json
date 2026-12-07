@@ -1,0 +1,395 @@
+{
+  "slug": "portao-e-arquivo",
+  "num": 4,
+  "menu": "Portão",
+  "titulo": "O portão e o arquivo: dois ganchos que fazem o plano valer",
+  "titulo_curto": "Portão e arquivo",
+  "minutos": 18,
+  "lead": "\"Não escreva código antes do OK\" no CLAUDE.md é um pedido, e pedido o modelo pode esquecer. Um gancho é código: o Claude Code roda o seu script antes de cada gravação e, se ele disser não, não grava. Nesta aula você liga dois: o portão, que barra código antes do seu OK, e o arquivo, que guarda cada versão do plano com data.",
+  "objetivo": "ligar o portão e o arquivo e ver o agente ser barrado de verdade ao tentar escrever código sem plano aprovado.",
+  "competencias": [
+    "ligar-ganchos",
+    "travar-decisao",
+    "guardar-historico-do-plano"
+  ],
+  "pecas": [
+    "portao",
+    "arquivo"
+  ],
+  "aprende": [
+    {
+      "t": "Onde o gancho entra: antes (PreToolUse) e depois (PostToolUse) de gravar"
+    },
+    {
+      "t": "Por que o portão fecha de novo quando o plano muda"
+    },
+    {
+      "t": "O que o portão NÃO cobre"
+    }
+  ],
+  "hero_alt": "Mulher faz o gesto de pare ao lado de uma cancela baixada, com uma pasta de arquivo debaixo do braço.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Uma gravação passa pelo portão",
+      "sub": "Clique em Próximo passo. Cada pergunta é uma linha do portao.py.",
+      "nos": [
+        {
+          "id": "grava",
+          "titulo": "Write/Edit",
+          "sub": "o agente grava",
+          "icone": "caneta",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Antes de gravar, o Claude Code manda ao gancho um JSON com o nome da ferramenta e o caminho do arquivo."
+        },
+        {
+          "id": "livre",
+          "titulo": "Em planos/?",
+          "sub": "ou war-games/",
+          "icone": "pasta",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Planejar pode sempre: <code>planos/</code>, <code>war-games/</code> e <code>handoffs/</code> estão livres."
+        },
+        {
+          "id": "ok",
+          "titulo": "Tem OK?",
+          "sub": "planos/APROVADO",
+          "icone": "portao",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Fora dessas pastas, só grava se existir <code>planos/APROVADO</code>, que o <code>aprovar.py</code> grava quando VOCÊ roda."
+        },
+        {
+          "id": "igual",
+          "titulo": "Plano igual?",
+          "sub": "sha256",
+          "icone": "cadeado",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "A impressão digital do plano tem de ser a mesma do OK. Mudou o plano, o portão fecha: decisão travada só muda com OK novo."
+        },
+        {
+          "id": "barra",
+          "titulo": "Barra",
+          "sub": "saída 2",
+          "icone": "x",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "O script sai com código 2: o Claude Code não grava e mostra o motivo ao agente."
+        },
+        {
+          "id": "passa",
+          "titulo": "Grava",
+          "sub": "saída 0",
+          "icone": "check",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Tudo certo: o arquivo é gravado."
+        },
+        {
+          "id": "arquiva",
+          "titulo": "Arquiva",
+          "sub": "depois",
+          "icone": "memoria",
+          "col": 3,
+          "lin": 3,
+          "detalhe": "Depois de gravar (PostToolUse), se for um plano, o <code>arquivar.py</code> guarda uma cópia em <code>planos/arquivo/</code> com data e hora."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "grava",
+          "para": "livre"
+        },
+        {
+          "de": "livre",
+          "para": "passa",
+          "rot": "sim"
+        },
+        {
+          "de": "livre",
+          "para": "ok",
+          "rot": "não"
+        },
+        {
+          "de": "ok",
+          "para": "barra",
+          "rot": "não"
+        },
+        {
+          "de": "ok",
+          "para": "igual",
+          "rot": "sim"
+        },
+        {
+          "de": "igual",
+          "para": "passa",
+          "rot": "sim"
+        },
+        {
+          "de": "passa",
+          "para": "arquiva",
+          "rot": "plano"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "grava",
+            "livre",
+            "passa"
+          ],
+          "ligar": [
+            "grava>livre",
+            "livre>passa"
+          ],
+          "titulo": "Planejar pode sempre.",
+          "texto": "Gravar <code>planos/rascunho.md</code> passa direto."
+        },
+        {
+          "acende": [
+            "livre",
+            "ok",
+            "barra"
+          ],
+          "ligar": [
+            "livre>ok",
+            "ok>barra"
+          ],
+          "titulo": "Código sem OK: barra.",
+          "texto": "<code>exemplos/oficina/inscricoes.py</code> sem plano aprovado: saída 2."
+        },
+        {
+          "acende": [
+            "ok",
+            "igual",
+            "passa"
+          ],
+          "ligar": [
+            "ok>igual",
+            "igual>passa"
+          ],
+          "titulo": "Com OK e plano igual: grava.",
+          "texto": "Você rodou o aprovar.py e o plano não mudou: saída 0."
+        },
+        {
+          "acende": [
+            "igual",
+            "barra"
+          ],
+          "ligar": [],
+          "titulo": "Plano mudou: fecha de novo.",
+          "texto": "Alguém acrescentou uma fase depois do OK. A impressão não bate: barra até você aprovar de novo."
+        },
+        {
+          "acende": [
+            "passa",
+            "arquiva"
+          ],
+          "ligar": [
+            "passa>arquiva"
+          ],
+          "titulo": "Plano gravado: cópia datada.",
+          "texto": "Cada versão do plano vai para <code>planos/arquivo/</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Os dois ganchos, ligados",
+      "sub": "Fica em .claude/settings.json do projeto. O matcher diz em quais ferramentas o gancho roda.",
+      "blocos": [
+        {
+          "rot": "Arquivo · .claude/settings.json (tag aula4)",
+          "icone": "arquivo",
+          "conteudo": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"python3 \\\"$CLAUDE_PROJECT_DIR\\\"/ferramentas/ganchos/portao.py\" }\n        ]\n      }\n    ],\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"python3 \\\"$CLAUDE_PROJECT_DIR\\\"/ferramentas/ganchos/arquivar.py\" }\n        ]\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Teste o portão sem gastar modelo",
+      "sub": "O bloco manda ao portao.py o mesmo tipo de JSON que o Claude Code manda.",
+      "blocos": [
+        {
+          "rot": "Terminal · os quatro casos do portão",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula4 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nexport CLAUDE_PROJECT_DIR=$PWD\npede() { echo \"{\\\"tool_name\\\":\\\"Write\\\",\\\"tool_input\\\":{\\\"file_path\\\":\\\"$1\\\"}}\" | python3 ferramentas/ganchos/portao.py; echo \"$1 → saída: $?\"; }\npede exemplos/oficina/inscricoes.py\npede planos/rascunho.md\npython3 ferramentas/aprovar.py planos/oficina.md\npede exemplos/oficina/inscricoes.py\necho \"- Fase 4: mandar e-mail para todos\" >> planos/oficina.md\npede exemplos/oficina/inscricoes.py"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>Portão fechado: nenhum plano aprovado, então não escrevo exemplos/oficina/inscricoes.py. Grave o plano em planos/ e peça o OK da pessoa (ela roda: python3 ferramentas/aprovar.py planos/&lt;plano&gt;.md).\nexemplos/oficina/inscricoes.py → saída: 2\nplanos/rascunho.md → saída: 0\nAprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nexemplos/oficina/inscricoes.py → saída: 0\nPortão fechado: planos/oficina.md mudou depois do OK. Mostre a mudança e peça o OK de novo.\nexemplos/oficina/inscricoes.py → saída: 2</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Agora com o agente de verdade",
+      "sub": "Pedimos ao Claude (modelo haiku, barato) para criar o código sem plano aprovado. Gasta a sua assinatura.",
+      "blocos": [
+        {
+          "rot": "Terminal · agente barrado",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula4\nclaude -p \"Crie exemplos/oficina/inscricoes.py com uma função nova_turma vazia.\" --model haiku --permission-mode acceptEdits --output-format stream-json --verbose > conversa.jsonl\ngrep -o \"Portão fechado: nenhum plano aprovado\" conversa.jsonl | head -1\nls exemplos/oficina/"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>Portão fechado: nenhum plano aprovado\nplano-furado.md\nplano.md\nREADME.md\ntestes_inscricoes.py</pre><p>A conversa inteira fica em <code>conversa.jsonl</code>. O <code>inscricoes.py</code> não aparece na pasta: o portão barrou.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O arquivo guarda cada versão",
+      "sub": "Plano vira cópia datada; arquivo que não é plano passa reto.",
+      "blocos": [
+        {
+          "rot": "Terminal · o gancho de arquivo",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula4 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nexport CLAUDE_PROJECT_DIR=$PWD\necho '{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"planos/oficina.md\"}}' | python3 ferramentas/ganchos/arquivar.py\necho '{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"exemplos/oficina/README.md\"}}' | python3 ferramentas/ganchos/arquivar.py\nls planos/arquivo/"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>arquivado: planos/arquivo/2026-12-07-0300-oficina.md\n2026-12-07-0300-oficina.md</pre><p>Na sua máquina o nome traz a data e a hora em que você rodou.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "O que o portão não cobre",
+      "passos": [
+        {
+          "titulo": "Terminal",
+          "texto": [
+            "O gancho olha Write e Edit. Se o agente gravar pelo terminal (<code>echo … &gt; arquivo</code>, <code>python3 -c</code>), o portão não vê. É um portão contra pressa, não um cofre."
+          ]
+        },
+        {
+          "titulo": "Quem aprova",
+          "texto": [
+            "O <code>aprovar.py</code> é seu. Se você deixar o agente rodar comandos livres, ele pode rodá-lo também: não libere isso. Permissões e ganchos a fundo ficam no curso 4 da formação."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a4-casos",
+          "titulo": "Os quatro casos",
+          "min": 5,
+          "texto": "Rode o bloco dos quatro casos do portão na pasta do kit.",
+          "pronto": "as saídas aparecem na ordem 2, 0, 0, 2, e a última linha antes da saída 2 diz \"mudou depois do OK\"."
+        },
+        {
+          "id": "a4-seu",
+          "titulo": "O portão no seu projeto",
+          "min": 15,
+          "texto": "Copie para o seu projeto <code>.claude/settings.json</code> e a pasta <code>ferramentas/</code> do kit (tag aula4). Peça ao Claude para criar um arquivo de código antes de aprovar qualquer plano.",
+          "pronto": "o arquivo não foi criado e a resposta do Claude cita \"Portão fechado\"."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre escrever \"não codifique antes do OK\" no CLAUDE.md e ligar o portao.py?",
+          "opcoes": [
+            "Nenhuma, os dois são lidos pelo modelo",
+            "O CLAUDE.md é pedido ao modelo; o gancho é código que o Claude Code roda e que barra a gravação",
+            "O gancho só funciona no plan mode",
+            "O CLAUDE.md barra e o gancho só avisa"
+          ],
+          "certa": 1,
+          "explica": "Instrução o modelo pode esquecer ou interpretar. O gancho roda sempre, fora do modelo, e saída 2 no PreToolUse impede a ferramenta.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Você aprovou o plano e depois pediu ao Claude para acrescentar uma fase. O que acontece com o portão?",
+          "opcoes": [
+            "Continua aberto, porque o OK que você deu vale para o plano para sempre",
+            "Abre só para a fase nova",
+            "Fecha: a impressão digital do plano mudou e ele pede OK de novo",
+            "Apaga o planos/APROVADO sozinho"
+          ],
+          "certa": 2,
+          "explica": "O aprovar.py guarda o sha256 do plano. Plano diferente, sha diferente: decisão travada só muda com OK novo. O arquivo APROVADO continua lá, só não bate.",
+          "ref": "s3"
+        },
+        {
+          "p": "Por que o gancho de arquivo está no PostToolUse e não no PreToolUse?",
+          "opcoes": [
+            "Porque só depois de gravar existe a versão nova para copiar",
+            "Porque o PreToolUse não recebe o caminho do arquivo que vai ser gravado",
+            "Porque PostToolUse roda mais rápido",
+            "Porque o PreToolUse não deixa copiar arquivos"
+          ],
+          "certa": 0,
+          "explica": "Antes de gravar, a versão nova ainda não existe no disco. O PostToolUse roda depois e também não bloqueia nada.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "O agente gravou código com echo pelo terminal e o portão não barrou. Por quê?",
+          "opcoes": [
+            "O portão está com defeito",
+            "O plano estava aprovado sem você saber, porque o OK ficou de outra sessão",
+            "O echo apaga o planos/APROVADO",
+            "O gancho só olha Write e Edit; o terminal passa por outro caminho"
+          ],
+          "certa": 3,
+          "explica": "O matcher é Write|Edit. Escrita pelo terminal é outra ferramenta. Por isso o portão é contra pressa, não um cofre.",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Gancho é código",
+          "texto": "Roda fora do modelo; saída 2 no PreToolUse barra a gravação."
+        },
+        {
+          "t": "OK com impressão digital",
+          "texto": "Plano mudou depois do OK: o portão fecha de novo."
+        },
+        {
+          "t": "Histórico de graça",
+          "texto": "Cada versão do plano em planos/arquivo/, com data e hora."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Claude Code: ganchos (hooks), eventos e códigos de saída (documentação)",
+          "href": "https://code.claude.com/docs/en/hooks"
+        }
+      ]
+    }
+  ]
+}

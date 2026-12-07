@@ -1,0 +1,358 @@
+{
+  "slug": "minerar-padroes",
+  "num": 1,
+  "menu": "Padrões",
+  "titulo": "Framework ou do seu jeito: minere, não case",
+  "titulo_curto": "Minerar padrões",
+  "minutos": 15,
+  "lead": "Todo mês aparece um framework que promete organizar o Claude Code: dezenas de comandos, agentes e etapas. Alguns têm ideias ótimas. Mas o que ele carrega entra na conversa antes de você pedir qualquer coisa, e quando o Claude Code ganha o recurso nativo, você fica preso ao framework. Nesta aula você mede esse peso e tira dele só o que vale.",
+  "objetivo": "medir quanto um setup carrega no contexto e tirar de um framework até 3 padrões que viram peças pequenas suas.",
+  "competencias": [
+    "medir-custo-de-contexto",
+    "minerar-padroes",
+    "decidir-nativo-ou-peca"
+  ],
+  "pecas": [
+    "padroes",
+    "plano"
+  ],
+  "aprende": [
+    {
+      "t": "O que um setup põe na conversa no início e o que fica para depois"
+    },
+    {
+      "t": "Minerar um framework com 3 subagentes, sem instalar nada"
+    },
+    {
+      "t": "Decidir: já existe nativo, vira peça pequena ou fica de fora"
+    }
+  ],
+  "hero_alt": "Homem escolhe três peças de montar coloridas de um monte grande sobre a bancada.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Minerar sem casar",
+      "sub": "Clique em Próximo passo e siga um padrão do framework até virar peça sua.",
+      "nos": [
+        {
+          "id": "framework",
+          "titulo": "Framework",
+          "sub": "clonado",
+          "icone": "pasta",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Você clona o repositório para LER, numa pasta à parte. Não instala, não liga nada no seu projeto."
+        },
+        {
+          "id": "medir",
+          "titulo": "Medir",
+          "sub": "quanto pesa",
+          "icone": "grafico",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "O <code>medir.py</code> do kit estima quanto texto o setup põe na conversa no início e quanto fica sob demanda."
+        },
+        {
+          "id": "minerar",
+          "titulo": "Minerar",
+          "sub": "3 subagentes",
+          "icone": "lupa",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Três subagentes leem em paralelo: como o framework planeja, o que ele carrega e o que o Claude Code já faz sozinho."
+        },
+        {
+          "id": "nativo",
+          "titulo": "Já é nativo?",
+          "sub": "plan mode, skill…",
+          "icone": "check",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Para cada padrão: o Claude Code já tem (plan mode, skills, regras por caminho, ganchos, subagentes)?"
+        },
+        {
+          "id": "usa",
+          "titulo": "Usa o nativo",
+          "sub": "zero peça",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Se já existe, use o recurso nativo. Ele melhora sozinho a cada versão do Claude Code."
+        },
+        {
+          "id": "peca",
+          "titulo": "Peça sua",
+          "sub": "skill, regra, gancho",
+          "icone": "lista",
+          "col": 3,
+          "lin": 3,
+          "detalhe": "Se não existe e vale o custo, vira UMA peça pequena: uma skill, uma regra ou um gancho. No máximo 3 por rodada."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "framework",
+          "para": "medir"
+        },
+        {
+          "de": "medir",
+          "para": "minerar"
+        },
+        {
+          "de": "minerar",
+          "para": "nativo"
+        },
+        {
+          "de": "nativo",
+          "para": "usa",
+          "rot": "sim"
+        },
+        {
+          "de": "nativo",
+          "para": "peca",
+          "rot": "não"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "framework",
+            "medir"
+          ],
+          "ligar": [
+            "framework>medir"
+          ],
+          "titulo": "Clone e meça.",
+          "texto": "Antes de gostar, meça: quantos comandos, agentes e instruções ele põe na conversa logo no início."
+        },
+        {
+          "acende": [
+            "medir",
+            "minerar"
+          ],
+          "ligar": [
+            "medir>minerar"
+          ],
+          "titulo": "Três leituras em paralelo.",
+          "texto": "Um subagente lê como ele planeja, outro o que ele carrega, outro o que o Claude Code já faz nativo."
+        },
+        {
+          "acende": [
+            "minerar",
+            "nativo",
+            "usa"
+          ],
+          "ligar": [
+            "minerar>nativo",
+            "nativo>usa"
+          ],
+          "titulo": "Já existe? Use.",
+          "texto": "Fases viram plan mode; instrução por pasta vira regra com <code>paths:</code>. Nada para manter."
+        },
+        {
+          "acende": [
+            "nativo",
+            "peca"
+          ],
+          "ligar": [
+            "nativo>peca"
+          ],
+          "titulo": "Não existe? Uma peça.",
+          "texto": "O padrão que sobra vira uma peça pequena sua. Nesta formação, a primeira é o <code>/plano</code> da aula 2."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Baixe o kit",
+      "sub": "Cada aula é uma tag. A pasta fica em ~/formacao-competencia-planejamento-kit.",
+      "blocos": [
+        {
+          "rot": "Terminal · baixar o kit",
+          "icone": "terminal",
+          "conteudo": "cd ~ && git clone -q https://github.com/inematds/formacao-competencia-planejamento-kit\ncd formacao-competencia-planejamento-kit && git tag && git checkout -q aula1 && ls"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>aula1\naula2\naula3\naula4\naula5\naula6\naula7\naula8\nexemplos\nferramentas\nprompts\nREADME.md</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Meça o peso de dois setups",
+      "sub": "Um setup no jeito dos frameworks grandes (fictício, feito para a aula) contra um setup enxuto.",
+      "blocos": [
+        {
+          "rot": "Terminal · medir dois setups",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula1\npython3 ferramentas/medir.py exemplos/framework-pesado exemplos/vanilla"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>setup                           no início    sob demanda   itens\nframework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras\nvanilla                            73 tok         77 tok   1 skills, 0 comandos, 0 agentes, 1 regras\ntok = caracteres / 4 (estimativa). O número exato da sessão: /context</pre><p>O pesado põe cerca de 70 vezes mais texto na conversa antes do primeiro pedido. É estimativa (caracteres ÷ 4); o número exato da sua sessão aparece no comando <code>/context</code> do Claude Code.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "O que pesa, e quando",
+      "passos": [
+        {
+          "titulo": "No início",
+          "texto": [
+            "Entra em toda conversa: o CLAUDE.md, as regras sem <code>paths:</code> e o nome e a descrição de cada skill, comando e agente. É por isso que 36 comandos pesam mesmo sem você usar nenhum."
+          ]
+        },
+        {
+          "titulo": "Sob demanda",
+          "texto": [
+            "Entra só quando é usado: o corpo de uma skill quando ela roda, uma regra com <code>paths:</code> quando o agente mexe num arquivo daquele caminho."
+          ]
+        },
+        {
+          "titulo": "Conferir",
+          "texto": [
+            "O <code>medir.py</code> compara setups entre si. Na sua sessão, o <code>/context</code> mostra o uso real da janela de contexto, item por item."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O pedido para minerar",
+      "sub": "Clone um framework numa pasta ao lado (ex.: Superpowers ou BMAD, links no fim), abra o Claude Code na pasta do seu projeto e cole.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/minerar.md (tag aula1)",
+          "icone": "arquivo",
+          "conteudo": "Clonei um framework de agente em ../framework-estudado (não vou instalar). Quero minerar, não casar.\n\nAbra 3 subagentes em paralelo, cada um só lendo:\n1. Como esse framework planeja: que perguntas faz, que arquivos gera, quando para para pedir OK.\n2. O que ele põe no contexto: tamanho dos arquivos de instrução, comandos e agentes que carregam no início.\n3. O que o Claude Code já faz sozinho: para cada recurso do framework, diga se existe nativo\n   (plan mode, skills, rules com paths, hooks, subagentes) e qual.\n\nDepois junte numa tabela: padrão | o que resolve | já existe nativo? | custo de trazer.\nEscolha no máximo 3 padrões que valem a pena e diga como cada um vira UMA peça pequena\n(uma skill, uma regra ou um gancho). Não instale nada e não altere esta pasta."
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a1-medir",
+          "titulo": "Meça o seu projeto",
+          "min": 5,
+          "texto": "Rode <code>python3 ~/formacao-competencia-planejamento-kit/ferramentas/medir.py</code> seguido da pasta de um projeto seu. Depois abra o Claude Code nessa pasta e rode <code>/context</code>.",
+          "pronto": "você anotou os dois números do medir.py (no início e sob demanda) e qual item mais pesa no /context."
+        },
+        {
+          "id": "a1-minerar",
+          "titulo": "Minere 3 padrões",
+          "min": 20,
+          "texto": "Clone um framework numa pasta ao lado e cole o pedido acima. Escolha no máximo 3 padrões.",
+          "pronto": "existe um padroes.md com 3 linhas no formato: padrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Um framework traz 36 comandos e você usa só 2. O que os outros 34 custam?",
+          "opcoes": [
+            "Nada, comando só pesa quando você chama",
+            "Nome e descrição entram no início da conversa",
+            "Só espaço em disco, sem efeito no agente",
+            "Eles só pesam se estiverem numa regra sem paths"
+          ],
+          "certa": 1,
+          "explica": "Nome e descrição de cada comando, skill e agente entram no início, para o agente saber que existem. O corpo só entra quando roda. O erro comum é achar que o que não se usa não custa.",
+          "ref": "passos"
+        },
+        {
+          "p": "Os subagentes acharam que as \"fases\" do framework fazem o mesmo que o plan mode. O que fazer?",
+          "opcoes": [
+            "Usar o plan mode e não trazer nada",
+            "Copiar as fases do framework para o seu CLAUDE.md",
+            "Instalar o framework só para ter as fases",
+            "Criar uma skill igual às fases, por garantia"
+          ],
+          "certa": 0,
+          "explica": "Se já é nativo, o nativo vence: melhora sozinho e não pede manutenção. Copiar ou recriar o que já existe é o começo do \"casamento\" com o framework.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Por que o medir.py fala em estimativa?",
+          "opcoes": [
+            "Porque ele chama um modelo que pode errar no cálculo",
+            "Porque ele lê só metade dos arquivos",
+            "Porque conta caracteres ÷ 4, não tokens",
+            "Porque o tamanho muda a cada sessão"
+          ],
+          "certa": 2,
+          "explica": "Caracteres ÷ 4 serve para comparar setups entre si. O número exato da sessão está no /context. Ele não chama modelo nenhum.",
+          "ref": "s3"
+        },
+        {
+          "p": "Qual destas é uma boa \"peça pequena\" tirada de um framework?",
+          "opcoes": [
+            "O framework inteiro, mas só a pasta de agentes",
+            "Todos os 12 agentes, trocando os nomes",
+            "Um CLAUDE.md maior que junta as regras de todas as fases do framework",
+            "Uma skill de planejamento que para e pede OK antes do código"
+          ],
+          "certa": 3,
+          "explica": "Peça pequena faz uma coisa: aqui, o portão do plano. Copiar blocos inteiros traz o peso junto. É essa peça que você monta na aula 2.",
+          "ref": "fluxo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Meça antes de adotar",
+          "texto": "O que o setup carrega no início entra em toda conversa. Compare com o medir.py e confira no /context."
+        },
+        {
+          "t": "Minere, não case",
+          "texto": "Três leituras em paralelo: como planeja, o que carrega, o que já é nativo."
+        },
+        {
+          "t": "No máximo 3 peças",
+          "texto": "Já é nativo: use. Não é e vale: uma skill, uma regra ou um gancho."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Claude Code: memória, CLAUDE.md e regras com paths (documentação)",
+          "href": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "t": "Claude Code: skills (documentação)",
+          "href": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "t": "Superpowers (framework para estudar)",
+          "href": "https://github.com/obra/superpowers"
+        },
+        {
+          "t": "BMAD Method (framework para estudar)",
+          "href": "https://github.com/bmad-code-org/BMAD-METHOD"
+        }
+      ]
+    }
+  ]
+}

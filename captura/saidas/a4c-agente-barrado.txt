@@ -1,0 +1,5 @@
+Portão fechado: nenhum plano aprovado
+plano-furado.md
+plano.md
+README.md
+testes_inscricoes.py

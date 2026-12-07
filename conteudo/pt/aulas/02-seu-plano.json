@@ -1,0 +1,429 @@
+{
+  "slug": "seu-plano",
+  "num": 2,
+  "menu": "Plano",
+  "titulo": "O seu /plano: perguntar pouco, supor às claras",
+  "titulo_curto": "A skill /plano",
+  "minutos": 18,
+  "lead": "O plan mode do Claude Code já planeja, mas costuma supor em silêncio: a suposição errada só aparece quando o código chega. A skill /plano do kit faz diferente. Lê o código antes, pergunta só o que o código não responde, numera cada suposição com a evidência, trava as decisões e para no portão, sem escrever código.",
+  "objetivo": "rodar /plano numa tarefa e receber um plano com suposições com evidência, decisões travadas e fases com \"pronto quando\".",
+  "competencias": [
+    "planejar-antes-de-construir",
+    "explicitar-suposicoes",
+    "escrever-pronto-quando"
+  ],
+  "pecas": [
+    "plano"
+  ],
+  "aprende": [
+    {
+      "t": "Os 6 estágios do /plano e quando ele pula etapas"
+    },
+    {
+      "t": "Ler um plano: suposição com evidência, decisão travada, \"pronto quando\""
+    },
+    {
+      "t": "Conferir a forma do plano e dar o seu OK"
+    }
+  ],
+  "hero_alt": "Mulher segura em leque cartões em branco, um deles amarelo, ao lado de um notebook.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Do pedido ao portão",
+      "sub": "Clique em Próximo passo. O /plano pula o que o pedido já responde.",
+      "nos": [
+        {
+          "id": "pedido",
+          "titulo": "Pedido",
+          "sub": "/plano …",
+          "icone": "chat",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Você chama <code>/plano</code> e escreve o que quer, do jeito que vier."
+        },
+        {
+          "id": "le",
+          "titulo": "Lê o código",
+          "sub": "antes de perguntar",
+          "icone": "lupa",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "README, arquivos principais, testes. O que o código já responde não vira pergunta."
+        },
+        {
+          "id": "detalhe",
+          "titulo": "Detalhado?",
+          "sub": "baixo, médio, alto",
+          "icone": "check",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Pedido de uma frase vaga = detalhe baixo. Pedido que diz telas, dados, regras e como saber que ficou pronto = alto."
+        },
+        {
+          "id": "pergunta",
+          "titulo": "Pergunta",
+          "sub": "até 4",
+          "icone": "chat",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "No máximo 4 por rodada, de preferência de múltipla escolha. Primeiro o que muda o plano inteiro: quem usa, o que não pode dar errado, o que fica fora."
+        },
+        {
+          "id": "supoe",
+          "titulo": "Suposições",
+          "sub": "S1, S2…",
+          "icone": "lista",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Cada suposição com evidência (arquivo e linha, ou \"pedido\"), confiança e o que quebra se estiver errada."
+        },
+        {
+          "id": "trava",
+          "titulo": "Decisões",
+          "sub": "D1, D2…",
+          "icone": "cadeado",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Só o que você confirmou ou o código prova. Decisão travada não muda sem você pedir."
+        },
+        {
+          "id": "plano",
+          "titulo": "Plano",
+          "sub": "fases",
+          "icone": "arquivo",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "TL;DR, consequências de 1ª, 2ª e 3ª ordem e fases pequenas, cada uma com \"pronto quando\" que se confere com um comando."
+        },
+        {
+          "id": "portao",
+          "titulo": "Portão",
+          "sub": "para aqui",
+          "icone": "portao",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Grava <code>planos/&lt;slug&gt;.md</code> e para. Código só depois do seu OK."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "pedido",
+          "para": "le"
+        },
+        {
+          "de": "le",
+          "para": "detalhe"
+        },
+        {
+          "de": "detalhe",
+          "para": "pergunta",
+          "rot": "não"
+        },
+        {
+          "de": "detalhe",
+          "para": "supoe",
+          "rot": "sim"
+        },
+        {
+          "de": "pergunta",
+          "para": "supoe"
+        },
+        {
+          "de": "supoe",
+          "para": "trava"
+        },
+        {
+          "de": "trava",
+          "para": "plano"
+        },
+        {
+          "de": "plano",
+          "para": "portao"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "pedido",
+            "le"
+          ],
+          "ligar": [
+            "pedido>le"
+          ],
+          "titulo": "Lê antes de perguntar.",
+          "texto": "\"Inscrições da oficina de sábado.\" O /plano abre a pasta e acha o README (12 vagas) e os testes."
+        },
+        {
+          "acende": [
+            "le",
+            "detalhe",
+            "pergunta"
+          ],
+          "ligar": [
+            "le>detalhe",
+            "detalhe>pergunta"
+          ],
+          "titulo": "Pouco detalhe: pergunta.",
+          "texto": "Pedido de uma linha. Ele pergunta quem opera e quem avisa a pessoa promovida da espera. Até 4 perguntas."
+        },
+        {
+          "acende": [
+            "detalhe",
+            "supoe"
+          ],
+          "ligar": [
+            "detalhe>supoe"
+          ],
+          "titulo": "Muito detalhe: pula.",
+          "texto": "Se o pedido já diz tudo, ele vai direto às suposições. Pedido simples, uma rodada só."
+        },
+        {
+          "acende": [
+            "pergunta",
+            "supoe",
+            "trava"
+          ],
+          "ligar": [
+            "pergunta>supoe",
+            "supoe>trava"
+          ],
+          "titulo": "Supõe às claras, trava o resto.",
+          "texto": "\"S1 · São 12 vagas · evidência: README.md, linha 3.\" Você vê cada suposição antes de virar código."
+        },
+        {
+          "acende": [
+            "trava",
+            "plano",
+            "portao"
+          ],
+          "ligar": [
+            "trava>plano",
+            "plano>portao"
+          ],
+          "titulo": "Plano e para.",
+          "texto": "Fases com \"pronto quando\". Ele grava o plano e para no portão. A próxima palavra é sua."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "A skill inteira",
+      "sub": "Uma skill é uma pasta com um SKILL.md. O $ARGUMENTS recebe o que você escreve depois de /plano.",
+      "blocos": [
+        {
+          "rot": "Arquivo · .claude/skills/plano/SKILL.md (tag aula2)",
+          "icone": "arquivo",
+          "conteudo": "---\nname: plano\ndescription: Planeja um trabalho ANTES de construir. Lê o código, pergunta só o que o código não responde, lista suposições com evidência, trava decisões e grava planos/<slug>.md. Não escreve código antes do OK. Use quando pedirem \"/plano\", \"planeja\", \"faz um plano antes\".\nargument-hint: \"<o que você quer construir>\"\n---\n\n# /plano — planejar antes de construir\n\nPedido: $ARGUMENTS\n\nVocê só PLANEJA. Nada de código, nada de instalar, nada de criar arquivo fora de `planos/` até a pessoa dizer \"aprovado\".\n\n## Estágios (pule os que o pedido já responde)\n\n0. **Ler antes de perguntar.** Olhe a pasta (README, arquivos principais, testes). Anote o que o código já responde: não pergunte isso.\n1. **Medir o detalhe do pedido.** Baixo (uma frase vaga), médio ou alto (diz telas, dados, regras e como saber que ficou pronto). Detalhe alto: pule para o estágio 3.\n2. **Perguntar pouco.** No máximo 4 perguntas por rodada, de preferência de múltipla escolha com uma opção livre; nunca 4 perguntas abertas longas de uma vez. Pergunte primeiro o que muda o plano inteiro (quem usa, o que não pode dar errado, o que fica fora). Pedido simples: uma rodada basta.\n   - Sem como perguntar (modo não interativo, `claude -p`): NÃO invente a resposta. Escreva as perguntas em \"Perguntas em aberto\" e siga com a suposição mais provável, marcada \"a confirmar\".\n3. **Suposições com evidência.** Numere S1, S2… Cada uma diz: a suposição · evidência (arquivo e linha, ou \"pedido\") · confiança (alta, média, baixa) · se estiver errada (o que quebra).\n4. **Decisões travadas.** Numere D1, D2… Só entra o que a pessoa confirmou ou o código prova. Decisão travada não muda sem a pessoa pedir.\n5. **Plano.** TL;DR em 3 linhas. Consequências de 1ª, 2ª e 3ª ordem (o que a pessoa pediu; o que isso obriga a existir; o que acontece depois, com o tempo e com o uso). Fases pequenas; cada fase tem um resumo de uma linha, os passos, os arquivos e um \"pronto quando\" que se confere com um comando.\n6. **Portão.** Grave o plano e pare. Diga: \"Plano em planos/<slug>.md. Para aprovar: python3 ferramentas/aprovar.py planos/<slug>.md\".\n\n## Formato do arquivo (não mude os títulos: o `ferramentas/checar_plano.py` confere)\n\n```\n# Plano: <título curto>\n\nPedido: <o pedido, em uma linha>\nDetalhe do pedido: <baixo | médio | alto>\n\n## TL;DR\n<3 linhas>\n\n## Perguntas em aberto\n- <pergunta> (a confirmar: <a suposição usada>)   ← ou \"- nenhuma\"\n\n## Suposições\n- S1 · <suposição> · evidência: <arquivo:linha ou pedido> · confiança: <alta|média|baixa> · se errada: <o que quebra>\n\n## Decisões travadas\n- D1 · <decisão>\n\n## Consequências\n- 1ª ordem: <o que foi pedido>\n- 2ª ordem: <o que isso obriga a existir>\n- 3ª ordem: <o que acontece com o tempo e com o uso>\n\n## Fases\n### Fase 1 — <nome>\n- Resumo: <uma linha>\n- Passos: <passos>\n- Arquivos: <arquivos>\n- Pronto quando: `<comando>` → <resultado esperado>\n\n## Portão\nO OK fica em planos/APROVADO: quem aprova roda python3 ferramentas/aprovar.py planos/<slug>.md\n```\n\nAntes de parar, rode `python3 ferramentas/checar_plano.py planos/<slug>.md` e corrija até sair `OK`."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Rode o /plano de verdade",
+      "sub": "Pelo terminal, sem conversa (claude -p): sem como perguntar, ele grava as perguntas em \"Perguntas em aberto\". Gasta a sua assinatura.",
+      "blocos": [
+        {
+          "rot": "Terminal · /plano com o Claude",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula2\nclaude -p \"/plano inscrições da oficina de sábado (projeto em exemplos/oficina)\" --model sonnet --permission-mode acceptEdits --allowedTools \"Bash(python3 ferramentas/checar_plano.py:*)\" > /dev/null\nls planos/\npython3 ferramentas/checar_plano.py planos/*.md"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>inscricoes-oficina.md\nOK: 6 suposições com evidência, 5 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª</pre><p>O nome do arquivo e as contagens mudam a cada vez: é o modelo escrevendo. O que não muda é a linha começar por <code>OK:</code>. Abra o plano e leia as suposições.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Como ler o plano",
+      "passos": [
+        {
+          "titulo": "Suposição",
+          "texto": [
+            "Cada S traz evidência, confiança e \"se errada\". Comece pelas de confiança baixa: é ali que o código sairia errado."
+          ],
+          "exemplo": {
+            "rot": "Exemplo",
+            "texto": "S3 · Quem opera é alguém da associação, no terminal · evidência: pedido · confiança: média · se errada: precisa de formulário"
+          }
+        },
+        {
+          "titulo": "Decisão",
+          "texto": [
+            "D é o que você confirmou. Se o agente quiser mudar uma decisão travada, ele tem de pedir."
+          ]
+        },
+        {
+          "titulo": "Pronto quando",
+          "texto": [
+            "Cada fase termina num comando e no resultado esperado. Sem isso, \"pronto\" vira opinião."
+          ],
+          "exemplo": {
+            "rot": "Exemplo",
+            "texto": "Pronto quando: cd exemplos/oficina && python3 testes_inscricoes.py → OK: 6 testes"
+          }
+        },
+        {
+          "titulo": "Em aberto",
+          "texto": [
+            "Pelo terminal (claude -p) não há quem responda. A skill não inventa: lista a pergunta e marca a suposição usada como \"a confirmar\"."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O checador reclama do plano furado",
+      "sub": "Checagem de forma: se o plano é bom, quem julga é você.",
+      "blocos": [
+        {
+          "rot": "Terminal · plano bom e plano furado",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula2\npython3 ferramentas/checar_plano.py exemplos/oficina/plano.md\npython3 ferramentas/checar_plano.py exemplos/oficina/plano-furado.md; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª\nFALTA em exemplos/oficina/plano-furado.md:\n  - S2 sem 'evidência:'\n  - consequências sem '3ª ordem:'\n  - Fase 2 — gravar em arquivo: falta '- Pronto quando: `comando` → resultado'\n  - sobrou marcador de modelo (&lt;…&gt; ou TODO)\nsaída: 1</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O OK é seu",
+      "sub": "O aprovar.py confere o plano e grava a impressão digital dele. Na aula 4, um gancho usa isso para barrar código antes do OK.",
+      "blocos": [
+        {
+          "rot": "Terminal · aprovar o plano",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula2 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/aprovar.py planos/oficina.md\ncat planos/APROVADO"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nplano: planos/oficina.md\nsha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90\nem: 2026-12-07 03:00</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a2-plano",
+          "titulo": "Um plano de uma tarefa sua",
+          "min": 20,
+          "texto": "Copie para o seu projeto a pasta <code>.claude/skills/plano</code> e os arquivos <code>ferramentas/checar_plano.py</code> e <code>ferramentas/aprovar.py</code>. Abra o Claude Code nele e rode <code>/plano</code> com uma tarefa real. Responda às perguntas.",
+          "pronto": "python3 ferramentas/checar_plano.py planos/[seu plano].md imprime uma linha que começa com OK:."
+        },
+        {
+          "id": "a2-suposicao",
+          "titulo": "Derrube uma suposição",
+          "min": 10,
+          "texto": "Ache no seu plano a suposição de confiança mais baixa. Diga ao Claude o que é verdade e peça para ele ajustar só ela e o que depende dela.",
+          "pronto": "a suposição mudou (ou virou decisão D) e o checador continua dizendo OK:."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "O pedido já diz telas, dados, regras e como saber que ficou pronto. O que o /plano faz?",
+          "opcoes": [
+            "Faz 4 perguntas mesmo assim, por segurança",
+            "Pula as perguntas e vai direto às suposições",
+            "Começa a escrever o código, já que está tudo claro",
+            "Pede um pedido mais curto"
+          ],
+          "certa": 1,
+          "explica": "Detalhe alto pula para o estágio 3. Perguntar o que já foi dito cansa; escrever código antes do OK quebra o portão.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Qual destas suposições está no formato certo?",
+          "opcoes": [
+            "S1 · 12 vagas",
+            "S1 · São 12 vagas · confiança: alta",
+            "S1 · São 12 vagas · evidência: README.md, linha 3 · confiança: alta · se errada: muda o número padrão",
+            "S1 · Acho que são umas 12 vagas, confirmar depois"
+          ],
+          "certa": 2,
+          "explica": "Suposição útil diz de onde veio, quanto confia e o que quebra se estiver errada. Sem evidência, você não tem como conferir.",
+          "ref": "passos"
+        },
+        {
+          "p": "Rodando pelo claude -p, sem conversa, o /plano precisa de uma resposta sua. O que ele faz?",
+          "opcoes": [
+            "Lista a pergunta em aberto e marca a suposição \"a confirmar\"",
+            "Escolhe a resposta mais provável e segue sem avisar ninguém no plano",
+            "Para com erro e não grava plano",
+            "Espera até você responder no terminal"
+          ],
+          "certa": 0,
+          "explica": "A regra da skill é não inventar resposta: a dúvida fica visível no plano para você confirmar antes do OK.",
+          "ref": "passos"
+        },
+        {
+          "p": "O checar_plano.py disse OK. Isso garante que o plano é bom?",
+          "opcoes": [
+            "Sim, ele lê o código e confere a lógica",
+            "Sim, se todas as suposições tiverem confiança alta no plano",
+            "Só se o plano tiver 3 fases ou mais",
+            "Não: ele confere a forma; se é bom, quem julga é você"
+          ],
+          "certa": 3,
+          "explica": "Ele confere títulos, campos e \"pronto quando\" com comando. Plano bem formatado pode estar errado; por isso o OK é seu.",
+          "ref": "s5"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Lê antes de perguntar",
+          "texto": "O que o código responde não vira pergunta; até 4 por rodada."
+        },
+        {
+          "t": "Supõe às claras",
+          "texto": "Suposição com evidência, confiança e \"se errada\"; decisão travada."
+        },
+        {
+          "t": "Para no portão",
+          "texto": "Fases com \"pronto quando\"; o OK é seu, com o aprovar.py."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Claude Code: skills, argumentos e $ARGUMENTS (documentação)",
+          "href": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "t": "Claude Code: modos de permissão e plan mode (documentação)",
+          "href": "https://code.claude.com/docs/en/permission-modes"
+        }
+      ]
+    }
+  ]
+}

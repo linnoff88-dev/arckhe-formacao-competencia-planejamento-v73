@@ -1,0 +1,349 @@
+{
+  "slug": "executor-a-frio",
+  "num": 6,
+  "menu": "Executor",
+  "titulo": "O executor a frio: sessão nova, modelo barato, plano aprovado",
+  "titulo_curto": "Executor a frio",
+  "minutos": 15,
+  "lead": "Quem planejou sabe demais: na mesma conversa, o agente tapa os buracos do plano com o que lembra. Uma sessão nova lê só o arquivo e mostra o que ficou implícito. E se o plano é bom, o executor não precisa ser o modelo mais caro: aqui o haiku, com esforço baixo, faz a fase 1 e confere pelos testes.",
+  "objetivo": "entregar o plano aprovado a uma sessão nova com modelo barato e conferir a fase pelo \"pronto quando\", não pela palavra do agente.",
+  "competencias": [
+    "delegar-execucao",
+    "conferir-pelo-teste",
+    "ler-o-log"
+  ],
+  "pecas": [
+    "execucao"
+  ],
+  "aprende": [
+    {
+      "t": "Por que executar numa sessão nova, e não na que planejou"
+    },
+    {
+      "t": "O pedido para o executor: ler tudo, uma fase, conferir, registrar"
+    },
+    {
+      "t": "Ler o log para auditar o que ele fez e o que ele escolheu"
+    }
+  ],
+  "hero_alt": "Homem recebe de outra mão uma pasta azul fechada, pronto para começar.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "O executor segue o plano",
+      "sub": "Clique em Próximo passo. Quem decide se a fase acabou é o comando, não o agente.",
+      "nos": [
+        {
+          "id": "aprovado",
+          "titulo": "Plano aprovado",
+          "sub": "planos/APROVADO",
+          "icone": "portao",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Sem OK, o portão da aula 4 barra o código. Com OK, o executor pode escrever."
+        },
+        {
+          "id": "nova",
+          "titulo": "Sessão nova",
+          "sub": "modelo barato",
+          "icone": "terminal",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "<code>claude -p</code> com <code>--model haiku --effort low</code>: nada da conversa que planejou, só os arquivos."
+        },
+        {
+          "id": "le",
+          "titulo": "Lê tudo",
+          "sub": "antes de mexer",
+          "icone": "lupa",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "O plano inteiro primeiro. Dúvida: pergunta; sem como perguntar, escolhe a leitura mais conservadora e anota no log."
+        },
+        {
+          "id": "fase",
+          "titulo": "Uma fase",
+          "sub": "só ela",
+          "icone": "lista",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Faz os passos de UMA fase. Se o plano estiver errado, para e diz onde, sem mudar o plano."
+        },
+        {
+          "id": "pronto",
+          "titulo": "Pronto?",
+          "sub": "o comando",
+          "icone": "check",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Roda o \"pronto quando\" da fase. Não bateu: corrige e roda de novo, até 3 vezes."
+        },
+        {
+          "id": "log",
+          "titulo": "Log",
+          "sub": "oficina-log.md",
+          "icone": "arquivo",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Uma linha por passo: o que fez, o comando, o resultado. E as escolhas que o plano não cobria."
+        },
+        {
+          "id": "para",
+          "titulo": "Para",
+          "sub": "3 tentativas",
+          "icone": "x",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Depois de 3 tentativas sem bater, para e devolve para você. Não fica tentando para sempre."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "aprovado",
+          "para": "nova"
+        },
+        {
+          "de": "nova",
+          "para": "le"
+        },
+        {
+          "de": "le",
+          "para": "fase"
+        },
+        {
+          "de": "fase",
+          "para": "pronto"
+        },
+        {
+          "de": "pronto",
+          "para": "log",
+          "rot": "sim"
+        },
+        {
+          "de": "pronto",
+          "para": "fase",
+          "rot": "falhou",
+          "volta": "cima"
+        },
+        {
+          "de": "pronto",
+          "para": "para",
+          "rot": "3×"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "aprovado",
+            "nova"
+          ],
+          "ligar": [
+            "aprovado>nova"
+          ],
+          "titulo": "Olhos frescos.",
+          "texto": "Você aprova e abre uma sessão nova com o modelo barato."
+        },
+        {
+          "acende": [
+            "nova",
+            "le",
+            "fase"
+          ],
+          "ligar": [
+            "nova>le",
+            "le>fase"
+          ],
+          "titulo": "Lê tudo, faz uma fase.",
+          "texto": "O executor lê o plano inteiro e faz só a Fase 1: criar o <code>inscricoes.py</code>."
+        },
+        {
+          "acende": [
+            "fase",
+            "pronto"
+          ],
+          "ligar": [
+            "fase>pronto",
+            "pronto>fase"
+          ],
+          "titulo": "O comando decide.",
+          "texto": "Roda <code>python3 testes_inscricoes.py</code>. Falhou? Corrige e roda de novo."
+        },
+        {
+          "acende": [
+            "pronto",
+            "log"
+          ],
+          "ligar": [
+            "pronto>log"
+          ],
+          "titulo": "Bateu: registra.",
+          "texto": "<code>OK: 6 testes</code> e o log com cada passo e cada escolha."
+        },
+        {
+          "acende": [
+            "pronto",
+            "para"
+          ],
+          "ligar": [
+            "pronto>para"
+          ],
+          "titulo": "Não bate: para.",
+          "texto": "Na 3ª falha ele devolve para você, com o log dizendo onde travou."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O pedido para o executor",
+      "sub": "Curto e fechado: qual plano, qual fase, quando parar.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/executar.md (tag aula6)",
+          "icone": "arquivo",
+          "conteudo": "Você vai executar um plano que outra sessão escreveu. Você não estava lá: o plano é tudo o que você tem.\n\nPlano: planos/oficina.md (aprovado; está em planos/APROVADO).\nExecute SÓ a Fase 1.\n\n1. Leia o plano inteiro antes de mexer em qualquer arquivo. Se algo estiver ambíguo, pergunte antes de começar\n   (sem como perguntar: escolha a leitura mais conservadora e anote a dúvida no log).\n2. Faça os passos da fase. Não mude o plano: se ele estiver errado, pare e diga onde.\n3. Rode o \"Pronto quando\" da fase. Se não bater, corrija e rode de novo; depois de 3 tentativas, pare.\n4. Escreva em planos/oficina-log.md uma linha por passo: o que fez, o comando que rodou e o resultado.\n5. Responda com o resultado do \"Pronto quando\" e nada mais."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Execute a fase 1 a frio",
+      "sub": "Aprova, abre a sessão nova com o haiku e confere pelos testes. Gasta a sua assinatura (pouco: modelo barato, esforço baixo).",
+      "blocos": [
+        {
+          "rot": "Terminal · o executor a frio",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula6 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\npython3 ferramentas/aprovar.py planos/oficina.md\nclaude -p \"$(cat prompts/executar.md)\" --model haiku --effort low --permission-mode acceptEdits --allowedTools \"Bash(python3:*)\" \"Bash(cd:*)\" > /dev/null\nls planos/ exemplos/oficina/\ncd exemplos/oficina && python3 testes_inscricoes.py"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.\nexemplos/oficina/:\ninscricoes.py\nplano-furado.md\nplano.md\n__pycache__\nREADME.md\ntestes_inscricoes.py\n\nplanos/:\nAPROVADO\noficina-log.md\noficina.md\nOK: 6 testes</pre><p>O <code>inscricoes.py</code> foi escrito pelo executor; os testes são do kit. Abra <code>planos/oficina-log.md</code>: lá estão os passos e as escolhas que o plano não cobria (ex.: o que fazer ao cancelar quem está na espera).</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Por que dá certo",
+      "passos": [
+        {
+          "titulo": "Sessão nova",
+          "texto": [
+            "O executor não lembra a conversa do planejamento. O que estava só na cabeça de quem planejou aparece como dúvida no log."
+          ]
+        },
+        {
+          "titulo": "Modelo barato",
+          "texto": [
+            "A inteligência está no plano: suposições, decisões, \"pronto quando\". Seguir é mais fácil que inventar."
+          ]
+        },
+        {
+          "titulo": "O comando decide",
+          "texto": [
+            "\"Terminei\" do agente não vale. Vale o teste passar. Por isso toda fase tem um comando."
+          ]
+        },
+        {
+          "titulo": "O log",
+          "texto": [
+            "Você audita em um minuto: o que fez, o que rodou, o que escolheu sozinho. Escolha que importa vira decisão no plano."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a6-oficina",
+          "titulo": "A fase 1 da oficina",
+          "min": 5,
+          "texto": "Rode o bloco do executor a frio na pasta do kit.",
+          "pronto": "python3 testes_inscricoes.py (em exemplos/oficina) imprime OK: 6 testes e existe planos/oficina-log.md."
+        },
+        {
+          "id": "a6-sua",
+          "titulo": "A fase 1 do seu plano",
+          "min": 20,
+          "texto": "Aprove o seu plano da aula 2, troque o caminho do plano em <code>prompts/executar.md</code> e rode o executor numa sessão nova.",
+          "pronto": "o comando do \"pronto quando\" da sua fase 1 dá o resultado escrito no plano, e o log tem uma linha por passo."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Por que executar numa sessão nova, e não na mesma que planejou?",
+          "opcoes": [
+            "Porque a sessão que planejou não pode escrever arquivos de código no projeto",
+            "Porque a sessão nova só tem o plano, e o implícito vira dúvida",
+            "Porque sessão nova é mais barata por natureza",
+            "Porque o plan mode não deixa executar"
+          ],
+          "certa": 1,
+          "explica": "Quem planejou tapa os buracos com o que lembra. A sessão nova expõe esses buracos: é um teste do próprio plano.",
+          "ref": "passos"
+        },
+        {
+          "p": "O executor respondeu \"Terminei a fase 1\". O que confere se é verdade?",
+          "opcoes": [
+            "A resposta dele, se for longa e detalhada, com a lista de passos",
+            "Pedir para ele confirmar de novo",
+            "Rodar o comando do \"pronto quando\" e ver o resultado esperado",
+            "Ver se o arquivo do código existe"
+          ],
+          "certa": 2,
+          "explica": "O arquivo existir não prova que funciona, e o agente confirmar não é prova. O comando da fase é.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "O plano não dizia o que fazer ao cancelar quem está na espera. O que o pedido do executor manda?",
+          "opcoes": [
+            "Escolher a leitura mais conservadora e anotar a dúvida no log",
+            "Parar a execução e apagar o que fez",
+            "Mudar o plano para incluir a regra",
+            "Escolher qualquer regra e não comentar"
+          ],
+          "certa": 0,
+          "explica": "Ele não muda o plano (está aprovado) nem esconde a escolha: anota no log para você decidir.",
+          "ref": "s2"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Olhos frescos",
+          "texto": "Sessão nova, só com os arquivos, expõe o que o plano deixou implícito."
+        },
+        {
+          "t": "Barato basta",
+          "texto": "Plano bom + modelo barato + esforço baixo para executar."
+        },
+        {
+          "t": "O comando decide",
+          "texto": "Fase acaba quando o \"pronto quando\" bate; o log mostra as escolhas."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Claude Code: uso pelo terminal (claude -p) e opções da linha de comando (documentação)",
+          "href": "https://code.claude.com/docs/en/cli-reference"
+        }
+      ]
+    }
+  ]
+}

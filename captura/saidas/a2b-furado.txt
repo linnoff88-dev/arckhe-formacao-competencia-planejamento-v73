@@ -1,0 +1,7 @@
+OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+FALTA em exemplos/oficina/plano-furado.md:
+  - S2 sem 'evidência:'
+  - consequências sem '3ª ordem:'
+  - Fase 2 — gravar em arquivo: falta '- Pronto quando: `comando` → resultado'
+  - sobrou marcador de modelo (<…> ou TODO)
+saída: 1

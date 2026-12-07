@@ -1,0 +1,349 @@
+{
+  "slug": "feedback-no-trecho",
+  "num": 7,
+  "menu": "Feedback",
+  "titulo": "Feedback no trecho: comente onde dói",
+  "titulo_curto": "Feedback no trecho",
+  "minutos": 14,
+  "lead": "No terminal, corrigir um plano é escrever um parágrafo explicando onde está o problema, e o agente reescreve mais do que devia. Comentário colado no trecho resolve: você escreve ali mesmo, o Claude muda só aquele pedaço e responde no próprio comentário. Fica o rastro do que você pediu e do que ele fez.",
+  "objetivo": "comentar dois trechos do plano e ver o Claude resolver cada um no lugar, respondendo dentro do comentário, até zero pendentes.",
+  "competencias": [
+    "dar-feedback-pontual",
+    "ler-resposta-do-agente",
+    "manter-rastro-de-mudancas"
+  ],
+  "pecas": [
+    "feedback"
+  ],
+  "aprende": [
+    {
+      "t": "O formato do comentário e da resposta, dentro do arquivo"
+    },
+    {
+      "t": "Uma regra que só carrega quando o agente mexe em planos/"
+    },
+    {
+      "t": "Quando a resposta certa é \"não fiz, porque…\""
+    }
+  ],
+  "hero_alt": "Mulher segura uma folha impressa com papéis adesivos amarelos colados nas margens.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Um comentário, do pedido à resposta",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "comenta",
+          "titulo": "Você comenta",
+          "sub": "no trecho",
+          "icone": "caneta",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Na linha certa do plano: <code>&lt;!-- @voce: são 10 vagas, não 12 --&gt;</code>. Comentário HTML não aparece na página."
+        },
+        {
+          "id": "regra",
+          "titulo": "Regra",
+          "sub": "paths: planos/**",
+          "icone": "lista",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "A regra <code>.claude/rules/comentarios.md</code> só entra na conversa quando o agente lê um arquivo de <code>planos/</code> ou <code>war-games/</code>."
+        },
+        {
+          "id": "muda",
+          "titulo": "Muda o trecho",
+          "sub": "só ele",
+          "icone": "check",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "O Claude muda só o que o comentário pede. O resto do plano fica igual."
+        },
+        {
+          "id": "responde",
+          "titulo": "Responde",
+          "sub": "| Claude: …",
+          "icone": "chat",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "No mesmo comentário, sem apagar: <code>&lt;!-- @voce: … | Claude: troquei em S1 --&gt;</code>."
+        },
+        {
+          "id": "recusa",
+          "titulo": "Não fiz",
+          "sub": "e por quê",
+          "icone": "x",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Pedido que contradiz uma decisão travada, ou é pergunta: ele responde \"não fiz, porque…\" e deixa a decisão com você."
+        },
+        {
+          "id": "conta",
+          "titulo": "Pendentes?",
+          "sub": "comentarios.py",
+          "icone": "lupa",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "O script lista pendentes e resolvidos, com arquivo e linha. Sai 1 enquanto houver pendente."
+        },
+        {
+          "id": "denovo",
+          "titulo": "OK de novo",
+          "sub": "o plano mudou",
+          "icone": "portao",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "Resolver comentário muda o plano. O portão da aula 4 fecha: revise e aprove de novo."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "comenta",
+          "para": "regra"
+        },
+        {
+          "de": "regra",
+          "para": "muda"
+        },
+        {
+          "de": "muda",
+          "para": "responde"
+        },
+        {
+          "de": "regra",
+          "para": "recusa",
+          "rot": "trava"
+        },
+        {
+          "de": "responde",
+          "para": "conta",
+          "volta": "baixo"
+        },
+        {
+          "de": "recusa",
+          "para": "conta"
+        },
+        {
+          "de": "conta",
+          "para": "denovo",
+          "rot": "zero"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "comenta",
+            "regra"
+          ],
+          "ligar": [
+            "comenta>regra"
+          ],
+          "titulo": "Você comenta no lugar.",
+          "texto": "Ao ler o plano, o agente acha o comentário, e a regra de <code>planos/</code> entra na conversa."
+        },
+        {
+          "acende": [
+            "regra",
+            "muda",
+            "responde"
+          ],
+          "ligar": [
+            "regra>muda",
+            "muda>responde"
+          ],
+          "titulo": "Muda e responde.",
+          "texto": "\"Troquei 12 por 10 nesta linha.\" A resposta fica colada no seu pedido."
+        },
+        {
+          "acende": [
+            "regra",
+            "recusa"
+          ],
+          "ligar": [
+            "regra>recusa"
+          ],
+          "titulo": "Ou explica por que não.",
+          "texto": "\"A lista precisa do telefone?\" é pergunta: ele responde e não muda o plano."
+        },
+        {
+          "acende": [
+            "conta",
+            "denovo"
+          ],
+          "ligar": [
+            "conta>denovo"
+          ],
+          "titulo": "Zero pendentes: OK de novo.",
+          "texto": "O plano mudou; o portão pede o seu OK outra vez."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "A regra",
+      "sub": "O paths: no topo faz a regra carregar só quando o agente mexe nesses caminhos.",
+      "blocos": [
+        {
+          "rot": "Arquivo · .claude/rules/comentarios.md (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "---\npaths:\n  - \"planos/**\"\n  - \"war-games/**\"\n---\n\n# Comentários no trecho\n\n- `<!-- @voce: … -->` é um pedido da pessoa sobre AQUELE trecho. Mude só o trecho; não reescreva o resto.\n- Responda no mesmo comentário, sem apagá-lo: `<!-- @voce: <pedido> | Claude: <o que você mudou> -->`.\n- Pedido que você não vai fazer (ou que contradiz uma decisão travada): responda `| Claude: não fiz, porque …` e deixe a decisão para a pessoa.\n- Ao regenerar o arquivo inteiro, mantenha todos os comentários no lugar.\n- No fim, rode `python3 ferramentas/comentarios.py` e diga quantos ficaram pendentes."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Dois comentários no plano",
+      "sub": "O perl põe os comentários no fim de duas linhas (no seu plano, você escreve no editor).",
+      "blocos": [
+        {
+          "rot": "Terminal · comentar o plano",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula7 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nperl -pi -e 's/^(- S1 · São 12 vagas por oficina)/$1 <!-- \\@voce: são 10 vagas, não 12 -->/' planos/oficina.md\nperl -pi -e 's/^(- Resumo: imprimir confirmados e espera)/$1 <!-- \\@voce: a lista precisa do telefone? responda antes de mudar -->/' planos/oficina.md\npython3 ferramentas/comentarios.py; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>Pendentes: 2\n  planos/oficina.md:15  são 10 vagas, não 12\n  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar\nResolvidos: 0\nsaída: 1</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O Claude resolve no lugar",
+      "sub": "Modelo haiku, um pedido curto. Gasta a sua assinatura.",
+      "blocos": [
+        {
+          "rot": "Terminal · resolver os comentários",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula7 && mkdir -p planos\ncp exemplos/oficina/plano.md planos/oficina.md\nperl -pi -e 's/^(- S1 · São 12 vagas por oficina)/$1 <!-- \\@voce: são 10 vagas, não 12 -->/' planos/oficina.md\nperl -pi -e 's/^(- Resumo: imprimir confirmados e espera)/$1 <!-- \\@voce: a lista precisa do telefone? responda antes de mudar -->/' planos/oficina.md\nclaude -p \"Resolva os comentários @voce de planos/oficina.md.\" --model haiku --permission-mode acceptEdits --allowedTools \"Bash(python3 ferramentas/comentarios.py:*)\" > /dev/null\npython3 ferramentas/comentarios.py; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>Pendentes: 0\nResolvidos: 2\n  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 nesta linha; a evidência citada (README.md, linha 3) ainda não diz 10, conferir antes do OK\n  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não tem campo de telefone: inscrever(turma, nome, email) só guarda nome e e-mail. Incluir telefone mexe na inscrição, na lista e no dado pessoal a apagar depois; a decisão é sua\nsaída: 0</pre><p>O texto das respostas muda de uma vez para outra. O que conta: <code>Pendentes: 0</code> e a pergunta do telefone respondida com \"não fiz, porque…\".</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "E se o plano está num documento compartilhado?",
+      "passos": [
+        {
+          "titulo": "Google Docs",
+          "texto": [
+            "A mesma ideia funciona com comentários nativos do Docs. A CLI do Google Workspace (<code>gws</code>) tem comandos para ler e responder comentários do Drive, mas exige projeto no Google Cloud e credencial. Por isso o kit usa comentários no próprio arquivo."
+          ]
+        },
+        {
+          "titulo": "Várias pessoas",
+          "texto": [
+            "Cada pessoa comenta com o próprio marcador e o Claude responde em cada um. O <code>comentarios.py</code> mostra o que falta de todos."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a7-dois",
+          "titulo": "Dois comentários no seu plano",
+          "min": 10,
+          "texto": "Copie a regra e o <code>comentarios.py</code> para o seu projeto. Comente dois trechos do seu plano e peça: \"Resolva os comentários @voce de planos/[seu plano].md\".",
+          "pronto": "python3 ferramentas/comentarios.py mostra Pendentes: 0 e Resolvidos: 2."
+        },
+        {
+          "id": "a7-conflito",
+          "titulo": "Um pedido contra uma decisão travada",
+          "min": 10,
+          "texto": "Comente um trecho pedindo algo que contradiz uma decisão D do seu plano.",
+          "pronto": "a resposta no comentário começa com \"não fiz, porque\" e a decisão D continua igual."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Por que o Claude responde DENTRO do comentário em vez de apagá-lo?",
+          "opcoes": [
+            "Para ocupar menos linhas",
+            "Porque o Markdown não deixa apagar um comentário depois de gravado",
+            "Porque o checador exige comentários longos",
+            "Para ficar o rastro do pedido e da resposta, e o script contar"
+          ],
+          "certa": 3,
+          "explica": "Apagar some com a prova. Com a resposta colada, você e outras pessoas veem pedido e resposta no mesmo lugar.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Quando a regra .claude/rules/comentarios.md entra na conversa?",
+          "opcoes": [
+            "Em toda sessão, desde o início",
+            "Quando o agente lê ou mexe num arquivo de planos/ ou war-games/",
+            "Só quando você digita /comentarios",
+            "Só no plan mode"
+          ],
+          "certa": 1,
+          "explica": "Regra com paths: carrega sob demanda, quando o caminho entra em jogo. Sem paths:, entraria sempre (e pesaria sempre, como na aula 1).",
+          "ref": "s2"
+        },
+        {
+          "p": "Você resolveu os comentários e o plano mudou. E o portão da aula 4?",
+          "opcoes": [
+            "Fecha até você aprovar de novo: o plano mudou",
+            "Continua aberto, porque comentário não conta como mudança",
+            "Abre para qualquer arquivo",
+            "Apaga o arquivo de planos"
+          ],
+          "certa": 0,
+          "explica": "Qualquer mudança no plano muda o sha256. É de propósito: plano mudado, OK novo.",
+          "ref": "fluxo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Comente no lugar",
+          "texto": "@voce no trecho; o Claude muda só ele e responde no mesmo comentário."
+        },
+        {
+          "t": "Regra sob demanda",
+          "texto": "paths: planos/** faz a regra pesar só quando importa."
+        },
+        {
+          "t": "Conte e reaprove",
+          "texto": "Pendentes: 0 no comentarios.py; o plano mudou, o OK é de novo."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Claude Code: regras em .claude/rules com paths (documentação)",
+          "href": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "t": "Google Workspace CLI (gws)",
+          "href": "https://github.com/googleworkspace/cli"
+        }
+      ]
+    }
+  ]
+}

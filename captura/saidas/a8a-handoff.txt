@@ -1,0 +1,10 @@
+criado: handoffs/2026-12-07-0300-oficina-fase-1.md (latest.md aponta para ele)
+FALTA em handoffs/2026-12-07-0300-oficina-fase-1.md:
+  - seção 'Objetivo' vazia
+  - seção 'Feito' vazia
+  - seção 'Decisões' vazia
+  - seção 'Falta' vazia
+  - seção 'Próxima ação' vazia
+  - seção 'Arquivos' vazia
+  - seção 'Não fazer' vazia
+saída: 1

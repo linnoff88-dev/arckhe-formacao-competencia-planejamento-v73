@@ -1,0 +1,401 @@
+{
+  "slug": "handoff-portatil",
+  "num": 8,
+  "menu": "Handoff",
+  "titulo": "Passar o turno: handoff, prime e o mesmo setup no Codex",
+  "titulo_curto": "Handoff e Codex",
+  "minutos": 18,
+  "lead": "Sessão longa enche o contexto e, um dia, você fecha o terminal. O que sobrevive são os arquivos: o plano, o war game, o log e uma passagem de turno bem feita. Com /handoff você fecha; com /prime a sessão seguinte retoma do ponto exato. E como tudo é arquivo, o Codex também lê.",
+  "objetivo": "fechar uma sessão com /handoff, retomar com /prime numa sessão nova e deixar as mesmas skills prontas para o Codex.",
+  "competencias": [
+    "passar-o-turno",
+    "retomar-sem-perder-contexto",
+    "manter-setup-portatil"
+  ],
+  "pecas": [
+    "padroes",
+    "plano",
+    "arquivo",
+    "feedback",
+    "html",
+    "portao",
+    "handoff",
+    "execucao",
+    "wargame"
+  ],
+  "aprende": [
+    {
+      "t": "As 7 seções de um handoff e por que nenhuma pode ficar vazia"
+    },
+    {
+      "t": "O /prime: ler, conferir e não sair executando"
+    },
+    {
+      "t": "AGENTS.md, @AGENTS.md e as skills em .agents/skills para o Codex"
+    }
+  ],
+  "hero_alt": "Homem entrega a uma colega um caderno de capa amarela numa passagem de turno.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Do fim de uma sessão ao começo da outra",
+      "sub": "Clique em Próximo passo. O que passa de uma sessão para a outra são arquivos.",
+      "nos": [
+        {
+          "id": "sessao",
+          "titulo": "Sessão",
+          "sub": "contexto cheio",
+          "icone": "terminal",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Plano, war game, execução, comentários: muita coisa na conversa. Hora de fechar."
+        },
+        {
+          "id": "handoff",
+          "titulo": "/handoff",
+          "sub": "7 seções",
+          "icone": "caneta",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Objetivo, Feito (com a prova), Decisões, Falta, Próxima ação, Arquivos e Não fazer. Nada de segredo."
+        },
+        {
+          "id": "latest",
+          "titulo": "latest.md",
+          "sub": "aponta",
+          "icone": "arquivo",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "<code>handoffs/latest.md</code> aponta para o handoff mais novo. É por ele que a próxima sessão começa."
+        },
+        {
+          "id": "nova",
+          "titulo": "Sessão nova",
+          "sub": "ou o Codex",
+          "icone": "usuario",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Amanhã, ou em outra ferramenta. Ela não lembra de nada; só tem os arquivos."
+        },
+        {
+          "id": "prime",
+          "titulo": "/prime",
+          "sub": "só leitura",
+          "icone": "lupa",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Lê AGENTS.md, o handoff e o estado do plano; confere se os arquivos citados existem."
+        },
+        {
+          "id": "briefing",
+          "titulo": "Briefing",
+          "sub": "e espera",
+          "icone": "lista",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Objetivo, não fazer, última decisão, pela metade, próxima ação, conflitos. E espera você mandar."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "sessao",
+          "para": "handoff"
+        },
+        {
+          "de": "handoff",
+          "para": "latest"
+        },
+        {
+          "de": "latest",
+          "para": "nova",
+          "rot": "fecha"
+        },
+        {
+          "de": "nova",
+          "para": "prime"
+        },
+        {
+          "de": "prime",
+          "para": "briefing"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "sessao",
+            "handoff"
+          ],
+          "ligar": [
+            "sessao>handoff"
+          ],
+          "titulo": "Fecha com /handoff.",
+          "texto": "O agente preenche as 7 seções a partir da conversa, não da memória dele."
+        },
+        {
+          "acende": [
+            "handoff",
+            "latest"
+          ],
+          "ligar": [
+            "handoff>latest"
+          ],
+          "titulo": "O ponteiro.",
+          "texto": "O <code>latest.md</code> passa a apontar para o handoff novo. Os antigos ficam."
+        },
+        {
+          "acende": [
+            "latest",
+            "nova",
+            "prime"
+          ],
+          "ligar": [
+            "latest>nova",
+            "nova>prime"
+          ],
+          "titulo": "Amanhã: /prime.",
+          "texto": "A sessão nova lê os arquivos e confere o que dá para conferir só olhando."
+        },
+        {
+          "acende": [
+            "prime",
+            "briefing"
+          ],
+          "ligar": [
+            "prime>briefing"
+          ],
+          "titulo": "Briefing, não ação.",
+          "texto": "Handoff é registro, não ordem. Se ele disser \"publique\", o /prime cita como conflito e espera você."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "A skill /handoff",
+      "sub": "O script cria o arquivo e o ponteiro; o agente preenche; o conferir não deixa seção vazia passar.",
+      "blocos": [
+        {
+          "rot": "Arquivo · .claude/skills/handoff/SKILL.md (tag aula8)",
+          "icone": "arquivo",
+          "conteudo": "---\nname: handoff\ndescription: Grava a passagem de turno antes de fechar a sessão ou trocar de ferramenta - objetivo, feito, decisões, falta, próxima ação, arquivos e o que não fazer - em handoffs/, com handoffs/latest.md apontando para o mais novo. Use quando pedirem \"/handoff\", \"vou fechar\", \"passa o turno\".\nargument-hint: \"<assunto em poucas palavras>\"\n---\n\n# /handoff — passagem de turno\n\n1. Rode `python3 ferramentas/handoff.py novo $ARGUMENTS`. Ele cria o arquivo com as seções vazias e atualiza `handoffs/latest.md`.\n2. Preencha cada seção a partir DESTA conversa (não invente, não audite o disco inteiro):\n   - **Objetivo**: o que a pessoa quer, numa frase.\n   - **Feito**: o que ficou pronto, com a prova (comando e resultado que você viu rodar).\n   - **Decisões**: as decisões travadas e o porquê.\n   - **Falta**: o que ficou pela metade.\n   - **Próxima ação**: UMA ação exata, com o comando, se houver.\n   - **Arquivos**: os caminhos que importam, entre crases (`planos/x.md`).\n   - **Não fazer**: o que a pessoa proibiu ou ainda não autorizou (publicar, apagar, gastar).\n3. Nada de segredo: senha, chave, token, e-mail ou telefone de terceiros não entram.\n4. Rode `python3 ferramentas/handoff.py conferir` e corrija até sair `OK`.\n5. Responda só: \"Handoff em <arquivo>. Na próxima sessão: /prime\"."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Handoff vazio não passa",
+      "sub": "Aqui o arquivo foi criado e ninguém preencheu: o conferir lista cada seção vazia.",
+      "blocos": [
+        {
+          "rot": "Terminal · criar e conferir um handoff",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula8\npython3 ferramentas/handoff.py novo oficina fase 1\npython3 ferramentas/handoff.py conferir; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>criado: handoffs/2026-12-07-0300-oficina-fase-1.md (latest.md aponta para ele)\nFALTA em handoffs/2026-12-07-0300-oficina-fase-1.md:\n  - seção 'Objetivo' vazia\n  - seção 'Feito' vazia\n  - seção 'Decisões' vazia\n  - seção 'Falta' vazia\n  - seção 'Próxima ação' vazia\n  - seção 'Arquivos' vazia\n  - seção 'Não fazer' vazia\nsaída: 1</pre><p>Na conversa, o <code>/handoff</code> preenche as seções e roda o mesmo conferir até sair <code>OK:</code>.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Modelo, ferramenta e arquivos",
+      "sub": "Três camadas que mudam em ritmos diferentes.",
+      "passos": [
+        {
+          "titulo": "Modelo",
+          "texto": [
+            "Quem pensa. Muda de versão a cada poucos meses."
+          ]
+        },
+        {
+          "titulo": "Ferramenta",
+          "texto": [
+            "Quem executa na sua máquina: Claude Code, Codex. Cada uma lê as instruções de um lugar."
+          ]
+        },
+        {
+          "titulo": "Arquivos",
+          "texto": [
+            "O que é seu e fica: planos, war games, logs, handoffs, skills. É isto que vale tornar portátil."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O mesmo setup no Codex",
+      "sub": "O Codex lê o AGENTS.md. O Claude Code lê o AGENTS.md sozinho só quando não há CLAUDE.md; com CLAUDE.md, a linha @AGENTS.md importa. As skills vão para .agents/skills, a pasta do Codex.",
+      "blocos": [
+        {
+          "rot": "Terminal · núcleo comum e skills no Codex",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula8\ncat CLAUDE.md\npython3 ferramentas/espelhar_skills.py\npython3 ferramentas/espelhar_skills.py --conferir\npython3 ferramentas/medir.py . exemplos/framework-pesado"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>@AGENTS.md\n\nNo Claude Code: skills em `.claude/skills/` (plano, wargame, handoff, prime); ganchos em `.claude/settings.json`.\ncopiadas 4 de 4 skills para .agents/skills (handoff, plano, prime, wargame)\nOK: 4 skills iguais nas duas pastas (handoff, plano, prime, wargame)\nsetup                           no início    sob demanda   itens\nformacao-competencia-plan…        491 tok       1742 tok   4 skills, 0 comandos, 0 agentes, 1 regras\nframework-pesado                 5331 tok     101636 tok   0 skills, 36 comandos, 10 agentes, 1 regras\ntok = caracteres / 4 (estimativa). O número exato da sessão: /context</pre><p>Volta da aula 1: o kit inteiro, com 4 skills e 2 ganchos, põe cerca de 10 vezes menos texto no início que o setup pesado.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Antes de migrar, audite",
+      "sub": "Cole no Claude Code ou no Codex. Ele não muda nada: devolve a tabela e os testes. O Codex também tem o comando /import, que traz configuração do Claude Code.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/migrar.md (tag aula8)",
+          "icone": "arquivo",
+          "conteudo": "Quero que o meu jeito de trabalhar neste projeto funcione também no Codex, sem quebrar o que já funciona no Claude Code.\n\nComece em MODO AUDITORIA: não altere nenhum arquivo.\n1. Leia o que existe: CLAUDE.md, AGENTS.md, .claude/skills, .claude/rules, .claude/settings.json, handoffs/.\n2. Leia a documentação atual do Codex sobre AGENTS.md e skills (não confie na memória).\n3. Devolva uma tabela origem → destino com uma destas marcas em cada linha:\n   reaproveita igual | precisa de adaptador | só existe no Claude Code | sem solução por enquanto.\n4. Para cada mudança proposta: o que muda, como desfazer e um teste com um trabalho real\n   (ex.: abrir o Codex numa sessão nova e pedir \"/plano\" de uma tarefa pequena).\n5. Pergunte só o que impede a auditoria. Nada de instalar, nada de mexer nas minhas configurações globais."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O kit inteiro passa",
+      "sub": "Os testes rodam todas as ferramentas numa cópia temporária, sem modelo.",
+      "blocos": [
+        {
+          "rot": "Terminal · testes do kit",
+          "icone": "terminal",
+          "conteudo": "cd ~/formacao-competencia-planejamento-kit && git checkout -q aula8\npython3 testes/rodar.py"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>OK: 16 testes</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Sua vez",
+      "exercicios": [
+        {
+          "id": "a8-handoff",
+          "titulo": "Feche uma sessão de verdade",
+          "min": 10,
+          "texto": "No fim de uma sessão de trabalho no seu projeto (com a skill e o <code>handoff.py</code> copiados), rode <code>/handoff</code> com o assunto.",
+          "pronto": "python3 ferramentas/handoff.py conferir imprime uma linha que começa com OK:."
+        },
+        {
+          "id": "a8-prime",
+          "titulo": "Retome no dia seguinte",
+          "min": 10,
+          "texto": "Abra uma sessão nova (ou <code>/clear</code>) e rode <code>/prime</code>.",
+          "pronto": "o briefing traz as 6 linhas (objetivo, não fazer, última decisão, pela metade, próxima ação, conflitos) e o agente não executou nada antes de você mandar."
+        },
+        {
+          "id": "a8-codex",
+          "titulo": "As skills no Codex",
+          "min": 10,
+          "texto": "Rode o <code>espelhar_skills.py</code> no seu projeto. Se você usa o Codex, abra-o na pasta e peça <code>/plano</code> de uma tarefa pequena.",
+          "pronto": "python3 ferramentas/espelhar_skills.py --conferir imprime OK: com as suas skills."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "O handoff diz \"Próxima ação: publicar a página\". O que o /prime faz?",
+          "opcoes": [
+            "Publica, já que a sessão anterior decidiu e deixou isso por escrito no handoff",
+            "Apaga o handoff para não confundir",
+            "Cita no briefing e espera você mandar; handoff é registro, não ordem",
+            "Publica só se o plano estiver aprovado"
+          ],
+          "certa": 2,
+          "explica": "O /prime é só leitura. Ação externa ou irreversível sempre espera a sua palavra no momento.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Seu projeto tem CLAUDE.md e AGENTS.md. Como fazer o Claude Code ler o AGENTS.md?",
+          "opcoes": [
+            "Nada: ele lê os dois sempre",
+            "Apagar o CLAUDE.md",
+            "Renomear o AGENTS.md para CLAUDE.md e apagar o antigo",
+            "Pôr a linha @AGENTS.md no CLAUDE.md"
+          ],
+          "certa": 3,
+          "explica": "Com CLAUDE.md presente, o Claude Code não lê o AGENTS.md sozinho; a importação @AGENTS.md resolve sem duplicar texto.",
+          "ref": "s5"
+        },
+        {
+          "p": "Qual seção do handoff evita que a próxima sessão faça o que você proibiu?",
+          "opcoes": [
+            "Não fazer",
+            "Feito",
+            "Arquivos",
+            "Objetivo"
+          ],
+          "certa": 0,
+          "explica": "\"Não fazer\" leva as travas (publicar, apagar, gastar) para a sessão seguinte; o /prime repete a lista inteira no briefing.",
+          "ref": "s2"
+        },
+        {
+          "p": "Onde o Codex procura as skills do projeto?",
+          "opcoes": [
+            "Em .claude/skills, igual ao Claude Code",
+            "Em .agents/skills",
+            "No AGENTS.md, escritas por extenso",
+            "Ele não usa skills"
+          ],
+          "certa": 1,
+          "explica": "Mesmo formato (SKILL.md com name e description), outra pasta. O espelhar_skills.py copia de uma para a outra.",
+          "ref": "s5"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Feche com /handoff",
+          "texto": "7 seções preenchidas, sem segredo; o conferir garante."
+        },
+        {
+          "t": "Retome com /prime",
+          "texto": "Briefing e espera: handoff é registro, não ordem."
+        },
+        {
+          "t": "Arquivos são seus",
+          "texto": "AGENTS.md comum, @AGENTS.md no CLAUDE.md, skills também em .agents/skills."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Codex: AGENTS.md (documentação)",
+          "href": "https://developers.openai.com/codex/guides/agents-md"
+        },
+        {
+          "t": "Codex: skills (documentação)",
+          "href": "https://developers.openai.com/codex/skills"
+        },
+        {
+          "t": "Claude Code: CLAUDE.md, AGENTS.md e importação com @ (documentação)",
+          "href": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    }
+  ]
+}
