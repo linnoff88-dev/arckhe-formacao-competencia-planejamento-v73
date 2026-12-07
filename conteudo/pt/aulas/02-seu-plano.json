@@ -334,7 +334,7 @@
           "id": "a2-suposicao",
           "titulo": "Derrube uma suposição",
           "min": 10,
-          "texto": "Ache a suposição de confiança mais baixa. Diga ao Claude o que é verdade e peça para ajustar só ela e o que depende dela.",
+          "texto": "Ache a suposição menos confiável. Diga a verdade ao Claude e peça para ajustar só ela e o que dela deriva.",
           "pronto": "a suposição mudou (ou virou decisão D) e o checador continua dizendo OK:."
         }
       ]
@@ -358,7 +358,7 @@
         {
           "p": "Qual destas suposições está no formato certo?",
           "opcoes": [
-            "S1 · 12 vagas · evidência: a associação disse no grupo · confiança: alta",
+            "S1 · 12 vagas · evidência: o grupo do bairro · confiança: alta · se errada: refazer",
             "S1 · São 12 vagas · confiança: alta · conferir com a associação no sábado",
             "S1 · 12 vagas · evidência: README.md:3 · confiança: alta · se errada: muda o padrão",
             "S1 · 12 vagas · evidência: acho que é isso · se errada: confirmar depois"
@@ -388,7 +388,7 @@
             "Não: ele confere só a forma; se o plano é bom, quem julga é você"
           ],
           "certa": 3,
-          "explica": "Ele confere títulos, campos e \"pronto quando\" com comando. Plano bem formatado pode estar errado; por isso o OK é seu.",
+          "explica": "Ele confere títulos, campos e \"pronto quando\". Plano bem formatado pode estar errado; o OK é seu.",
           "ref": "s5"
         }
       ]

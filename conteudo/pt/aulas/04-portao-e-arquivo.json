@@ -305,7 +305,7 @@
           "titulo": "O portão no seu projeto",
           "min": 15,
           "texto": "No projeto: <code>cp -r ~/formacao-competencia-planejamento-kit/ferramentas .</code>. Sem <code>.claude/settings.json</code>: <code>mkdir -p .claude && cp ~/formacao-competencia-planejamento-kit/.claude/settings.json .claude/</code>. Com ele, peça ao Claude: \"junte o bloco hooks do settings.json do kit ao meu, sem apagar nada\". O portão barra todo arquivo fora de <code>planos/</code>, <code>war-games/</code> e <code>handoffs/</code>. Para desligar: <code>mv .claude/settings.json .claude/settings.json.desligado</code> (se ele é só o do kit) ou apague o bloco <code>\"PreToolUse\"</code> dele.",
-          "pronto": "o arquivo não foi criado, e o Claude conta que o portão (o gancho) barrou a gravação. Conta o sentido, não a frase exata."
+          "pronto": "sem <code>planos/APROVADO</code> no projeto (se existir, apague antes: <code>rm planos/APROVADO</code>), você pede ao Claude \"crie teste.py que imprime oi\" e o <code>teste.py</code> não aparece; o Claude conta que o portão barrou. Vale o sentido, não a frase."
         }
       ]
     },

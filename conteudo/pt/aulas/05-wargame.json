@@ -304,7 +304,7 @@
           "id": "a5-wargame",
           "titulo": "Um war game seu",
           "min": 25,
-          "texto": "Escolha uma tarefa arriscada sua (migração, mudança em produção, prazo apertado). No seu projeto, copie a skill e as duas ferramentas (com o kit na tag aula5 ou depois): <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/wargame .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_wargame,versionar}.py ferramentas/</code>. Rode <code>/wargame</code> com o modelo forte e esforço alto.",
+          "texto": "Escolha uma tarefa arriscada sua (migração, mudança em produção, prazo apertado). No seu projeto, copie a skill e as duas ferramentas (com o kit na tag aula5 ou depois): <code>mkdir -p .claude/skills ferramentas && cp -r ~/formacao-competencia-planejamento-kit/.claude/skills/wargame .claude/skills/ && cp ~/formacao-competencia-planejamento-kit/ferramentas/{checar_wargame,versionar}.py ferramentas/</code>. Rode <code>/wargame</code> com o modelo forte e esforço alto. Se interromper (Esc), o que já foi gravado fica em <code>war-games/[sua tarefa]/wargame.md</code>: confira com o <code>checar_wargame.py</code> e peça para completar.",
           "pronto": "python3 ferramentas/checar_wargame.py war-games/[sua tarefa]/wargame.md imprime uma linha que começa com OK:."
         },
         {
@@ -335,7 +335,7 @@
         {
           "p": "Por que usar o modelo forte para o war game e o barato para executar?",
           "opcoes": [
-            "Pensar nos cenários de falha pede mais capacidade; seguir um plano pronto pede menos",
+            "Pensar nos cenários pede mais capacidade; seguir um plano pronto, menos",
             "Porque o modelo barato não sabe ler Markdown nem seguir uma lista de fases",
             "Porque o modelo forte não consegue executar comandos no terminal da máquina",
             "Porque a assinatura proíbe executar código com o modelo mais forte da lista"

@@ -260,7 +260,7 @@
           "id": "a1-minerar",
           "titulo": "Minere 3 padrões",
           "min": 20,
-          "texto": "Na pasta do seu projeto, rode <code>git clone https://github.com/obra/superpowers ../framework-estudado</code> (ou troque pelo endereço do BMAD; o nome da pasta fica igual). Abra o Claude Code no seu projeto e cole o pedido acima: ele grava os 3 padrões em <code>padroes.md</code>. O Claude Code vai pedir licença para ler <code>../framework-estudado</code>, que fica fora do projeto: é normal. Três subagentes gastam mais da assinatura.",
+          "texto": "Na pasta do seu projeto, rode <code>git clone https://github.com/obra/superpowers ../framework-estudado</code> (ou o do BMAD). Abra o Claude Code no seu projeto e cole o pedido acima: ele grava os 3 padrões em <code>padroes.md</code>. O Claude Code vai pedir licença para ler <code>../framework-estudado</code>, que fica fora do projeto: é normal. Três subagentes gastam mais da assinatura.",
           "pronto": "existe um padroes.md com até 3 linhas no formato: padrão · o que resolve · já existe nativo (sim/não, qual) · vira skill, regra ou gancho."
         }
       ]
@@ -285,7 +285,7 @@
           "p": "Os subagentes acharam que as \"fases\" do framework fazem o mesmo que o plan mode. O que fazer?",
           "opcoes": [
             "Usar o plan mode que já existe e não trazer nada do framework",
-            "Copiar as fases do framework para o seu CLAUDE.md",
+            "Copiar as fases do framework para o seu CLAUDE.md, para o agente seguir sempre",
             "Instalar o framework só para ter as fases",
             "Criar uma skill igual às fases, por garantia"
           ],
@@ -297,7 +297,7 @@
           "p": "Por que o medir.py fala em estimativa?",
           "opcoes": [
             "Porque ele chama um modelo que pode errar no cálculo",
-            "Porque ele lê só metade dos arquivos de cada pasta do setup",
+            "Porque ele lê só metade dos arquivos de cada pasta do setup e estima o resto",
             "Porque conta caracteres e divide por 4, em vez de contar tokens de verdade",
             "Porque o tamanho do setup muda a cada sessão que você abre"
           ],

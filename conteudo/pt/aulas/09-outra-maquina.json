@@ -283,7 +283,7 @@
           "id": "a9-levar",
           "titulo": "Leve e retome",
           "min": 20,
-          "texto": "Pelo repositório privado ou pela Tailscale, leve o projeto para outro computador (ou outra conta de usuário). Antes do push, rode o <code>mala.py</code> e leia o <code>git status</code>. Lá, faça o login e rode <code>/prime</code>.",
+          "texto": "Projeto ainda sem git? Rode o <code>mala.py</code> e depois <code>git init && git add -A && git commit -m inicio</code>. Crie o repositório privado no GitHub (New repository, marque Private) e siga o <code>git remote add</code> que ele mostra. Antes de cada push, rode o <code>mala.py</code> e leia o <code>git status</code>. Na outra máquina (ou outra conta de usuário), clone, faça o login e rode <code>/prime</code>.",
           "pronto": "o briefing do /prime na outra máquina traz a próxima ação do seu último handoff."
         }
       ]
@@ -319,10 +319,10 @@
         {
           "p": "Na máquina B o Claude Code pede login. Qual é o certo?",
           "opcoes": [
-            "Copiar o ~/.claude da máquina A pelo git, com o login dentro",
+            "Copiar o ~/.claude da máquina A pelo git, com o login e tudo dentro",
             "Pôr o token do login dentro de planos/ para ele viajar junto",
             "Usar a máquina B sem login, só com o AGENTS.md do projeto",
-            "Fazer /login com a sua conta na própria máquina B, que guarda o login dela"
+            "Fazer /login com a sua conta direto na máquina B, só uma vez"
           ],
           "certa": 3,
           "explica": "Login é de cada máquina. Copiar a pasta leva junto credencial e skills pessoais que não são do projeto.",

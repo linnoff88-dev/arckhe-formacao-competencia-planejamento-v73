@@ -31,7 +31,7 @@
     {
       "tipo": "fluxo",
       "titulo": "Do fim de uma sessão ao começo da outra",
-      "sub": "Clique em Próximo passo. O que passa de uma sessão para a outra são arquivos.",
+      "sub": "Clique em Próximo passo. Entre sessões, passam arquivos.",
       "nos": [
         {
           "id": "sessao",
@@ -279,7 +279,7 @@
         {
           "titulo": "Claude Code",
           "texto": [
-            "Onde roda o planejamento do curso: skills, ganchos, regras e plan mode."
+            "Onde roda o planejamento do curso: skills, ganchos, regras, plan mode."
           ]
         },
         {
@@ -291,13 +291,13 @@
         {
           "titulo": "MCP",
           "texto": [
-            "Liga o agente a um sistema de fora, como o rastreador de tarefas. Use quando você copia dados de lá."
+            "Liga o agente a um sistema de fora: com o MCP do GitHub, o <code>/plano</code> lê a issue e os comentários."
           ]
         },
         {
           "titulo": "Plugin",
           "texto": [
-            "Pacote de skills, ganchos e MCP. Cada skill pesa em toda conversa: instale só o que usa."
+            "Pacote de skills, ganchos e MCP; cada skill pesa em toda conversa."
           ]
         }
       ]
@@ -372,7 +372,7 @@
         {
           "p": "Onde o Codex procura as skills do projeto?",
           "opcoes": [
-            "Em .claude/skills, igual ao Claude Code",
+            "Em .claude/skills, igual ao Claude Code, sem nenhuma pasta a mais",
             "Em .agents/skills, a pasta que o espelhar_skills preenche",
             "No AGENTS.md, escritas por extenso",
             "Ele não usa skills, só lê o AGENTS.md"

@@ -78,3 +78,13 @@
 - Defeito: o `mala.py` dava falsa segurança. Agora ele olha todo arquivo que o git levaria (`git ls-files` + novos não ignorados), barra pelo nome (`.env`, chaves, credenciais, `settings.local.json`) e pelo conteúdo (`senha:`/`token=`/`api_key`, chave privada, prefixos `sk-`, `ghp_`, `github_pat_`, `AKIA`, `xox?-`) e sai 1. Teste novo no kit com o cenário do revisor (`.env` na raiz, `notas-acesso.md` com token, chave dentro do plano): `OK: 23 testes`. A aula 9 manda ler o `git status` antes do push; a máquina B simulada mostra o `git status` e recebe um handoff.
 - Sugestões: aviso da licença para ler `../framework-estudado` e do custo (aula 1); aviso de que o war game passa de 10 min (aula 5); aviso de skill pessoal + `/skills` no bloco de cópia (aulas 2 e 8); exemplo da aula 7 alinhado à regra; linha exata para desligar o portão (aula 4); bloco "O que usar para planejar" (Claude Code × Codex × MCP × plugin, conferido em code.claude.com/docs/en/plugins e /mcp em 07/12/2026) na aula 8; quizzes rebalanceados (a certa deixou de ser a mais curta em 11 perguntas; sobra 03.1, de rótulos "1ª/2ª/3ª ordem", e 06.1, com 3 letras de diferença).
 - Fica para a publicação: o "PRO" do cabeçalho e o link do kit (404 até o push), por ordem do coordenador.
+
+## Revisão 5 (07/12/2026): aprovado, nota 8,5; sugestões aplicadas
+
+- Aula 4: o "pronto quando" diz o pedido ("crie teste.py que imprime oi"), qual arquivo não pode aparecer (`teste.py`) e manda apagar `planos/APROVADO` antes.
+- Aula 5: se interromper o /wargame, o que foi gravado fica em `war-games/[tarefa]/wargame.md`.
+- Aula 8: exemplo concreto de MCP no planejamento (MCP do GitHub: o /plano lê a issue e os comentários).
+- Aula 9: `git init && git add -A && git commit -m inicio` (depois do mala.py) e onde criar o repositório privado (GitHub, New repository, Private).
+- Aula 3: figura refeita pelo Codex image_gen (checklist com a caixa vazia apontada), alt atualizado.
+- Quizzes: a certa como mais longa caiu de 15 para 9 de 32 (inclui empates); a mais curta ficou em 3.
+- Não mexido: o "PRO" e o bloco do kit local, por ordem do coordenador.

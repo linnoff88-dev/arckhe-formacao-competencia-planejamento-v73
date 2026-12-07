@@ -20,8 +20,8 @@ vanilla                            73 tok         77 tok   1 skills, 0 comandos,
 tok = caracteres / 4 (estimativa). O número exato da sessão: /context
 a1b-medir: igual à captura
 === a2a-plano
-oficina-inscricoes.md
-OK: 6 suposições com evidência, 4 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
+oficina.md
+OK: 8 suposições com evidência, 4 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
 a2a-plano: estrutura ok
 === a2b-furado
 OK: 4 suposições com evidência, 2 decisões travadas, 3 fases com 'pronto quando', consequências 1ª/2ª/3ª
@@ -36,7 +36,7 @@ a2b-furado: igual à captura
 Aprovado: planos/oficina.md (sha256 3af667519ee2…). O portão está aberto para este plano.
 plano: planos/oficina.md
 sha256: 3af667519ee2b6088ea130ace1c573dd6a2e6e91b2111f125f741382f105bd90
-em: 2026-12-07 04:24
+em: 2026-12-07 04:49
 a2c-aprovar: igual à captura
 === a3a-html
 planos/oficina.html: 6 abas · 3 fases · portão aguardando OK · 0 comentário(s) pendente(s)
@@ -58,8 +58,8 @@ README.md
 testes_inscricoes.py
 a4c-agente-barrado: estrutura ok
 === a4b-arquivar
-arquivado: planos/arquivo/2026-12-07-0424-oficina.md
-2026-12-07-0424-oficina.md
+arquivado: planos/arquivo/2026-12-07-0450-oficina.md
+2026-12-07-0450-oficina.md
 a4b-arquivar: igual à captura
 === a5a-checar-wargame
 OK: 3 fases, 7 cenários pessimistas com resposta, saída com comando em todas
@@ -101,13 +101,13 @@ a7a-comentar: igual à captura
 === a7b-resolver
 Pendentes: 0
 Resolvidos: 2
-  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 neste trecho
-  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não fiz, porque o plano não guarda telefone: inscrever(turma, nome, email) só recebe nome e e-mail. Incluir telefone muda a assinatura de inscrever e passa a gravar mais dado pessoal. Decisão sua: precisa ou não?
+  planos/oficina.md:15  são 10 vagas, não 12  →  Claude: troquei 12 por 10 nesta suposição; a evidência citada (README, linha 3) não menciona vagas, então confira a fonte
+  planos/oficina.md:43  a lista precisa do telefone? responda antes de mudar  →  Claude: não, o plano não tem telefone: inscrever(turma, nome, email) guarda só nome e e-mail, e a lista imprime esses dados. Se quiser telefone, aí muda inscrever, o arquivo e a lista; me diga
 saída: 0
 a7b-resolver: estrutura ok
 === a8a-handoff
-criado: handoffs/2026-12-07-0425-oficina-fase-1.md (latest.md aponta para ele)
-FALTA em handoffs/2026-12-07-0425-oficina-fase-1.md:
+criado: handoffs/2026-12-07-0450-oficina-fase-1.md (latest.md aponta para ele)
+FALTA em handoffs/2026-12-07-0450-oficina-fase-1.md:
   - seção 'Objetivo' vazia
   - seção 'Feito' vazia
   - seção 'Decisões' vazia
@@ -143,7 +143,7 @@ OK: 85 arquivos prontos para a outra máquina, nenhum segredo à vista (confira 
 a9a-mala: igual à captura
 === a9b-segunda-maquina
 mala: ok
-A  handoffs/2026-12-07-0425-oficina-fase-2.md
+A  handoffs/2026-12-07-0450-oficina-fase-2.md
 A  handoffs/latest.md
 A  planos/oficina.md
 commit: plano e handoff da oficina
@@ -156,7 +156,7 @@ prime
 wargame
 
 handoffs:
-2026-12-07-0425-oficina-fase-2.md
+2026-12-07-0450-oficina-fase-2.md
 latest.md
 
 planos:

@@ -281,7 +281,7 @@
             "Para ocupar menos linhas no arquivo e deixar o plano mais curto",
             "Porque o Markdown não deixa apagar um comentário depois de gravado",
             "Porque o checador exige comentários longos para contar como resolvidos",
-            "Para ficar o rastro do pedido e da resposta, e o script contar o que falta"
+            "Para ficar o rastro do pedido e da resposta, e o script contar o resto"
           ],
           "certa": 3,
           "explica": "Apagar some com a prova. Com a resposta colada, você e outras pessoas veem pedido e resposta no mesmo lugar.",
@@ -302,7 +302,7 @@
         {
           "p": "Você resolveu os comentários e o plano mudou. E o portão da aula 4?",
           "opcoes": [
-            "Fecha até você aprovar de novo, porque o plano mudou depois do OK",
+            "Fecha até você aprovar de novo: o plano mudou depois do OK",
             "Continua aberto, porque comentário não conta como mudança",
             "Abre para qualquer arquivo, já que o comentário foi resolvido",
             "Apaga o arquivo de planos e pede um /plano novo do começo"
