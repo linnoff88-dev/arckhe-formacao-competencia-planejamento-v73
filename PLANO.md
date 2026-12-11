@@ -4,7 +4,7 @@
 - Promessa: sair com um jeito próprio de planejar (skill `/plano`), um portão que impede código antes do seu OK,
   um war game para trabalho arriscado, um executor barato que segue o plano a frio, feedback no trecho e
   passagem de turno entre sessões, ferramentas e máquinas.
-- Formato: INEMA Learning v7.3. Curso em `~/projetos/formacao-competencia-planejamento-v73`, kit em
+- Formato: ARCKHÉ AI Learning v7.3. Curso em `~/projetos/formacao-competencia-planejamento-v73`, kit em
   `~/projetos/formacao-competencia-planejamento-kit` (tags `aula1`…`aula9`). Nada publicado.
 - Caso condutor (nosso): inscrições de uma oficina gratuita de bicicleta de uma associação de bairro (12 vagas,
   lista de espera). Os exemplos da fonte (chatbot de site, site de agência, painel de cliente) não entram.

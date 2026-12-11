@@ -1,21 +1,21 @@
 {
   "id": "formacao-competencia-planejamento-v73",
   "lang": "pt-BR",
-  "url": "https://inematds.github.io/formacao-competencia-planejamento-v73/",
+  "url": "https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/",
   "nome": "Planejar antes de construir",
   "sub": "Formação Competência com Agentes · curso 3 de 15",
   "volta": {
-    "t": "INEMA.CLUB · todos os cursos",
-    "href": "https://inema.club/"
+    "t": "ARCKHÉ AI · todos os cursos",
+    "href": "https://arckhe/"
   },
   "lado_card": {
     "rot": "Kit do curso",
     "t": "Uma tag por aula",
     "texto": "Skills /plano, /wargame, /handoff e /prime, os ganchos do portão e do arquivo, os checadores e a mala para outra máquina. Python puro, sem chave de API.",
     "link": "Abrir o kit no GitHub",
-    "href": "https://github.com/inematds/formacao-competencia-planejamento-kit"
+    "href": "https://github.com/linnoff88-dev/formacao-competencia-planejamento-kit"
   },
-  "rodape": "INEMA.CLUB · conteúdo aberto e gratuito · formato INEMA Learning v7.3 · <a href=\"https://inema.club/\">inema.club</a> · <a href=\"https://github.com/inematds/formacao-competencia-planejamento-kit\">kit do curso</a> · <a href=\"https://www.inema.club/aprender-inteligencia-artificial/\">Guia: como aprender inteligência artificial</a><!-- inema-backlink:v1 --><p style=\"display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85\"><a href=\"https://www.inema.club/cursos/397-formacao-competencia-com-agentes-3-planejar-antes-de-construir-v7-3/\" style=\"color:inherit;text-decoration:underline\">Ficha completa deste curso no INEMA.CLUB</a> · <a href=\"https://www.inema.club/aprender-inteligencia-artificial/\" style=\"color:inherit;text-decoration:underline\">Guia: como aprender inteligência artificial</a></p><!-- /inema-backlink:v1 -->",
+  "rodape": "ARCKHÉ AI · conteúdo aberto e gratuito · formato ARCKHÉ AI Learning v7.3 · <a href=\"https://arckhe/\">arckhe</a> · <a href=\"https://github.com/linnoff88-dev/formacao-competencia-planejamento-kit\">kit do curso</a> · <a href=\"https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/aprender-inteligencia-artificial/\">Guia: como aprender inteligência artificial</a><!-- arckhe-backlink:v1 --><p style=\"display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85\"><a href=\"https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/cursos/397-formacao-competencia-com-agentes-3-planejar-antes-de-construir-v7-3/\" style=\"color:inherit;text-decoration:underline\">Ficha completa deste curso no ARCKHÉ AI</a> · <a href=\"https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/aprender-inteligencia-artificial/\" style=\"color:inherit;text-decoration:underline\">Guia: como aprender inteligência artificial</a></p><!-- /arckhe-backlink:v1 -->",
   "videos": {},
   "inicio": {
     "kicker": "Curso · 9 aulas · Formação Competência com Agentes",
@@ -24,7 +24,7 @@
     "cta": "Começar pela aula 1",
     "cta2": {
       "t": "Ver o kit no GitHub",
-      "href": "https://github.com/inematds/formacao-competencia-planejamento-kit"
+      "href": "https://github.com/linnoff88-dev/formacao-competencia-planejamento-kit"
     },
     "capa_alt": "Mulher com um plano desenhado numa prancheta, diante de uma casinha de blocos construída torta e de uma cancela amarela baixada.",
     "numeros": [
@@ -197,7 +197,7 @@
   },
   "icone": "lista",
   "kit": {
-    "repo": "https://github.com/inematds/formacao-competencia-planejamento-kit",
+    "repo": "https://github.com/linnoff88-dev/formacao-competencia-planejamento-kit",
     "local": "~/projetos/formacao-competencia-planejamento-kit"
   },
   "mapa": {

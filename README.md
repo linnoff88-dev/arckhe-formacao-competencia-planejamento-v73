@@ -1,10 +1,13 @@
-# Planejar antes de construir (curso INEMA, formato v7.3)
+# Planejar antes de construir (curso ARCKHÉ AI, formato v7.3)
 
-Formação Competência com Agentes · curso 3 de 15. Curso aberto e gratuito do INEMA.CLUB para quem já usa o
+![ARCKHÉ AI](capa/capa.png)
+
+
+Formação Competência com Agentes · curso 3 de 15. Curso aberto e gratuito do ARCKHÉ AI para quem já usa o
 Claude Code e quer planejar trabalho maior sem o agente se perder: skill `/plano`, plano em página, portão
 que barra código antes do OK, arquivo de versões, war game, executor a frio, feedback no trecho e handoff/prime e o projeto levado para outra máquina.
 
-- Kit (repo próprio, uma tag por aula): `~/projetos/formacao-competencia-planejamento-kit` (destino: `inematds/formacao-competencia-planejamento-kit`)
+- Kit (repo próprio, uma tag por aula): `~/projetos/formacao-competencia-planejamento-kit` (destino: `linnoff88-dev/formacao-competencia-planejamento-kit`)
 - Plano do curso, conferências datadas e o que foi corrigido: [PLANO.md](PLANO.md)
 - **Status: nada publicado** (sem remote). O Nei revisa abrindo o `index.html` por HTTP local.
 
@@ -23,8 +26,8 @@ que barra código antes do OK, arquivo de versões, war game, executor a frio, f
 11. 🤖 Revisor independente (Agent novo), nota em `~/projetos/wifi/scripts/revisor-nota.py`.
 12. 🧠 Publicar só depois da revisão do Nei: commit + push, Pages, portal.
 
-## Mais no INEMA.CLUB
+## Mais no ARCKHÉ AI
 
-- [Ficha deste curso](https://www.inema.club/cursos/397-formacao-competencia-com-agentes-3-planejar-antes-de-construir-v7-3/)
-- [Guia: como aprender inteligência artificial](https://www.inema.club/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.inema.club/cursos/)
+- [Ficha deste curso](https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/cursos/397-formacao-competencia-com-agentes-3-planejar-antes-de-construir-v7-3/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/cursos/)

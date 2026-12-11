@@ -8,7 +8,7 @@
 # confere a parte estrutural. Gasta a assinatura (1 sonnet + 3 haiku). Grava tudo em captura/em-ordem.txt.
 set -uo pipefail
 C=$(cd "$(dirname "$0")" && pwd)
-REPO=https://github.com/inematds/formacao-competencia-planejamento-kit
+REPO=https://github.com/linnoff88-dev/formacao-competencia-planejamento-kit
 git_env=(); [ -n "${KIT_LOCAL:-}" ] && git_env=(GIT_CONFIG_COUNT=1 "GIT_CONFIG_KEY_0=url.$KIT_LOCAL.insteadOf" "GIT_CONFIG_VALUE_0=$REPO")
 T=$HOME/formacao-competencia-planejamento-kit; rm -rf "$T"
 SAIDA=$C/em-ordem.txt; : > "$SAIDA"

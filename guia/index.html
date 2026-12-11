@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejar antes de construir (curso ARCKHÉ AI, formato v7.3) — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Planejar antes de construir (curso ARCKHÉ AI, formato v7.3)</h1><p>Formação Competência com Agentes · curso 3 de 15. Curso aberto e gratuito do ARCKHÉ AI para quem já usa o</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/guia/">Guia</a></div>
+<div class="wrap">
+<h1>Planejar antes de construir (curso ARCKHÉ AI, formato v7.3)</h1>
+<p>Formação Competência com Agentes · curso 3 de 15. Curso aberto e gratuito do ARCKHÉ AI para quem já usa o</p>
+<p>Claude Code e quer planejar trabalho maior sem o agente se perder: skill <code>/plano</code>, plano em página, portão</p>
+<p>que barra código antes do OK, arquivo de versões, war game, executor a frio, feedback no trecho e handoff/prime e o projeto levado para outra máquina.</p>
+<ul>
+<li>Kit (repo próprio, uma tag por aula): <code>~/projetos/formacao-competencia-planejamento-kit</code> (destino: <code>linnoff88-dev/formacao-competencia-planejamento-kit</code>)</li>
+<li>Plano do curso, conferências datadas e o que foi corrigido: <a href="PLANO.md">PLANO.md</a></li>
+<li><strong>Status: nada publicado</strong> (sem remote). O Nei revisa abrindo o <code>index.html</code> por HTTP local.</li>
+</ul>
+<h2>O processo, do início ao fim</h2>
+<p>1. 🧠 Planejar as aulas e o mapa das peças com a análise da fonte (PLANO.md, com a tabela e as conferências datadas).</p>
+<p>2. 🧠 Montar o kit em <code>~/projetos/formacao-competencia-planejamento-kit</code> e rodar <code>python3 testes/rodar.py</code> (19 testes, sem modelo).</p>
+<p>3. ⚙️ Refazer a história do kit com uma tag por aula (<code>aula1</code>…<code>aula9</code>) sempre que um arquivo do kit mudar.</p>
+<p>4. 🧠 Escrever cada bloco que o aluno cola em <code>captura/blocos/<aula><letra>-<nome>.sh</code>.</p>
+<p>5. ⚙️ Capturar as saídas reais (e provar que as aulas rodam em ordem: <code>KIT_LOCAL=… bash captura/em-ordem.sh</code>): <code>KIT_LOCAL=$HOME/projetos/formacao-competencia-planejamento-kit bash captura/capturar.sh</code> (sem <code>KIT_LOCAL</code>, clona do GitHub). Os blocos a2a, a4c, a6a e a7b chamam o Claude pela assinatura (🤖 <code>claude -p</code>).</p>
+<p>6. 🧠 Escrever as aulas em <code>conteudo/pt/aulas/*.json</code> com os marcadores <code>@@bloco:x@@</code>, <code>@@saida:x@@</code>, <code>@@arquivo:aulaN:caminho@@</code> (cópia com marcadores guardada fora do repo antes do passo 7).</p>
+<p>7. ⚙️ Resolver e conferir: <code>python3 ~/.claude/skills/formato-curso-v73/scripts/resolver-kit.py .</code> e <code>… --conferir</code>.</p>
+<p>8. ⚙️ Imagens pelo Codex image_gen (assinatura): <code>bash imagens.sh</code>.</p>
+<p>9. ⚙️ Gerar e validar: <code>python3 gerar.py && python3 validar.py --links</code>.</p>
+<p>10. ⚙️ Conferir as telas: <code>node ~/.claude/skills/formato-curso-v73/scripts/conferir-tela.cjs .</code> (1366 e 390 px, capturas em <code>.telas/</code>).</p>
+<p>11. 🤖 Revisor independente (Agent novo), nota em <code>~/projetos/wifi/scripts/revisor-nota.py</code>.</p>
+<p>12. 🧠 Publicar só depois da revisão do Nei: commit + push, Pages, portal.</p>
+<h2>Mais no ARCKHÉ AI</h2>
+<ul>
+<li><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/cursos/397-formacao-competencia-com-agentes-3-planejar-antes-de-construir-v7-3/">Ficha deste curso</a></li>
+<li><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/aprender-inteligencia-artificial/">Guia: como aprender inteligência artificial</a></li>
+<li><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-planejamento-v73/cursos/">Todos os cursos</a></li>
+</ul>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-formacao-competencia-planejamento-v73">arckhe-formacao-competencia-planejamento-v73</a></div>
+</body>
+</html>
